@@ -23,10 +23,7 @@
       b.setAttribute("aria-label", dark ? "Switch to light mode" : "Switch to dark mode");
     });
   }
-  try {
-    var saved = localStorage.getItem("sb-theme");
-    if (saved === "dark" || saved === "light") root.setAttribute("data-theme", saved);
-  } catch (e) {}
+  /* the saved theme is already applied by the inline script in <head> */
   paintBtns();
   btns.forEach(function (b) {
     b.addEventListener("click", function () {
@@ -83,9 +80,29 @@
     });
   }
 
+  /* --------------------------- collapse project details (phones only, via CSS) */
+  Array.prototype.forEach.call(document.querySelectorAll("#projects .proj"), function (c, n) {
+    var body = c.querySelector(".proj-body");
+    if (!body) return;
+    if (!body.id) body.id = "proj-more-" + n;
+    var btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "more-btn";
+    btn.setAttribute("aria-controls", body.id);
+    function set(collapsed) {
+      c.classList.toggle("is-collapsed", collapsed);
+      btn.setAttribute("aria-expanded", String(!collapsed));
+      btn.textContent = collapsed ? "Show details +" : "Show less −";
+    }
+    btn.addEventListener("click", function () { set(!c.classList.contains("is-collapsed")); });
+    body.appendChild(btn);
+    set(true);
+  });
+
   /* ------------------------------------------------------ scroll spy */
-  var links = Array.prototype.slice.call(document.querySelectorAll("#railnav a"));
-  var sections = links
+  var topScroller = document.querySelector("#topnav .topnav-scroll");
+  var links = Array.prototype.slice.call(document.querySelectorAll("#railnav a, #topnav a"));
+  var sections = Array.prototype.slice.call(document.querySelectorAll("#railnav a"))
     .map(function (a) { return document.querySelector(a.getAttribute("href")); })
     .filter(Boolean);
   if (sections.length && "IntersectionObserver" in window) {
@@ -98,7 +115,14 @@
         if (r > best) { best = r; bestId = sec.id; }
       });
       links.forEach(function (a) {
-        a.classList.toggle("active", a.getAttribute("href") === "#" + bestId);
+        var on = a.getAttribute("href") === "#" + bestId;
+        a.classList.toggle("active", on);
+        if (on) a.setAttribute("aria-current", "true"); else a.removeAttribute("aria-current");
+        /* keep the active chip visible without scrolling the page itself */
+        if (on && topScroller && topScroller.contains(a) && topScroller.offsetParent) {
+          var left = a.offsetLeft - (topScroller.clientWidth - a.offsetWidth) / 2;
+          topScroller.scrollTo({ left: Math.max(0, left), behavior: reduce ? "auto" : "smooth" });
+        }
       });
     }, { rootMargin: "-15% 0px -55% 0px", threshold: [0, 0.15, 0.4, 0.75, 1] });
     sections.forEach(function (sec) { spy.observe(sec); });
@@ -146,6 +170,8 @@
     ["#work .filters", 0],
     ["#projects > .proj", 0],
     ["#projects > .sub-head", 0],
+    ["#decisions .sec-head", 0],
+    ["#decisions .adr", 1],
     ["#experience .sec-head", 0],
     ["#experience .tl-item", 1],
     ["#stack .sec-head", 0],

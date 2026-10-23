@@ -7,7 +7,8 @@ and JavaScript, so it deploys anywhere that serves files.
 index.html              the whole page
 assets/css/styles.css   all styling (design tokens at the top of the file)
 assets/js/main.js       theme toggle, project filters, scroll-spy nav, copy-to-clipboard
-assets/img/santhosh.jpg portrait (720×900)
+assets/img/santhosh.jpg portrait (720×900); santhosh.webp is the same image, served first
+assets/img/og-card.png  1200×630 link-preview card for LinkedIn, WhatsApp, Slack
 assets/Santhosh_B_Technical_Lead_Resume.pdf   linked from the "Download CV" button
 .nojekyll               tells GitHub Pages to serve the files as-is
 ```
@@ -76,17 +77,21 @@ declaration has a system fallback, so the page stays readable if the font reques
 
 ## Content status
 
-Everything on this page is factual and sourced. The open items from earlier builds are now
-closed: COE is expanded and restored as a card, the GitHub link is live, Angular 21 is
-confirmed, Alphanow is named, Optimal10 is marked remote, and real figures are in place
-throughout (team of 12; 100 institutions and 139,485 students on netKampuss; 128 tenants
-and 300,000 VMs on Cloudmatiq; 8 and 14 services from the two monolith decompositions;
-10,000+ requests through Alphanow).
+Real figures throughout: team of 12; 100 institutions and 139,485 students on netKampuss;
+128 tenants and 300,000 VMs on Cloudmatiq; 8 services (atBooks) and 14 APIs (Esko) from the
+two monolith decompositions; 10,000+ requests during the Alphanow UAE pilot.
 
-One correction worth knowing about: the Alphanow card previously said customers could
-"perform transactions and manage their accounts". They cannot — the assistant is read-only
-(balances, transaction history, service questions) and was built against sample APIs the
-bank provided. The page, the diagram and the resume now all say so.
+- **Alphanow** is read-only (balances, transaction history, service questions) and the
+  10,000+ requests were a **pilot** against sample APIs the bank provided.
+- **SAARC CI** was GitHub Actions from the start — GitLab runners belong to Esko only.
+- **SAARC API performance** is described by mechanism (Redis server cache, RxJS
+  `shareReplay` in the client), not by a number. Add a measured before/after when you have one.
+- The **SAARC platform** card merges the former Legacy Modernisation, netKampuss and COE cards.
+- The **Decisions** section (ADR 01–03) states reasoning in your voice — reread it and
+  adjust anything that isn't how the call was actually made.
+
+The CV PDF is a separate file: keep its wording in step with the page (it still mentions
+GitLab runners at SAARC and a "UAE bank deployment").
 
 Nothing here is a placeholder. If a figure changes, the places to edit are the stats strip
 in the hero, the `.spec` row of the relevant project card, and the matching bullet.
@@ -112,18 +117,24 @@ every animation is skipped rather than merely shortened.
 
 ## Technical notes
 
-- Responsive from 390px up; the left index rail appears at 1080px and above. Verified at
-  390 / 1440px in both themes: no horizontal overflow, no element left at zero opacity,
-  no console errors.
+- Responsive from 320px up; the left index rail appears at 1080px and above, and below that
+  a sticky bar carries a sideways-scrolling row of section links. Verified at 320–1920px in
+  both themes: no horizontal page overflow, no text under 12px, no console errors.
+- On phones, project cards collapse to a preview with a "Show details" toggle (added by JS,
+  so everything shows without it), and diagrams keep a legible width and pan sideways.
+- Text colours meet WCAG AA (4.5:1) on every background in both themes.
+- A saved theme is applied by an inline script in `<head>`, so there is no flash on load.
 - Respects `prefers-reduced-motion` — motion is skipped, not just shortened.
 - Theme choice persists in `localStorage`; every access is wrapped in `try/catch` so the
   page still works where storage is blocked.
 - No tracking, no analytics, no cookies, no external requests except the Google Fonts
   stylesheet.
-- Open Graph and Twitter card tags are set, so the link previews properly when shared.
-  The `og:image` path is relative — switch it to an absolute URL once you know your final
-  domain, as some scrapers require that.
-- Two architecture diagrams (Conversational Banking, Cloudmatiq) are hand-authored inline
+- Open Graph, Twitter card, canonical and JSON-LD `Person` tags use absolute URLs on
+  `https://santhoshprakashb-hub.github.io/santhosh-portfolio/`. If you move to a custom
+  domain, search-and-replace that base URL in `index.html`.
+- Three architecture diagrams (SAARC platform, Conversational Banking, Cloudmatiq) share
+  arrowhead markers defined once at the top of `<body>`, so filtering cards never breaks
+  them. They are hand-authored inline
   SVG in `index.html`, laid out on a strict coordinate grid: fixed column bands, uniform
   row heights, equal gutters, and every connector either axis-aligned or a clean diagonal
   between box edge-centres. Labels sit in the gutters, never across a line. They use
