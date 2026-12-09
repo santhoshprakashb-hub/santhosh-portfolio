@@ -1,16 +1,78 @@
-/* themes.css: colour schemes the visitor can pick. Amber is the default in styles.css. */
-:root[data-palette="cyan"] { --bg:#061015; --bg-raised:#0B1820; --bg-sunken:#03090C; --line:#142630; --line-strong:#21414E; --fg:#E3F2F5; --fg-muted:#8AA4AD; --fg-faint:#6F8C96; --accent:#2DD4E6; --accent-soft:rgba(45,212,230,.13); --accent-fg:#061015; --live:#4ADE80; }
-@media (prefers-color-scheme: light) { :root[data-palette="cyan"]:not([data-theme="dark"]) { --bg:#F3F8F9; --bg-raised:#FFFFFF; --bg-sunken:#E5EEF0; --line:#D3E1E4; --line-strong:#AFC6CB; --fg:#0E1E24; --fg-muted:#4C626A; --fg-faint:#5A7078; --accent:#0B7285; --accent-soft:rgba(11,114,133,.10); --accent-fg:#FFFFFF; --live:#15803D; } }
-:root[data-palette="cyan"][data-theme="light"] { --bg:#F3F8F9; --bg-raised:#FFFFFF; --bg-sunken:#E5EEF0; --line:#D3E1E4; --line-strong:#AFC6CB; --fg:#0E1E24; --fg-muted:#4C626A; --fg-faint:#5A7078; --accent:#0B7285; --accent-soft:rgba(11,114,133,.10); --accent-fg:#FFFFFF; --live:#15803D; }
-:root[data-palette="violet"] { --bg:#0C0A14; --bg-raised:#13101F; --bg-sunken:#07060C; --line:#221D33; --line-strong:#372F50; --fg:#ECE8F5; --fg-muted:#9C94B3; --fg-faint:#847B9C; --accent:#A78BFA; --accent-soft:rgba(167,139,250,.14); --accent-fg:#0C0A14; --live:#4ADE80; }
-@media (prefers-color-scheme: light) { :root[data-palette="violet"]:not([data-theme="dark"]) { --bg:#F7F5FB; --bg-raised:#FFFFFF; --bg-sunken:#ECE8F4; --line:#DDD6EA; --line-strong:#BEB3D4; --fg:#19142A; --fg-muted:#5B5470; --fg-faint:#675F7D; --accent:#6D28D9; --accent-soft:rgba(109,40,217,.09); --accent-fg:#FFFFFF; --live:#15803D; } }
-:root[data-palette="violet"][data-theme="light"] { --bg:#F7F5FB; --bg-raised:#FFFFFF; --bg-sunken:#ECE8F4; --line:#DDD6EA; --line-strong:#BEB3D4; --fg:#19142A; --fg-muted:#5B5470; --fg-faint:#675F7D; --accent:#6D28D9; --accent-soft:rgba(109,40,217,.09); --accent-fg:#FFFFFF; --live:#15803D; }
-:root[data-palette="green"] { --bg:#070D0A; --bg-raised:#0D1611; --bg-sunken:#040805; --line:#18271E; --line-strong:#27412F; --fg:#E4F1E8; --fg-muted:#8BA595; --fg-faint:#728C7C; --accent:#4ADE80; --accent-soft:rgba(74,222,128,.12); --accent-fg:#070D0A; --live:#38BDF8; }
-@media (prefers-color-scheme: light) { :root[data-palette="green"]:not([data-theme="dark"]) { --bg:#F4F8F5; --bg-raised:#FFFFFF; --bg-sunken:#E6EEE8; --line:#D2E0D6; --line-strong:#AEC6B5; --fg:#0F1E15; --fg-muted:#4A6153; --fg-faint:#58705F; --accent:#15803D; --accent-soft:rgba(21,128,61,.10); --accent-fg:#FFFFFF; --live:#0369A1; } }
-:root[data-palette="green"][data-theme="light"] { --bg:#F4F8F5; --bg-raised:#FFFFFF; --bg-sunken:#E6EEE8; --line:#D2E0D6; --line-strong:#AEC6B5; --fg:#0F1E15; --fg-muted:#4A6153; --fg-faint:#58705F; --accent:#15803D; --accent-soft:rgba(21,128,61,.10); --accent-fg:#FFFFFF; --live:#0369A1; }
-:root[data-palette="blue"] { --bg:#080C16; --bg-raised:#0E1424; --bg-sunken:#04070D; --line:#1A2338; --line-strong:#2A3856; --fg:#E6ECF7; --fg-muted:#8F9BB3; --fg-faint:#77839C; --accent:#60A5FA; --accent-soft:rgba(96,165,250,.14); --accent-fg:#080C16; --live:#4ADE80; }
-@media (prefers-color-scheme: light) { :root[data-palette="blue"]:not([data-theme="dark"]) { --bg:#F5F7FB; --bg-raised:#FFFFFF; --bg-sunken:#E8EDF5; --line:#D6DEEA; --line-strong:#B2C0D6; --fg:#0F1729; --fg-muted:#4E5A70; --fg-faint:#5B677D; --accent:#1D4ED8; --accent-soft:rgba(29,78,216,.09); --accent-fg:#FFFFFF; --live:#15803D; } }
-:root[data-palette="blue"][data-theme="light"] { --bg:#F5F7FB; --bg-raised:#FFFFFF; --bg-sunken:#E8EDF5; --line:#D6DEEA; --line-strong:#B2C0D6; --fg:#0F1729; --fg-muted:#4E5A70; --fg-faint:#5B677D; --accent:#1D4ED8; --accent-soft:rgba(29,78,216,.09); --accent-fg:#FFFFFF; --live:#15803D; }
+/* themes.css: colour themes the visitor can pick (Modern Tech is the default). */
+:root { --accent-2:var(--accent); }
+:root[data-palette="modern"] { --bg:#0B1220; --bg-raised:#111A2E; --bg-sunken:#070C17; --line:#1B2640; --line-strong:#2A3A5C; --fg:#F8FAFC; --fg-muted:#94A3B8; --fg-faint:#7C8BA3; --accent:#22D3EE; --accent-2:#3B82F6; --accent-soft:rgba(34,211,238,.13); --accent-fg:#0B1220; --live:#4ADE80; }
+@media (prefers-color-scheme: light) { :root[data-palette="modern"]:not([data-theme="dark"]) { --bg:#F8FAFC; --bg-raised:#FFFFFF; --bg-sunken:#EEF2F7; --line:#DDE3EC; --line-strong:#B8C3D3; --fg:#0B1220; --fg-muted:#475569; --fg-faint:#546378; --accent:#2563EB; --accent-2:#0891B2; --accent-soft:rgba(37,99,235,.09); --accent-fg:#FFFFFF; --live:#15803D; } }
+:root[data-palette="modern"][data-theme="light"] { --bg:#F8FAFC; --bg-raised:#FFFFFF; --bg-sunken:#EEF2F7; --line:#DDE3EC; --line-strong:#B8C3D3; --fg:#0B1220; --fg-muted:#475569; --fg-faint:#546378; --accent:#2563EB; --accent-2:#0891B2; --accent-soft:rgba(37,99,235,.09); --accent-fg:#FFFFFF; --live:#15803D; }
+:root[data-palette="purple"] { --bg:#12082A; --bg-raised:#1A0E38; --bg-sunken:#0B0519; --line:#2A1A52; --line-strong:#3F2A73; --fg:#FAF5FF; --fg-muted:#B4A6D6; --fg-faint:#9A8BC0; --accent:#A78BFA; --accent-2:#F0ABFC; --accent-soft:rgba(167,139,250,.15); --accent-fg:#12082A; --live:#4ADE80; }
+@media (prefers-color-scheme: light) { :root[data-palette="purple"]:not([data-theme="dark"]) { --bg:#FAF5FF; --bg-raised:#FFFFFF; --bg-sunken:#F1E8FD; --line:#E6DAF7; --line-strong:#CDB8EE; --fg:#1E0B45; --fg-muted:#5B4A80; --fg-faint:#6A5A8E; --accent:#7C3AED; --accent-2:#C026D3; --accent-soft:rgba(124,58,237,.09); --accent-fg:#FFFFFF; --live:#15803D; } }
+:root[data-palette="purple"][data-theme="light"] { --bg:#FAF5FF; --bg-raised:#FFFFFF; --bg-sunken:#F1E8FD; --line:#E6DAF7; --line-strong:#CDB8EE; --fg:#1E0B45; --fg-muted:#5B4A80; --fg-faint:#6A5A8E; --accent:#7C3AED; --accent-2:#C026D3; --accent-soft:rgba(124,58,237,.09); --accent-fg:#FFFFFF; --live:#15803D; }
+:root[data-palette="luxury"] { --bg:#111111; --bg-raised:#1A1A1A; --bg-sunken:#0A0A0A; --line:#262626; --line-strong:#3A3A3A; --fg:#F5F0E8; --fg-muted:#B3AA9C; --fg-faint:#978F83; --accent:#C8A96A; --accent-2:#E8D3A2; --accent-soft:rgba(200,169,106,.14); --accent-fg:#111111; --live:#7FBF8E; }
+@media (prefers-color-scheme: light) { :root[data-palette="luxury"]:not([data-theme="dark"]) { --bg:#F5F0E8; --bg-raised:#FFFDF8; --bg-sunken:#ECE4D7; --line:#E2D8C6; --line-strong:#C9BBA2; --fg:#111111; --fg-muted:#5A5247; --fg-faint:#675E52; --accent:#8A6A2E; --accent-2:#B08D4A; --accent-soft:rgba(138,106,46,.11); --accent-fg:#FFFFFF; --live:#2E7D55; } }
+:root[data-palette="luxury"][data-theme="light"] { --bg:#F5F0E8; --bg-raised:#FFFDF8; --bg-sunken:#ECE4D7; --line:#E2D8C6; --line-strong:#C9BBA2; --fg:#111111; --fg-muted:#5A5247; --fg-faint:#675E52; --accent:#8A6A2E; --accent-2:#B08D4A; --accent-soft:rgba(138,106,46,.11); --accent-fg:#FFFFFF; --live:#2E7D55; }
+:root[data-palette="fintech"] { --bg:#0B132B; --bg-raised:#111C3A; --bg-sunken:#070D1F; --line:#1B2A4F; --line-strong:#2A3D6B; --fg:#F3F7F5; --fg-muted:#9AAAB8; --fg-faint:#8091A3; --accent:#34D399; --accent-2:#D9EAD3; --accent-soft:rgba(52,211,153,.13); --accent-fg:#0B132B; --live:#38BDF8; }
+@media (prefers-color-scheme: light) { :root[data-palette="fintech"]:not([data-theme="dark"]) { --bg:#F4F8F6; --bg-raised:#FFFFFF; --bg-sunken:#E6EFEA; --line:#D3E2DA; --line-strong:#AFC8BA; --fg:#0B132B; --fg-muted:#45556A; --fg-faint:#526276; --accent:#1C7C54; --accent-2:#2F9E6E; --accent-soft:rgba(28,124,84,.10); --accent-fg:#FFFFFF; --live:#0369A1; } }
+:root[data-palette="fintech"][data-theme="light"] { --bg:#F4F8F6; --bg-raised:#FFFFFF; --bg-sunken:#E6EFEA; --line:#D3E2DA; --line-strong:#AFC8BA; --fg:#0B132B; --fg-muted:#45556A; --fg-faint:#526276; --accent:#1C7C54; --accent-2:#2F9E6E; --accent-soft:rgba(28,124,84,.10); --accent-fg:#FFFFFF; --live:#0369A1; }
+:root[data-palette="glass"] { --bg:#0E0C1A; --bg-raised:rgba(34,31,58,.55); --bg-sunken:rgba(14,12,26,.6); --line:rgba(255,255,255,.09); --line-strong:rgba(255,255,255,.18); --fg:#F1EFFF; --fg-muted:#B0ACCF; --fg-faint:#9692B8; --accent:#A594FF; --accent-2:#5EEAD4; --accent-soft:rgba(165,148,255,.16); --accent-fg:#0E0C1A; --live:#4ADE80; }
+@media (prefers-color-scheme: light) { :root[data-palette="glass"]:not([data-theme="dark"]) { --bg:#EEF0F6; --bg-raised:rgba(255,255,255,.58); --bg-sunken:rgba(255,255,255,.4); --line:rgba(110,100,170,.18); --line-strong:rgba(110,100,170,.34); --fg:#1B1A2E; --fg-muted:#4F4C6B; --fg-faint:#5D5A7C; --accent:#6D4AFF; --accent-2:#0D9488; --accent-soft:rgba(109,74,255,.11); --accent-fg:#FFFFFF; --live:#0F9F6E; } }
+:root[data-palette="glass"][data-theme="light"] { --bg:#EEF0F6; --bg-raised:rgba(255,255,255,.58); --bg-sunken:rgba(255,255,255,.4); --line:rgba(110,100,170,.18); --line-strong:rgba(110,100,170,.34); --fg:#1B1A2E; --fg-muted:#4F4C6B; --fg-faint:#5D5A7C; --accent:#6D4AFF; --accent-2:#0D9488; --accent-soft:rgba(109,74,255,.11); --accent-fg:#FFFFFF; --live:#0F9F6E; }
+
+/* second accent: gradient on the headline's key words */
+.hero h1 em, .hero h1 em .wi {
+  background:linear-gradient(100deg, var(--accent) 10%, var(--accent-2) 90%);
+  -webkit-background-clip:text; background-clip:text; color:transparent;
+}
+.stat-n { background:linear-gradient(100deg, var(--fg) 40%, var(--accent)); -webkit-background-clip:text; background-clip:text; color:transparent; }
+
+/* ---------- Liquid Glass: soft colour wash + frosted panels ---------- */
+:root[data-palette="glass"] {
+  background:
+    radial-gradient(45% 40% at 12% 18%, rgba(124,92,255,.40), transparent 70%),
+    radial-gradient(42% 38% at 88% 22%, rgba(45,212,191,.36), transparent 70%),
+    radial-gradient(48% 42% at 62% 88%, rgba(244,114,182,.30), transparent 70%),
+    radial-gradient(36% 34% at 28% 78%, rgba(96,165,250,.28), transparent 70%),
+    var(--bg);
+  background-attachment:fixed;
+}
+:root[data-palette="glass"][data-theme="dark"] {
+  background:
+    radial-gradient(45% 40% at 12% 18%, rgba(124,92,255,.22), transparent 70%),
+    radial-gradient(42% 38% at 88% 22%, rgba(45,212,191,.16), transparent 70%),
+    radial-gradient(48% 42% at 62% 88%, rgba(244,114,182,.14), transparent 70%),
+    var(--bg);
+  background-attachment:fixed;
+}
+:root[data-palette="glass"] body { background:transparent; }
+:root[data-palette="glass"] .rail, :root[data-palette="glass"] .topbar,
+:root[data-palette="glass"] .pillar, :root[data-palette="glass"] .proj, :root[data-palette="glass"] .adr,
+:root[data-palette="glass"] .stat, :root[data-palette="glass"] .pr, :root[data-palette="glass"] .cc,
+:root[data-palette="glass"] .term, :root[data-palette="glass"] .rb-bubble, :root[data-palette="glass"] .pal-pop,
+:root[data-palette="glass"] .cmd, :root[data-palette="glass"] .spec-cell, :root[data-palette="glass"] .row,
+:root[data-palette="glass"] .hud, :root[data-palette="glass"] .toast {
+  -webkit-backdrop-filter:blur(18px) saturate(150%); backdrop-filter:blur(18px) saturate(150%);
+}
+/* split the hairline grids into separate glass tiles */
+:root[data-palette="glass"] .pillars, :root[data-palette="glass"] .stats, :root[data-palette="glass"] .matrix,
+:root[data-palette="glass"] .adrs, :root[data-palette="glass"] .contact-grid {
+  background:transparent; border:0; gap:12px; overflow:visible;
+}
+:root[data-palette="glass"] .pillar, :root[data-palette="glass"] .stat, :root[data-palette="glass"] .adr,
+:root[data-palette="glass"] .row, :root[data-palette="glass"] .cc, :root[data-palette="glass"] .proj {
+  border:1px solid rgba(255,255,255,.45); border-radius:16px;
+  box-shadow:0 1px 0 rgba(255,255,255,.5) inset, 0 18px 40px -26px rgba(60,40,140,.45);
+}
+:root[data-palette="glass"][data-theme="dark"] .pillar, :root[data-palette="glass"][data-theme="dark"] .stat,
+:root[data-palette="glass"][data-theme="dark"] .adr, :root[data-palette="glass"][data-theme="dark"] .row,
+:root[data-palette="glass"][data-theme="dark"] .cc, :root[data-palette="glass"][data-theme="dark"] .proj {
+  border-color:rgba(255,255,255,.1); box-shadow:0 1px 0 rgba(255,255,255,.06) inset, 0 18px 40px -26px rgba(0,0,0,.7);
+}
+:root[data-palette="glass"] .cta { border-radius:999px; }
+:root[data-palette="glass"] .cta:not(.ghost) { background:linear-gradient(100deg, var(--accent), var(--accent-2)); border-color:transparent; }
+@media (max-width:700px) {
+  :root[data-palette="glass"] .pillar, :root[data-palette="glass"] .proj, :root[data-palette="glass"] .adr,
+  :root[data-palette="glass"] .stat, :root[data-palette="glass"] .row, :root[data-palette="glass"] .cc {
+    -webkit-backdrop-filter:blur(8px); backdrop-filter:blur(8px);
+  }
+}
 
 /* palette picker */
 .pal-row { display:flex; gap:8px; align-items:center; flex-wrap:wrap; }

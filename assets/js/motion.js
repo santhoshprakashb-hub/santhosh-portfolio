@@ -39,13 +39,13 @@
 
   /* ================================================== colour theme picker */
   var PALS = [
-    { id: "amber", name: "Amber signal", sw: ["#0A0E13", "#F0A848", "#985609"] },
-    { id: "cyan", name: "Terminal cyan", sw: ["#061015", "#2DD4E6", "#0B7285"] },
-    { id: "violet", name: "AI violet", sw: ["#0C0A14", "#A78BFA", "#6D28D9"] },
-    { id: "green", name: "Ops green", sw: ["#070D0A", "#4ADE80", "#15803D"] },
-    { id: "blue", name: "Electric blue", sw: ["#080C16", "#60A5FA", "#1D4ED8"] }
+    { id: "modern", name: "Modern Tech", sw: ["#0B1220", "#2563EB", "#22D3EE"] },
+    { id: "purple", name: "Creative Purple", sw: ["#2E1065", "#7C3AED", "#F0ABFC"] },
+    { id: "luxury", name: "Luxury Gold", sw: ["#111111", "#C8A96A", "#F5F0E8"] },
+    { id: "fintech", name: "Fintech Green", sw: ["#0B132B", "#1C7C54", "#D9EAD3"] },
+    { id: "glass", name: "Liquid Glass", sw: ["#EEF0F6", "#6D4AFF", "#2DD4BF"] }
   ];
-  function curPal() { return root.getAttribute("data-palette") || "amber"; }
+  function curPal() { return root.getAttribute("data-palette") || "modern"; }
   function curMode() { return root.getAttribute("data-theme") || "system"; }
   function paintModeBtns() {
     var dark = root.getAttribute("data-theme") === "dark" || (!root.getAttribute("data-theme") && !(window.matchMedia && window.matchMedia("(prefers-color-scheme: light)").matches));
@@ -57,7 +57,7 @@
   }
   function themeChanged() { try { window.dispatchEvent(new CustomEvent("sb-theme-change")); } catch (e) {} }
   function setPalette(id, silent) {
-    if (id === "amber") root.removeAttribute("data-palette"); else root.setAttribute("data-palette", id);
+    root.setAttribute("data-palette", id);
     try { localStorage.setItem("sb-palette", id); } catch (e) {}
     paintPop(); themeChanged();
     if (!silent) { var p = PALS.filter(function (x) { return x.id === id; })[0]; toast("theme · <b>" + (p ? p.name : id) + "</b> applied"); }
