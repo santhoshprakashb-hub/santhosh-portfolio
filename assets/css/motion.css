@@ -363,3 +363,6 @@ section.fx-line.seen::before { animation:lineDraw 1.6s cubic-bezier(.65,0,.35,1)
 }
 .live-link:hover { box-shadow:0 0 0 4px var(--accent-soft), 0 0 22px -4px var(--accent); transform:translateY(-1px); }
 .ll-dot { width:7px; height:7px; border-radius:50%; background:var(--live); box-shadow:0 0 0 3px color-mix(in srgb, var(--live) 25%, transparent); animation:blink 1.6s ease-in-out infinite; }
+
+/* portrait can be switched off with the hidden attribute */
+.portrait[hidden] { display:none !important; }
