@@ -62,7 +62,9 @@
     if (!canSpeak) return null;
     var vs = synth.getVoices().filter(function (v) { return /^en/i.test(v.lang); });
     if (!vs.length) return null;
-    var prefs = [/child|kid|junior|ivy|justin/i, /aria|jenny|ana\b|emma/i, /zira|samantha|karen|moira|tessa|female/i, /google uk english female/i, /google us english/i, /en-IN/i];
+    /* male voices first (Windows, macOS, Chrome, Edge), then any English voice */
+    var prefs = [/justin|kevin/i, /guy|davis|tony|jason|eric|christopher|ryan|brian|andrew/i, /david|mark|james|george|ravi|prabhat/i,
+                 /google uk english male/i, /daniel|alex|fred|aaron|arthur|rishi|oliver|thomas/i, /\bmale\b/i];
     for (var i = 0; i < prefs.length; i++) {
       var m = vs.filter(function (v) { return prefs[i].test(v.name) || prefs[i].test(v.lang); })[0];
       if (m) return m;
@@ -83,7 +85,7 @@
     var u = new SpeechSynthesisUtterance(plain(html));
     if (chosen) u.voice = chosen;
     u.lang = chosen ? chosen.lang : "en-US";
-    u.pitch = 1.85;   /* high pitch gives the child-like sound */
+    u.pitch = 1.45;   /* a male voice, pitched up to sound like a young boy */
     u.rate = 1.04;
     u.volume = 1;
     u.onstart = function () { bot.classList.add("talking"); };
