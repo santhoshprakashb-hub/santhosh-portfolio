@@ -26,7 +26,7 @@
       quality: "GitHub Actions · Husky pre-commit/pre-push gates · Biome · SonarQube · Snyk · Sentry · Prometheus p50/p95/p99"
     },
     projects: [
-      ["SAARC Platform — netKampuss, Migration & AI", "2025–now", "Multi-tenant ERP: 100 institutions, 139,485 students, 30+ colleges migrated."],
+      ["SAARC Platform — netKampuss, Migration & AI", "2025–now", "Multi-tenant ERP: 100 institutions, 139,485 students, 30+ colleges migrated. Live at <a href=\"https://www.netkampuss.com/\" target=\"_blank\" rel=\"noopener\">netkampuss.com</a>"],
       ["Alphanow — Conversational Banking", "2023–25", "Python/FastAPI, RAG on Weaviate, IVR + WhatsApp, 10,000+ pilot requests."],
       ["Cloudmatiq — Multi-cloud SaaS", "2020–22", "128 tenants, 300,000 VMs, 284 cloud accounts, 10,000 parallel VMs."],
       ["Performance Management Tooling", "2023–25", "Node.js/PostgreSQL microservices, Vue 3, AWS Lambda."],
@@ -133,7 +133,7 @@
       var n = parseInt(a[0], 10);
       var p = D.projects[n - 1];
       if (!p) { print("project: give a number from 1 to " + D.projects.length, "t-err"); return; }
-      print(["<b>" + esc(p[0]) + "</b>  <span class=\"t-dim\">" + p[1] + "</span>", "  " + esc(p[2])]);
+      print(["<b>" + esc(p[0]) + "</b>  <span class=\"t-dim\">" + p[1] + "</span>", "  " + p[2]]);
     },
     migration: function () { print(D.migration); },
     ai: function () { print(D.ai); },

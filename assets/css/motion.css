@@ -259,3 +259,96 @@ section.fx-line.seen::before { animation:lineDraw 1.6s cubic-bezier(.65,0,.35,1)
   .tl.fx-pipe .tl-what { padding-left:16px; }
 }
 @media (prefers-reduced-motion: reduce) { section.fx-line::before { display:none; } }
+
+/* rail: always fits the window, never scrolls */
+.rail { scrollbar-width:none; }
+.rail::-webkit-scrollbar { display:none; }
+@media (max-height:820px) { nav.rail-nav a { padding-top:5px; padding-bottom:5px; } .rail-foot { gap:9px; } }
+@media (max-height:760px) { .hud { display:none !important; } }
+@media (max-height:640px) { .rail-links { display:none; } nav.rail-nav a { padding-top:3px; padding-bottom:3px; font-size:.82rem; } }
+
+/* ---------------------------------------------------- holographic portrait */
+.portrait-frame.holo { padding:0; isolation:isolate; aspect-ratio:4/5; }
+.portrait-frame.holo::before { display:none; }
+.portrait-frame.holo picture { position:absolute; inset:0; z-index:3; }
+.portrait-frame.holo img {
+  width:100%; height:100%; border:0; border-radius:0; background:none; object-fit:contain; object-position:50% 100%;
+  -webkit-mask-image:linear-gradient(to bottom, #000 62%, transparent 98%), linear-gradient(to right, transparent 0, #000 14%, #000 86%, transparent 100%);
+  -webkit-mask-composite:source-in;
+  mask-image:linear-gradient(to bottom, #000 62%, transparent 98%), linear-gradient(to right, transparent 0, #000 14%, #000 86%, transparent 100%);
+  mask-composite:intersect;
+  filter:saturate(.95) contrast(1.04) drop-shadow(0 0 22px var(--accent-soft));
+}
+.holo-orb {
+  position:absolute; z-index:1; left:8%; right:8%; top:6%; aspect-ratio:1; border-radius:50%;
+  background:radial-gradient(circle at 50% 45%, color-mix(in srgb, var(--accent) 55%, transparent), color-mix(in srgb, var(--accent-2) 30%, transparent) 45%, transparent 70%);
+  filter:blur(14px); opacity:.75; animation:orbPulse 6s ease-in-out infinite;
+}
+@keyframes orbPulse { 50% { transform:scale(1.07); opacity:.95 } }
+.holo-grid {
+  position:absolute; z-index:0; inset:-6% -10% 10%;
+  background-image:linear-gradient(var(--line-strong) 1px, transparent 1px), linear-gradient(90deg, var(--line-strong) 1px, transparent 1px);
+  background-size:22px 22px;
+  -webkit-mask-image:radial-gradient(closest-side, #000, transparent); mask-image:radial-gradient(closest-side, #000, transparent);
+  opacity:.55;
+}
+.holo-ring {
+  position:absolute; z-index:2; left:50%; top:38%; border-radius:50%; pointer-events:none;
+  border:1px solid color-mix(in srgb, var(--accent) 55%, transparent);
+  transform:translate(-50%,-50%) rotateX(72deg); transform-style:preserve-3d;
+}
+.holo-ring.r1 { width:108%; aspect-ratio:1; animation:ringSpin 14s linear infinite; border-style:dashed; }
+.holo-ring.r2 { width:86%; aspect-ratio:1; top:96%; border-color:color-mix(in srgb, var(--accent-2) 60%, transparent); box-shadow:0 0 18px var(--accent-soft), inset 0 0 18px var(--accent-soft); animation:ringSpin 9s linear infinite reverse; }
+@keyframes ringSpin { to { transform:translate(-50%,-50%) rotateX(72deg) rotateZ(360deg) } }
+.holo-scan {
+  position:absolute; z-index:4; left:12%; right:12%; height:2px; top:0; pointer-events:none; border-radius:2px;
+  background:linear-gradient(90deg, transparent, var(--accent), transparent);
+  box-shadow:0 0 12px 2px var(--accent-soft); opacity:.85;
+  animation:scan 5.5s cubic-bezier(.5,0,.5,1) infinite 1.5s;
+}
+@keyframes scan { 0% { top:4%; opacity:0 } 8% { opacity:.85 } 55% { top:88%; opacity:.85 } 62%,100% { top:92%; opacity:0 } }
+@media (prefers-reduced-motion: reduce) { .holo-orb, .holo-ring, .holo-scan { animation:none !important; } .holo-scan { display:none; } }
+
+/* ---------------------------------------------------- futuristic diagrams */
+.dgm svg.fx-dgm { overflow:visible; }
+.fx-dgm .dotp { fill:var(--line-strong); opacity:.55; }
+.fx-dgm .card { fill:color-mix(in srgb, var(--bg-raised) 88%, transparent); stroke-width:1.2; }
+.fx-dgm .nd.hl .card { fill:color-mix(in srgb, var(--accent) 10%, var(--bg-raised)); stroke-width:1.6; }
+.fx-dgm .halo { fill:none; stroke:var(--accent); stroke-width:1; opacity:.35; filter:drop-shadow(0 0 8px var(--accent)); animation:halo 3.2s ease-in-out infinite; }
+@keyframes halo { 50% { opacity:.75 } }
+.fx-dgm .badge { fill:var(--accent-soft); }
+.fx-dgm .badge-ring { fill:none; stroke:var(--accent); stroke-width:1; opacity:.45; }
+.fx-dgm .nd.hl .badge { fill:var(--accent); }
+.fx-dgm .ico { fill:none; stroke:var(--accent); stroke-width:1.9; stroke-linecap:round; stroke-linejoin:round; }
+.fx-dgm .nd.hl .ico { stroke:var(--accent-fg); }
+.fx-dgm .t2 { font-family:var(--ff-body); font-size:13.5px; font-weight:650; fill:var(--fg); }
+.fx-dgm .st2 { font-family:var(--ff-mono); font-size:10.5px; fill:var(--fg-faint); letter-spacing:.02em; }
+.fx-dgm .nd.hl .t2 { fill:var(--accent); }
+.fx-dgm .edge path { fill:none; }
+.fx-dgm .edge .flow { stroke:var(--line-strong); stroke-width:1.4; }
+.fx-dgm .edge .dash { stroke:var(--accent); stroke-width:1.4; stroke-dasharray:3 9; opacity:.55; animation:dashFlow 1.1s linear infinite; }
+.fx-dgm .edge.hl .flow { stroke:color-mix(in srgb, var(--accent) 45%, transparent); stroke-width:2; }
+.fx-dgm .edge.hl .dash { stroke:var(--accent-2); opacity:.9; stroke-width:2; }
+@keyframes dashFlow { to { stroke-dashoffset:-12 } }
+.fx-dgm .pkt { fill:var(--accent); filter:drop-shadow(0 0 4px var(--accent)); }
+.fx-dgm .edge.hl .pkt { fill:var(--accent-2); filter:drop-shadow(0 0 6px var(--accent-2)); }
+.fx-dgm .pill rect { fill:var(--bg); stroke:var(--line-strong); stroke-width:1; }
+.fx-dgm .pill text { font-family:var(--ff-mono); font-size:10px; fill:var(--fg-muted); text-anchor:middle; letter-spacing:.04em; }
+.fx-dgm .pill.hl rect { stroke:var(--accent); fill:color-mix(in srgb, var(--accent) 12%, var(--bg)); }
+.fx-dgm .pill.hl text { fill:var(--accent); }
+.dgm.anim svg.fx-dgm .edge .dash, .dgm.anim svg.fx-dgm .pkt, .dgm.anim svg.fx-dgm .pill { opacity:0; transition:opacity .6s ease 1s; }
+.dgm.anim.in svg.fx-dgm .edge .dash { opacity:.55; }
+.dgm.anim.in svg.fx-dgm .edge.hl .dash, .dgm.anim.in svg.fx-dgm .pkt, .dgm.anim.in svg.fx-dgm .pill { opacity:1; }
+.dgm-pan > svg.fx-dgm { background:radial-gradient(120% 90% at 60% 40%, color-mix(in srgb, var(--accent) 7%, var(--bg-sunken)), var(--bg-sunken)); border-color:var(--line-strong); border-radius:16px; padding:18px 14px; }
+@media (max-width:699px) { .dgm-pan > svg.fx-dgm { border-radius:0; } .dgm-pan { border-radius:16px; } }
+@media (prefers-reduced-motion: reduce) { .fx-dgm .dash, .fx-dgm .halo { animation:none; } .fx-dgm .pkt { display:none; } }
+
+/* live product link on the SAARC card */
+.live-link {
+  display:inline-flex; align-items:center; gap:8px; margin-top:10px; width:fit-content;
+  font-family:var(--ff-mono); font-size:.74rem; letter-spacing:.1em; text-transform:uppercase; text-decoration:none;
+  color:var(--accent); border:1px solid color-mix(in srgb, var(--accent) 45%, transparent); border-radius:999px; padding:6px 12px;
+  background:var(--accent-soft); transition:box-shadow .2s, transform .2s;
+}
+.live-link:hover { box-shadow:0 0 0 4px var(--accent-soft), 0 0 22px -4px var(--accent); transform:translateY(-1px); }
+.ll-dot { width:7px; height:7px; border-radius:50%; background:var(--live); box-shadow:0 0 0 3px color-mix(in srgb, var(--live) 25%, transparent); animation:blink 1.6s ease-in-out infinite; }

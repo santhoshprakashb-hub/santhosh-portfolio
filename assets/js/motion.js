@@ -349,7 +349,7 @@
     afterBoot();
   }
 
-  /* ---------------------------------------- live service mesh (hero) */
+  /* ---------------------------------------- holographic globe + grid floor (hero) */
   function startMesh() {
     var hero = $(".hero");
     if (!hero || !window.HTMLCanvasElement) return;
@@ -357,143 +357,143 @@
     cv.className = "mesh"; cv.setAttribute("aria-hidden", "true");
     hero.insertBefore(cv, hero.firstChild);
     var ctx = cv.getContext("2d");
-    var W = 0, H = 0, dpr = 1, nodes = [], packets = [], bursts = [], running = false, visible = true, raf = 0;
-    var mouse = { x: -9999, y: -9999, on: false };
+    var W = 0, H = 0, dpr = 1, running = false, visible = true, raf = 0;
     var col = {};
-    function readColors() {
-      col.accent = cssVar("--accent") || "#F0A848";
-      col.line = cssVar("--line-strong") || "#2D3B4B";
-      col.node = cssVar("--fg-faint") || "#7A8898";
-      col.live = cssVar("--live") || "#58C08A";
+    function rgb(c) {
+      c = (c || "").trim();
+      if (c.charAt(0) === "#") {
+        if (c.length === 4) c = "#" + c[1] + c[1] + c[2] + c[2] + c[3] + c[3];
+        return [parseInt(c.slice(1, 3), 16), parseInt(c.slice(3, 5), 16), parseInt(c.slice(5, 7), 16)];
+      }
+      var m = c.match(/[\d.]+/g); return m ? [+m[0], +m[1], +m[2]] : [128, 128, 128];
     }
+    function readColors() {
+      col.a = rgb(cssVar("--accent")); col.b = rgb(cssVar("--accent-2") || cssVar("--accent"));
+      col.n = rgb(cssVar("--fg-faint")); col.l = rgb(cssVar("--fg-muted"));
+    }
+    function rgba(c, a) { return "rgba(" + c[0] + "," + c[1] + "," + c[2] + "," + a.toFixed(3) + ")"; }
     readColors();
     new MutationObserver(readColors).observe(root, { attributes: true, attributeFilter: ["data-theme", "data-palette"] });
     if (window.matchMedia) { var mm = window.matchMedia("(prefers-color-scheme: light)"); if (mm.addEventListener) mm.addEventListener("change", readColors); }
 
+    var N = window.innerWidth < 700 ? 140 : 260, pts = [];
+    for (var i = 0; i < N; i++) {                       /* fibonacci sphere */
+      var y = 1 - (i / (N - 1)) * 2, r = Math.sqrt(1 - y * y), th = i * 2.399963;
+      pts.push([Math.cos(th) * r, y, Math.sin(th) * r]);
+    }
+    var arcs = [], rotY = 0, rotX = -0.32, vY = 0.0022, tX = -0.32, tV = 0.0022, gridT = 0, lastArc = 0;
+    var cx, cy, R, mouse = null;
     function size() {
-      var r = cv.getBoundingClientRect();
+      var rc = cv.getBoundingClientRect();
       dpr = Math.min(2, window.devicePixelRatio || 1);
-      W = r.width; H = r.height;
+      W = rc.width; H = rc.height;
       cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr);
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      var target = Math.round(Math.min(64, Math.max(20, (W * H) / 19000)));
-      while (nodes.length < target) nodes.push(mk());
-      nodes.length = target;
+      var narrow = W < 760;
+      cx = narrow ? W * 0.8 : W * 0.8; cy = narrow ? H * 0.16 : H * 0.34;
+      R = narrow ? Math.min(W, H) * 0.3 : Math.min(W * 0.2, H * 0.36);
     }
-    function mk() {
-      var big = Math.random() < 0.14;
-      return { x: Math.random() * (W || 800), y: Math.random() * (H || 600), vx: (Math.random() - 0.5) * 0.22, vy: (Math.random() - 0.5) * 0.22, r: big ? 2.6 : 1.4, hub: big, glow: 0 };
+    function proj(p) {
+      var x = p[0], y = p[1], z = p[2];
+      var cy1 = Math.cos(rotY), sy1 = Math.sin(rotY);
+      var x1 = x * cy1 + z * sy1, z1 = -x * sy1 + z * cy1;
+      var cx1 = Math.cos(rotX), sx1 = Math.sin(rotX);
+      var y2 = y * cx1 - z1 * sx1, z2 = y * sx1 + z1 * cx1;
+      var f = 2.6 / (2.6 + z2);
+      return [cx + x1 * R * f, cy + y2 * R * f, z2, f];
     }
-    var LINK = 150;
-    function neighbours(i) {
-      var a = nodes[i], out = [];
-      for (var j = 0; j < nodes.length; j++) {
-        if (j === i) continue;
-        var dx = nodes[j].x - a.x, dy = nodes[j].y - a.y;
-        if (dx * dx + dy * dy < LINK * LINK) out.push(j);
+    function slerp(a, b, t, lift) {
+      var d = a[0] * b[0] + a[1] * b[1] + a[2] * b[2], om = Math.acos(Math.max(-1, Math.min(1, d))), so = Math.sin(om) || 1;
+      var k1 = Math.sin((1 - t) * om) / so, k2 = Math.sin(t * om) / so, h = 1 + lift * Math.sin(Math.PI * t);
+      return [(a[0] * k1 + b[0] * k2) * h, (a[1] * k1 + b[1] * k2) * h, (a[2] * k1 + b[2] * k2) * h];
+    }
+    function newArc(from) {
+      var a = from != null ? from : (Math.random() * N) | 0, b = (Math.random() * N) | 0;
+      if (a === b) return;
+      arcs.push({ a: pts[a], b: pts[b], t: 0, sp: 0.006 + Math.random() * 0.008, lift: 0.18 + Math.random() * 0.25, life: 1 });
+    }
+    function ring(lat, alpha, colr) {
+      ctx.beginPath();
+      for (var k = 0; k <= 72; k++) {
+        var t = k / 72 * Math.PI * 2, r = Math.cos(lat);
+        var q = proj([Math.cos(t) * r, Math.sin(lat), Math.sin(t) * r]);
+        if (k === 0) ctx.moveTo(q[0], q[1]); else ctx.lineTo(q[0], q[1]);
       }
-      return out;
+      ctx.strokeStyle = rgba(colr, alpha); ctx.stroke();
     }
-    function spawn(from, hops) {
-      var nb = neighbours(from);
-      if (!nb.length) return;
-      var to = nb[(Math.random() * nb.length) | 0];
-      packets.push({ a: from, b: to, t: 0, sp: 0.012 + Math.random() * 0.014, hops: hops });
-    }
-    function nearest(x, y) {
-      var best = -1, bd = 1e12;
-      nodes.forEach(function (n, i) { var d = (n.x - x) * (n.x - x) + (n.y - y) * (n.y - y); if (d < bd) { bd = d; best = i; } });
-      return best;
-    }
-    function alpha(hex, a) {
-      if (hex.charAt(0) === "#" && (hex.length === 7 || hex.length === 4)) {
-        var h = hex.length === 4 ? hex.replace(/#(.)(.)(.)/, "#$1$1$2$2$3$3") : hex;
-        return "rgba(" + parseInt(h.slice(1, 3), 16) + "," + parseInt(h.slice(3, 5), 16) + "," + parseInt(h.slice(5, 7), 16) + "," + a + ")";
+    function grid() {
+      var horizon = H * 0.66, rows = 14, colsN = 22, vp = W * 0.62;
+      gridT = (gridT + 0.006) % 1;
+      ctx.lineWidth = 1;
+      for (var r2 = 0; r2 < rows; r2++) {
+        var z = (r2 + gridT) / rows, yy = horizon + Math.pow(z, 2.2) * (H - horizon);
+        ctx.strokeStyle = rgba(col.a, 0.05 + z * 0.22);
+        ctx.beginPath(); ctx.moveTo(0, yy); ctx.lineTo(W, yy); ctx.stroke();
       }
-      return hex;
+      for (var c2 = -colsN; c2 <= colsN; c2++) {
+        var xb = vp + c2 * (W / colsN) * 1.6;
+        ctx.strokeStyle = rgba(col.b, 0.12);
+        ctx.beginPath(); ctx.moveTo(vp + c2 * 6, horizon); ctx.lineTo(xb, H); ctx.stroke();
+      }
+      var g = ctx.createLinearGradient(0, horizon - 2, 0, horizon + 30);
+      g.addColorStop(0, rgba(col.a, 0.3)); g.addColorStop(1, rgba(col.a, 0));
+      ctx.fillStyle = g; ctx.fillRect(0, horizon - 1, W, 30);
+      /* fade the floor in from the right and out at the far edges */
+      ctx.globalCompositeOperation = "destination-in";
+      var m = ctx.createLinearGradient(0, 0, W, 0);
+      m.addColorStop(0, "rgba(0,0,0,0)"); m.addColorStop(0.45, "rgba(0,0,0,0)"); m.addColorStop(0.75, "rgba(0,0,0,1)"); m.addColorStop(1, "rgba(0,0,0,.2)");
+      ctx.fillStyle = m; ctx.fillRect(0, 0, W, H);
+      ctx.globalCompositeOperation = "source-over";
     }
-    var lastSpawn = 0;
     function tick(ts) {
-      raf = 0;
-      if (!running) return;
+      raf = 0; if (!running) return;
       ctx.clearRect(0, 0, W, H);
-      var i, j, a, b, dx, dy, d2;
-      for (i = 0; i < nodes.length; i++) {
-        a = nodes[i];
-        if (mouse.on) {
-          dx = mouse.x - a.x; dy = mouse.y - a.y; d2 = dx * dx + dy * dy;
-          if (d2 < 200 * 200 && d2 > 1) { var f = 0.018 * (1 - Math.sqrt(d2) / 200); a.vx += dx * f * 0.02; a.vy += dy * f * 0.02; }
-        }
-        a.vx *= 0.985; a.vy *= 0.985;
-        var sp = Math.hypot(a.vx, a.vy);
-        if (sp < 0.06) { a.vx += (Math.random() - 0.5) * 0.03; a.vy += (Math.random() - 0.5) * 0.03; }
-        a.x += a.vx; a.y += a.vy;
-        if (a.x < -20) a.x = W + 20; else if (a.x > W + 20) a.x = -20;
-        if (a.y < -20) a.y = H + 20; else if (a.y > H + 20) a.y = -20;
-        a.glow *= 0.94;
-      }
-      /* edges */
+      vY += (tV - vY) * 0.04; rotY += vY; rotX += (tX - rotX) * 0.05;
+      grid();
+      /* halo */
+      var hg = ctx.createRadialGradient(cx, cy, R * 0.2, cx, cy, R * 1.35);
+      hg.addColorStop(0, rgba(col.a, 0.10)); hg.addColorStop(0.6, rgba(col.b, 0.05)); hg.addColorStop(1, rgba(col.a, 0));
+      ctx.fillStyle = hg; ctx.beginPath(); ctx.arc(cx, cy, R * 1.35, 0, 6.283); ctx.fill();
+      /* latitude rings + equator */
       ctx.lineWidth = 1;
-      for (i = 0; i < nodes.length; i++) {
-        a = nodes[i];
-        for (j = i + 1; j < nodes.length; j++) {
-          b = nodes[j]; dx = b.x - a.x; dy = b.y - a.y; d2 = dx * dx + dy * dy;
-          if (d2 < LINK * LINK) {
-            ctx.strokeStyle = alpha(col.line, (1 - Math.sqrt(d2) / LINK) * 0.55);
-            ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y); ctx.stroke();
+      [-1.0, -0.5, 0.5, 1.0].forEach(function (l) { ring(l, 0.10, col.l); });
+      ring(0, 0.35, col.a);
+      /* points, back to front */
+      var P = pts.map(proj).sort(function (p, q) { return p[2] - q[2]; });
+      for (var i = 0; i < P.length; i++) {
+        var p = P[i], front = (1 - p[2]) / 2;          /* 0 back, 1 front */
+        ctx.fillStyle = front > 0.55 ? rgba(col.a, 0.25 + front * 0.65) : rgba(col.n, 0.12 + front * 0.4);
+        var s = 0.6 + front * 1.7 * p[3];
+        ctx.fillRect(p[0] - s / 2, p[1] - s / 2, s, s);
+      }
+      /* arcs with travelling pulses */
+      if (ts - lastArc > 420 && arcs.length < 9) { lastArc = ts; newArc(); }
+      for (var k = arcs.length - 1; k >= 0; k--) {
+        var A = arcs[k]; A.t += A.sp;
+        if (A.t > 1.35) { arcs.splice(k, 1); continue; }
+        var head = Math.min(1, A.t), tail = Math.max(0, A.t - 0.45), steps = 26;
+        ctx.lineWidth = 1.4;
+        var prev = null;
+        for (var s2 = 0; s2 <= steps; s2++) {
+          var t = tail + (head - tail) * s2 / steps, q = proj(slerp(A.a, A.b, t, A.lift));
+          if (prev) {
+            var al = (s2 / steps) * 0.9 * (q[2] < 0.2 ? 1 : 0.35);
+            ctx.strokeStyle = rgba(s2 / steps > 0.5 ? col.a : col.b, al);
+            ctx.beginPath(); ctx.moveTo(prev[0], prev[1]); ctx.lineTo(q[0], q[1]); ctx.stroke();
           }
+          prev = q;
+        }
+        if (A.t <= 1 && prev) {
+          ctx.fillStyle = rgba(col.a, 0.95); ctx.beginPath(); ctx.arc(prev[0], prev[1], 2.2, 0, 6.283); ctx.fill();
+          ctx.fillStyle = rgba(col.a, 0.25); ctx.beginPath(); ctx.arc(prev[0], prev[1], 6, 0, 6.283); ctx.fill();
+        } else if (prev) {
+          var pr = (A.t - 1) / 0.35;
+          ctx.strokeStyle = rgba(col.b, 0.6 * (1 - pr)); ctx.beginPath(); ctx.arc(prev[0], prev[1], 3 + pr * 14, 0, 6.283); ctx.stroke();
         }
       }
-      /* cursor links */
-      if (mouse.on) {
-        for (i = 0; i < nodes.length; i++) {
-          a = nodes[i]; dx = a.x - mouse.x; dy = a.y - mouse.y; d2 = dx * dx + dy * dy;
-          if (d2 < 170 * 170) {
-            ctx.strokeStyle = alpha(col.accent, (1 - Math.sqrt(d2) / 170) * 0.5);
-            ctx.beginPath(); ctx.moveTo(mouse.x, mouse.y); ctx.lineTo(a.x, a.y); ctx.stroke();
-            a.glow = Math.max(a.glow, 0.6);
-          }
-        }
-      }
-      /* packets */
-      if (ts - lastSpawn > 260 && packets.length < 26) { lastSpawn = ts; spawn((Math.random() * nodes.length) | 0, 2 + ((Math.random() * 3) | 0)); }
-      for (i = packets.length - 1; i >= 0; i--) {
-        var p = packets[i];
-        a = nodes[p.a]; b = nodes[p.b];
-        if (!a || !b) { packets.splice(i, 1); continue; }
-        p.t += p.sp;
-        var x = a.x + (b.x - a.x) * p.t, y = a.y + (b.y - a.y) * p.t;
-        var tx = a.x + (b.x - a.x) * Math.max(0, p.t - 0.22), ty = a.y + (b.y - a.y) * Math.max(0, p.t - 0.22);
-        var g = ctx.createLinearGradient(tx, ty, x, y);
-        g.addColorStop(0, alpha(col.accent, 0)); g.addColorStop(1, alpha(col.accent, 0.85));
-        ctx.strokeStyle = g; ctx.lineWidth = 1.6;
-        ctx.beginPath(); ctx.moveTo(tx, ty); ctx.lineTo(x, y); ctx.stroke();
-        ctx.fillStyle = col.accent; ctx.beginPath(); ctx.arc(x, y, 1.8, 0, 6.283); ctx.fill();
-        if (p.t >= 1) {
-          b.glow = 1;
-          packets.splice(i, 1);
-          if (p.hops > 0) spawn(p.b, p.hops - 1);
-        }
-      }
-      ctx.lineWidth = 1;
-      /* nodes */
-      for (i = 0; i < nodes.length; i++) {
-        a = nodes[i];
-        if (a.glow > 0.05) {
-          ctx.fillStyle = alpha(a.glow > 0.8 ? col.live : col.accent, a.glow * 0.22);
-          ctx.beginPath(); ctx.arc(a.x, a.y, a.r + 7 * a.glow, 0, 6.283); ctx.fill();
-        }
-        ctx.fillStyle = a.glow > 0.3 ? col.accent : alpha(col.node, a.hub ? 0.9 : 0.6);
-        ctx.beginPath(); ctx.arc(a.x, a.y, a.r, 0, 6.283); ctx.fill();
-        if (a.hub) { ctx.strokeStyle = alpha(col.node, 0.35); ctx.beginPath(); ctx.arc(a.x, a.y, a.r + 3.5, 0, 6.283); ctx.stroke(); }
-      }
-      /* click bursts: expanding ring */
-      for (i = bursts.length - 1; i >= 0; i--) {
-        var bu = bursts[i]; bu.r += 2.4; bu.a *= 0.94;
-        ctx.strokeStyle = alpha(col.accent, bu.a);
-        ctx.beginPath(); ctx.arc(bu.x, bu.y, bu.r, 0, 6.283); ctx.stroke();
-        if (bu.a < 0.03) bursts.splice(i, 1);
-      }
+      /* orbiting satellite */
+      var st = ts / 2600, sp = proj([Math.cos(st) * 1.32, Math.sin(st * 0.7) * 0.25, Math.sin(st) * 1.32]);
+      ctx.fillStyle = rgba(col.b, sp[2] < 0 ? 0.95 : 0.35); ctx.beginPath(); ctx.arc(sp[0], sp[1], 2.6, 0, 6.283); ctx.fill();
       raf = requestAnimationFrame(tick);
     }
     function play() { if (!running && visible && !document.hidden) { running = true; raf = requestAnimationFrame(tick); } }
@@ -504,18 +504,17 @@
     var rto;
     window.addEventListener("resize", function () { clearTimeout(rto); rto = setTimeout(size, 120); }, { passive: true });
     document.addEventListener("visibilitychange", function () { if (document.hidden) pause(); else play(); });
-    if ("IntersectionObserver" in window) {
-      new IntersectionObserver(function (en) { visible = en[0].isIntersecting; if (visible) play(); else pause(); }).observe(hero);
-    }
+    if ("IntersectionObserver" in window) new IntersectionObserver(function (en) { visible = en[0].isIntersecting; if (visible) play(); else pause(); }).observe(hero);
     if (finePointer) {
-      hero.addEventListener("pointermove", function (e) { var r = cv.getBoundingClientRect(); mouse.x = e.clientX - r.left; mouse.y = e.clientY - r.top; mouse.on = true; }, { passive: true });
-      hero.addEventListener("pointerleave", function () { mouse.on = false; });
+      hero.addEventListener("pointermove", function (e) {
+        var rc = cv.getBoundingClientRect(), mx = (e.clientX - rc.left) / W - 0.5, my = (e.clientY - rc.top) / H - 0.5;
+        tV = 0.0022 + mx * 0.012; tX = -0.32 + my * 0.6;
+      }, { passive: true });
+      hero.addEventListener("pointerleave", function () { tV = 0.0022; tX = -0.32; });
       hero.addEventListener("click", function (e) {
         if (e.target.closest("a,button")) return;
-        var r = cv.getBoundingClientRect(), x = e.clientX - r.left, y = e.clientY - r.top;
-        bursts.push({ x: x, y: y, r: 4, a: 0.7 });
-        var n = nearest(x, y);
-        if (n >= 0) { nodes[n].glow = 1; for (var k = 0; k < 5; k++) spawn(n, 4); }
+        var src = (Math.random() * N) | 0; for (var j = 0; j < 6; j++) newArc(src);
+        vY += 0.03;
       });
     }
   }
