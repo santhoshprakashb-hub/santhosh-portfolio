@@ -26,16 +26,15 @@
 
   /* ---------------------------------------------------------- markup */
   var SVG =
-    '<div class="rb-holo" aria-hidden="true">' +
-    '<span class="rb-orb"></span><span class="rb-grid"></span>' +
-    '<span class="rb-ring r1"></span><span class="rb-ring r2"></span>' +
-    '<picture><source srcset="assets/img/byte-robot.webp" type="image/webp"><img src="assets/img/byte-robot.png" alt="" width="320" height="320" draggable="false"></picture>' +
-    '<span class="rb-scan"></span></div>';
+    '<div class="rb-fig" aria-hidden="true">' +
+    '<picture class="rb-body"><source srcset="assets/img/byte-body.webp" type="image/webp"><img src="assets/img/byte-body.png" alt="" width="240" height="279" draggable="false"></picture>' +
+    '<picture class="rb-arm"><source srcset="assets/img/byte-arm.webp" type="image/webp"><img src="assets/img/byte-arm.png" alt="" width="240" height="279" draggable="false"></picture>' +
+    '</div>';
 
   var wrap = document.createElement("div");
   wrap.className = "rb-wrap";
   wrap.innerHTML =
-    '<button class="rb-bot" type="button" aria-label="Byte, your guide. Show or hide what Byte says" aria-expanded="true">' +
+    '<button class="rb-bot" type="button" aria-label="Chat with Byte, your guide" title="Chat with Byte" aria-expanded="true">' +
     '<div class="rb-float">' + SVG + '</div><span class="rb-shadow"></span></button>' +
     '<div class="rb-bubble" role="region" aria-label="Byte explains this section">' +
     '<div class="rb-head"><span class="rb-name">Byte</span><span class="rb-chip" id="rbChip">hello</span>' +
@@ -107,7 +106,7 @@
 
   /* ---------------------------------------------------------- bubble */
   var current = null, typeTimer = null, autoHide = null;
-  var minimised = store.get("sb-byte-min") === "1";
+  var minimised = true;   /* the chat opens only when the visitor clicks Byte */
   function showBubble(show) {
     minimised = !show;
     bubble.hidden = !show;
@@ -136,7 +135,7 @@
   function wave() {
     if (reduce) return;
     bot.classList.remove("waving"); void bot.offsetWidth; bot.classList.add("waving");
-    setTimeout(function () { bot.classList.remove("waving"); }, 2200);
+    setTimeout(function () { bot.classList.remove("waving"); }, 2700);
   }
   function say(id, force) {
     if (!SAY[id] || (id === current && !force)) return;
@@ -180,7 +179,7 @@
 
   /* the hologram tilts toward the pointer */
   if (!reduce && window.matchMedia && window.matchMedia("(pointer:fine)").matches) {
-    var holo = wrap.querySelector(".rb-holo");
+    var holo = wrap.querySelector(".rb-fig");
     document.addEventListener("pointermove", function (e) {
       var r = bot.getBoundingClientRect(), cx = r.left + r.width / 2, cy = r.top + r.height / 2;
       var dx = Math.max(-1, Math.min(1, (e.clientX - cx) / 500)), dy = Math.max(-1, Math.min(1, (e.clientY - cy) / 500));
@@ -189,12 +188,14 @@
   }
 
   /* start: wait for the boot screen to finish */
-  if (minimised) { bubble.hidden = true; bot.setAttribute("aria-expanded", "false"); }
+  bubble.hidden = true; bot.setAttribute("aria-expanded", "false");
   var startDelay = root.classList.contains("boot") ? 1700 : 500;
   wrap.hidden = true;
   setTimeout(function () {
     wrap.hidden = false;
     say(activeSection(), true);
-    if (!minimised) wave();
+    wave();
+    /* a friendly wave now and then while the chat is closed */
+    setInterval(function () { if (minimised && !document.hidden) wave(); }, 22000);
   }, startDelay);
 })();

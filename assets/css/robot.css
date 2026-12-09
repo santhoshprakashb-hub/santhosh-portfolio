@@ -7,7 +7,7 @@
 .rb-wrap[hidden] { display:none; }
 
 .rb-bot {
-  position:relative; width:124px; height:124px; padding:0; border:0; background:none; cursor:pointer;
+  position:relative; width:104px; height:121px; padding:0; border:0; background:none; cursor:pointer;
   animation:rbIn .9s cubic-bezier(.2,.9,.25,1.15) both;
 }
 .rb-bot:focus-visible { outline:2px solid var(--accent); outline-offset:4px; border-radius:16px; }
@@ -77,52 +77,35 @@
 @keyframes rbNudge { 50% { box-shadow:0 0 0 5px var(--accent-soft) } }
 .rb-btn svg { width:12px; height:12px; }
 
-/* holographic robot image */
-.rb-holo { position:relative; width:100%; height:100%; isolation:isolate; transition:transform .25s ease-out; transform-style:preserve-3d; }
-.rb-holo picture { position:absolute; inset:4% 6% 0; z-index:3; }
-.rb-holo img {
-  width:100%; height:100%; object-fit:contain; object-position:50% 100%; display:block; user-select:none;
-  -webkit-mask-image:linear-gradient(to bottom, #000 70%, transparent 100%); mask-image:linear-gradient(to bottom, #000 70%, transparent 100%);
-  filter:drop-shadow(0 0 10px color-mix(in srgb, var(--accent) 55%, transparent)) saturate(1.05);
+/* Byte: body + separate arm that waves from the shoulder */
+.rb-fig { position:relative; width:100%; height:100%; transition:transform .25s ease-out; }
+.rb-fig picture { position:absolute; inset:0; }
+.rb-fig img { width:100%; height:100%; object-fit:contain; display:block; user-select:none;
+  filter:drop-shadow(0 8px 12px rgba(0,0,0,.3)) drop-shadow(0 0 10px color-mix(in srgb, var(--accent) 25%, transparent)); }
+.rb-arm { transform-origin:65.4% 61.4%; }
+.rb-bot.waving .rb-arm { animation:rbArmWave 2.6s cubic-bezier(.45,.05,.35,1) both; }
+@keyframes rbArmWave {
+  0%   { transform:rotate(0deg) }
+  18%  { transform:rotate(-100deg) }
+  30%  { transform:rotate(-116deg) }
+  42%  { transform:rotate(-88deg) }
+  54%  { transform:rotate(-116deg) }
+  66%  { transform:rotate(-88deg) }
+  80%  { transform:rotate(-104deg) }
+  100% { transform:rotate(0deg) }
 }
-.rb-orb {
-  position:absolute; z-index:1; inset:10%; border-radius:50%;
-  background:radial-gradient(circle at 50% 45%, color-mix(in srgb, var(--accent) 60%, transparent), color-mix(in srgb, var(--accent-2, var(--accent)) 30%, transparent) 50%, transparent 72%);
-  filter:blur(8px); opacity:.85; animation:rbOrb 4.5s ease-in-out infinite;
-}
-@keyframes rbOrb { 50% { transform:scale(1.1); opacity:1 } }
-.rb-bot.talking .rb-orb { animation:rbOrbTalk .35s ease-in-out infinite alternate; }
-@keyframes rbOrbTalk { from { transform:scale(.95); opacity:.7 } to { transform:scale(1.18); opacity:1 } }
-.rb-grid {
-  position:absolute; z-index:0; inset:-8%;
-  background-image:linear-gradient(var(--line-strong) 1px, transparent 1px), linear-gradient(90deg, var(--line-strong) 1px, transparent 1px);
-  background-size:12px 12px; opacity:.5;
-  -webkit-mask-image:radial-gradient(closest-side, #000, transparent); mask-image:radial-gradient(closest-side, #000, transparent);
-}
-.rb-ring { position:absolute; z-index:2; left:50%; border-radius:50%; pointer-events:none; transform:translate(-50%,-50%) rotateX(72deg); }
-.rb-ring.r1 { top:46%; width:112%; aspect-ratio:1; border:1px dashed color-mix(in srgb, var(--accent) 65%, transparent); animation:rbRing 12s linear infinite; }
-.rb-ring.r2 { top:98%; width:80%; aspect-ratio:1; border:1.5px solid color-mix(in srgb, var(--accent-2, var(--accent)) 70%, transparent);
-  box-shadow:0 0 14px var(--accent-soft), inset 0 0 14px var(--accent-soft); animation:rbRing 7s linear infinite reverse; }
-@keyframes rbRing { to { transform:translate(-50%,-50%) rotateX(72deg) rotateZ(360deg) } }
-.rb-scan {
-  position:absolute; z-index:4; left:14%; right:14%; height:2px; top:8%; border-radius:2px; pointer-events:none;
-  background:linear-gradient(90deg, transparent, var(--accent), transparent); box-shadow:0 0 10px 2px var(--accent-soft);
-  animation:rbScan 4.2s cubic-bezier(.5,0,.5,1) infinite 1s;
-}
-@keyframes rbScan { 0% { top:8%; opacity:0 } 10% { opacity:.9 } 55% { top:86%; opacity:.9 } 62%,100% { top:90%; opacity:0 } }
-.rb-bot.waving .rb-holo { animation:rbWiggle .45s ease-in-out 4 alternate; }
-@keyframes rbWiggle { from { rotate:-6deg } to { rotate:6deg } }
-.rb-bot:hover .rb-orb { opacity:1; }
+.rb-bot.talking .rb-fig { animation:rbTalkBob .32s ease-in-out infinite alternate; }
+@keyframes rbTalkBob { to { transform:translateY(-2px) scale(1.02) } }
+.rb-bot[aria-expanded="false"]:hover .rb-fig { transform:scale(1.06) rotate(-3deg); }
 
 @media (max-width:700px) {
   .rb-wrap { right:8px; bottom:8px; gap:2px; }
-  .rb-bot { width:84px; height:84px; }
+  .rb-bot { width:74px; height:86px; }
   .rb-bubble { width:min(270px, calc(100vw - 100px)); margin-bottom:40px; padding:11px 12px 9px; }
   .rb-text { font-size:.84rem; min-height:0; }
 }
 @media (prefers-reduced-motion: reduce) {
   .rb-bot, .rb-float, .rb-shadow, .rb-eyes, .rb-tip, .rb-thrust, .rb-bubble, .rb-btn.nudge { animation:none !important; }
-  .rb-orb, .rb-ring, .rb-scan, .rb-bot.waving .rb-holo, .rb-bot.talking .rb-orb { animation:none !important; }
-  .rb-scan { display:none; }
+  .rb-bot.waving .rb-arm, .rb-bot.talking .rb-fig { animation:none !important; }
 }
 @media print { .rb-wrap { display:none !important; } }
