@@ -264,8 +264,19 @@ section.fx-line.seen::before { animation:lineDraw 1.6s cubic-bezier(.65,0,.35,1)
 .rail { scrollbar-width:none; }
 .rail::-webkit-scrollbar { display:none; }
 @media (max-height:820px) { nav.rail-nav a { padding-top:5px; padding-bottom:5px; } .rail-foot { gap:9px; } }
-@media (max-height:760px) { .hud { display:none !important; } }
-@media (max-height:640px) { .rail-links { display:none; } nav.rail-nav a { padding-top:3px; padding-bottom:3px; font-size:.82rem; } }
+@media (max-height:720px) { nav.rail-nav a { padding-top:3px; padding-bottom:3px; } .rail-foot { gap:7px; } .hud { padding:8px 10px; gap:3px; } }
+@media (max-height:640px) { nav.rail-nav a { padding-top:2px; padding-bottom:2px; font-size:.82rem; } .hud-spark { display:none; } }
+
+/* social icons in the rail */
+.rail-icons { display:flex; gap:8px; }
+.rail-icons a {
+  display:inline-grid; place-items:center; width:34px; height:34px; border-radius:9px;
+  color:var(--fg-muted); border:1px solid var(--line-strong); background:var(--bg-raised);
+  transition:color .18s, border-color .18s, box-shadow .2s, transform .2s;
+}
+.rail-icons a:hover, .rail-icons a:focus-visible { color:var(--accent); border-color:var(--accent); box-shadow:0 0 0 3px var(--accent-soft), 0 0 18px -6px var(--accent); transform:translateY(-2px); }
+.rail-icons svg { width:18px; height:18px; }
+.rail-icons .sk { fill:none; stroke:currentColor; stroke-width:1.8; stroke-linecap:round; stroke-linejoin:round; }
 
 /* ---------------------------------------------------- holographic portrait */
 .portrait-frame.holo { padding:0; isolation:isolate; aspect-ratio:4/5; }
