@@ -26,38 +26,11 @@
 
   /* ---------------------------------------------------------- markup */
   var SVG =
-    '<svg viewBox="0 0 120 152" aria-hidden="true" focusable="false">' +
-    '<defs><linearGradient id="rbShell" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#D3DCE8"/></linearGradient>' +
-    '<radialGradient id="rbVisor" cx=".35" cy=".3" r=".9"><stop offset="0" stop-color="#26324A"/><stop offset="1" stop-color="#070B14"/></radialGradient></defs>' +
-    /* thruster */
-    '<ellipse class="rb-glow" cx="60" cy="140" rx="14" ry="6"/>' +
-    '<path class="rb-thrust rb-acc" d="M52 128 Q60 150 68 128 Z" opacity=".8"/>' +
-    /* antenna */
-    '<line x1="60" y1="22" x2="60" y2="9" stroke="#9AA8BC" stroke-width="3" stroke-linecap="round"/>' +
-    '<circle class="rb-glow" cx="60" cy="7" r="7"/><circle class="rb-tip rb-acc" cx="60" cy="7" r="4.5"/>' +
-    /* resting arm */
-    '<rect x="21" y="92" width="13" height="27" rx="6.5" fill="url(#rbShell)" stroke="#B9C4D3" stroke-width="1" transform="rotate(14 27 94)"/>' +
-    '<circle cx="22" cy="120" r="6" fill="#2B3A55"/>' +
-    /* body */
-    '<rect x="32" y="86" width="56" height="44" rx="20" fill="url(#rbShell)" stroke="#B9C4D3" stroke-width="1"/>' +
-    '<path d="M38 112 Q60 122 82 112" stroke="#2B3A55" stroke-width="5" fill="none" stroke-linecap="round" opacity=".85"/>' +
-    '<circle cx="60" cy="102" r="8.5" fill="#2B3A55"/><circle class="rb-acc" cx="60" cy="102" r="5"/><circle class="rb-glow" cx="60" cy="102" r="8"/>' +
-    /* waving arm */
-    '<g class="rb-arm"><rect x="86" y="70" width="13" height="30" rx="6.5" fill="url(#rbShell)" stroke="#B9C4D3" stroke-width="1" transform="rotate(-24 92 98)"/>' +
-    '<circle cx="104" cy="68" r="7" fill="#2B3A55"/><circle class="rb-acc" cx="104" cy="68" r="2.6" opacity=".9"/></g>' +
-    /* head */
-    '<circle cx="15" cy="52" r="10" fill="#2B3A55"/><circle class="rb-acc" cx="13" cy="52" r="5"/>' +
-    '<circle cx="105" cy="52" r="10" fill="#2B3A55"/><circle class="rb-acc" cx="107" cy="52" r="5"/>' +
-    '<rect x="17" y="20" width="86" height="66" rx="31" fill="url(#rbShell)" stroke="#B9C4D3" stroke-width="1"/>' +
-    '<path d="M30 28 Q44 21 60 21" stroke="#FFFFFF" stroke-width="3" fill="none" stroke-linecap="round" opacity=".9"/>' +
-    '<rect x="27" y="33" width="66" height="42" rx="19" fill="url(#rbVisor)"/>' +
-    '<path d="M34 40 Q42 36 50 36" stroke="#FFFFFF" stroke-width="2" fill="none" stroke-linecap="round" opacity=".25"/>' +
-    '<g class="rb-eyes-move"><g class="rb-eyes">' +
-    '<ellipse class="rb-glow" cx="47" cy="52" rx="8" ry="9"/><ellipse class="rb-glow" cx="73" cy="52" rx="8" ry="9"/>' +
-    '<ellipse class="rb-acc" cx="47" cy="52" rx="5.5" ry="6.8"/><ellipse class="rb-acc" cx="73" cy="52" rx="5.5" ry="6.8"/>' +
-    '<circle cx="45" cy="49" r="1.6" fill="#FFFFFF" opacity=".9"/><circle cx="71" cy="49" r="1.6" fill="#FFFFFF" opacity=".9"/></g>' +
-    '<path class="rb-mouth rb-acc-s" d="M53 64 Q60 69.5 67 64" stroke-width="2.6" stroke-linecap="round"/></g>' +
-    '</svg>';
+    '<div class="rb-holo" aria-hidden="true">' +
+    '<span class="rb-orb"></span><span class="rb-grid"></span>' +
+    '<span class="rb-ring r1"></span><span class="rb-ring r2"></span>' +
+    '<picture><source srcset="assets/img/byte-robot.webp" type="image/webp"><img src="assets/img/byte-robot.png" alt="" width="320" height="320" draggable="false"></picture>' +
+    '<span class="rb-scan"></span></div>';
 
   var wrap = document.createElement("div");
   wrap.className = "rb-wrap";
@@ -80,7 +53,6 @@
   var textEl = wrap.querySelector("#rbText");
   var chipEl = wrap.querySelector("#rbChip");
   var voiceBtn = wrap.querySelector("#rbVoice");
-  var eyes = wrap.querySelector(".rb-eyes-move");
 
   /* ---------------------------------------------------------- voice */
   var synth = window.speechSynthesis;
@@ -206,12 +178,13 @@
     settle = setTimeout(function () { say(activeSection()); }, 650);
   }, { passive: true });
 
-  /* eyes follow the pointer */
+  /* the hologram tilts toward the pointer */
   if (!reduce && window.matchMedia && window.matchMedia("(pointer:fine)").matches) {
+    var holo = wrap.querySelector(".rb-holo");
     document.addEventListener("pointermove", function (e) {
-      var r = bot.getBoundingClientRect(), cx = r.left + r.width / 2, cy = r.top + r.height * 0.35;
-      var dx = e.clientX - cx, dy = e.clientY - cy, d = Math.max(1, Math.hypot(dx, dy));
-      eyes.style.transform = "translate(" + (dx / d * 3).toFixed(2) + "px," + (dy / d * 2.4).toFixed(2) + "px)";
+      var r = bot.getBoundingClientRect(), cx = r.left + r.width / 2, cy = r.top + r.height / 2;
+      var dx = Math.max(-1, Math.min(1, (e.clientX - cx) / 500)), dy = Math.max(-1, Math.min(1, (e.clientY - cy) / 500));
+      holo.style.transform = "perspective(400px) rotateY(" + (dx * 14).toFixed(1) + "deg) rotateX(" + (-dy * 10).toFixed(1) + "deg)";
     }, { passive: true });
   }
 
