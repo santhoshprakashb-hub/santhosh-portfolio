@@ -267,48 +267,6 @@ section.fx-line.seen::before { animation:lineDraw 1.6s cubic-bezier(.65,0,.35,1)
 @media (max-height:760px) { .hud { display:none !important; } }
 @media (max-height:640px) { .rail-links { display:none; } nav.rail-nav a { padding-top:3px; padding-bottom:3px; font-size:.82rem; } }
 
-/* ---------------------------------------------------- holographic portrait */
-.portrait-frame.holo { padding:0; isolation:isolate; aspect-ratio:4/5; }
-.portrait-frame.holo::before { display:none; }
-.portrait-frame.holo picture { position:absolute; inset:0; z-index:3; }
-.portrait-frame.holo img {
-  width:100%; height:100%; border:0; border-radius:0; background:none; object-fit:contain; object-position:50% 100%;
-  -webkit-mask-image:linear-gradient(to bottom, #000 62%, transparent 98%), linear-gradient(to right, transparent 0, #000 14%, #000 86%, transparent 100%);
-  -webkit-mask-composite:source-in;
-  mask-image:linear-gradient(to bottom, #000 62%, transparent 98%), linear-gradient(to right, transparent 0, #000 14%, #000 86%, transparent 100%);
-  mask-composite:intersect;
-  filter:saturate(.95) contrast(1.04) drop-shadow(0 0 22px var(--accent-soft));
-}
-.holo-orb {
-  position:absolute; z-index:1; left:8%; right:8%; top:6%; aspect-ratio:1; border-radius:50%;
-  background:radial-gradient(circle at 50% 45%, color-mix(in srgb, var(--accent) 55%, transparent), color-mix(in srgb, var(--accent-2) 30%, transparent) 45%, transparent 70%);
-  filter:blur(14px); opacity:.75; animation:orbPulse 6s ease-in-out infinite;
-}
-@keyframes orbPulse { 50% { transform:scale(1.07); opacity:.95 } }
-.holo-grid {
-  position:absolute; z-index:0; inset:-6% -10% 10%;
-  background-image:linear-gradient(var(--line-strong) 1px, transparent 1px), linear-gradient(90deg, var(--line-strong) 1px, transparent 1px);
-  background-size:22px 22px;
-  -webkit-mask-image:radial-gradient(closest-side, #000, transparent); mask-image:radial-gradient(closest-side, #000, transparent);
-  opacity:.55;
-}
-.holo-ring {
-  position:absolute; z-index:2; left:50%; top:38%; border-radius:50%; pointer-events:none;
-  border:1px solid color-mix(in srgb, var(--accent) 55%, transparent);
-  transform:translate(-50%,-50%) rotateX(72deg); transform-style:preserve-3d;
-}
-.holo-ring.r1 { width:108%; aspect-ratio:1; animation:ringSpin 14s linear infinite; border-style:dashed; }
-.holo-ring.r2 { width:86%; aspect-ratio:1; top:96%; border-color:color-mix(in srgb, var(--accent-2) 60%, transparent); box-shadow:0 0 18px var(--accent-soft), inset 0 0 18px var(--accent-soft); animation:ringSpin 9s linear infinite reverse; }
-@keyframes ringSpin { to { transform:translate(-50%,-50%) rotateX(72deg) rotateZ(360deg) } }
-.holo-scan {
-  position:absolute; z-index:4; left:12%; right:12%; height:2px; top:0; pointer-events:none; border-radius:2px;
-  background:linear-gradient(90deg, transparent, var(--accent), transparent);
-  box-shadow:0 0 12px 2px var(--accent-soft); opacity:.85;
-  animation:scan 5.5s cubic-bezier(.5,0,.5,1) infinite 1.5s;
-}
-@keyframes scan { 0% { top:4%; opacity:0 } 8% { opacity:.85 } 55% { top:88%; opacity:.85 } 62%,100% { top:92%; opacity:0 } }
-@media (prefers-reduced-motion: reduce) { .holo-orb, .holo-ring, .holo-scan { animation:none !important; } .holo-scan { display:none; } }
-
 /* ---------------------------------------------------- futuristic diagrams */
 .dgm svg.fx-dgm { overflow:visible; }
 .fx-dgm .dotp { fill:var(--line-strong); opacity:.55; }
