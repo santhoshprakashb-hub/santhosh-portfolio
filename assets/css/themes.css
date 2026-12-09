@@ -1,0 +1,47 @@
+/* themes.css: colour schemes the visitor can pick. Amber is the default in styles.css. */
+:root[data-palette="cyan"] { --bg:#061015; --bg-raised:#0B1820; --bg-sunken:#03090C; --line:#142630; --line-strong:#21414E; --fg:#E3F2F5; --fg-muted:#8AA4AD; --fg-faint:#6F8C96; --accent:#2DD4E6; --accent-soft:rgba(45,212,230,.13); --accent-fg:#061015; --live:#4ADE80; }
+@media (prefers-color-scheme: light) { :root[data-palette="cyan"]:not([data-theme="dark"]) { --bg:#F3F8F9; --bg-raised:#FFFFFF; --bg-sunken:#E5EEF0; --line:#D3E1E4; --line-strong:#AFC6CB; --fg:#0E1E24; --fg-muted:#4C626A; --fg-faint:#5A7078; --accent:#0B7285; --accent-soft:rgba(11,114,133,.10); --accent-fg:#FFFFFF; --live:#15803D; } }
+:root[data-palette="cyan"][data-theme="light"] { --bg:#F3F8F9; --bg-raised:#FFFFFF; --bg-sunken:#E5EEF0; --line:#D3E1E4; --line-strong:#AFC6CB; --fg:#0E1E24; --fg-muted:#4C626A; --fg-faint:#5A7078; --accent:#0B7285; --accent-soft:rgba(11,114,133,.10); --accent-fg:#FFFFFF; --live:#15803D; }
+:root[data-palette="violet"] { --bg:#0C0A14; --bg-raised:#13101F; --bg-sunken:#07060C; --line:#221D33; --line-strong:#372F50; --fg:#ECE8F5; --fg-muted:#9C94B3; --fg-faint:#847B9C; --accent:#A78BFA; --accent-soft:rgba(167,139,250,.14); --accent-fg:#0C0A14; --live:#4ADE80; }
+@media (prefers-color-scheme: light) { :root[data-palette="violet"]:not([data-theme="dark"]) { --bg:#F7F5FB; --bg-raised:#FFFFFF; --bg-sunken:#ECE8F4; --line:#DDD6EA; --line-strong:#BEB3D4; --fg:#19142A; --fg-muted:#5B5470; --fg-faint:#675F7D; --accent:#6D28D9; --accent-soft:rgba(109,40,217,.09); --accent-fg:#FFFFFF; --live:#15803D; } }
+:root[data-palette="violet"][data-theme="light"] { --bg:#F7F5FB; --bg-raised:#FFFFFF; --bg-sunken:#ECE8F4; --line:#DDD6EA; --line-strong:#BEB3D4; --fg:#19142A; --fg-muted:#5B5470; --fg-faint:#675F7D; --accent:#6D28D9; --accent-soft:rgba(109,40,217,.09); --accent-fg:#FFFFFF; --live:#15803D; }
+:root[data-palette="green"] { --bg:#070D0A; --bg-raised:#0D1611; --bg-sunken:#040805; --line:#18271E; --line-strong:#27412F; --fg:#E4F1E8; --fg-muted:#8BA595; --fg-faint:#728C7C; --accent:#4ADE80; --accent-soft:rgba(74,222,128,.12); --accent-fg:#070D0A; --live:#38BDF8; }
+@media (prefers-color-scheme: light) { :root[data-palette="green"]:not([data-theme="dark"]) { --bg:#F4F8F5; --bg-raised:#FFFFFF; --bg-sunken:#E6EEE8; --line:#D2E0D6; --line-strong:#AEC6B5; --fg:#0F1E15; --fg-muted:#4A6153; --fg-faint:#58705F; --accent:#15803D; --accent-soft:rgba(21,128,61,.10); --accent-fg:#FFFFFF; --live:#0369A1; } }
+:root[data-palette="green"][data-theme="light"] { --bg:#F4F8F5; --bg-raised:#FFFFFF; --bg-sunken:#E6EEE8; --line:#D2E0D6; --line-strong:#AEC6B5; --fg:#0F1E15; --fg-muted:#4A6153; --fg-faint:#58705F; --accent:#15803D; --accent-soft:rgba(21,128,61,.10); --accent-fg:#FFFFFF; --live:#0369A1; }
+:root[data-palette="blue"] { --bg:#080C16; --bg-raised:#0E1424; --bg-sunken:#04070D; --line:#1A2338; --line-strong:#2A3856; --fg:#E6ECF7; --fg-muted:#8F9BB3; --fg-faint:#77839C; --accent:#60A5FA; --accent-soft:rgba(96,165,250,.14); --accent-fg:#080C16; --live:#4ADE80; }
+@media (prefers-color-scheme: light) { :root[data-palette="blue"]:not([data-theme="dark"]) { --bg:#F5F7FB; --bg-raised:#FFFFFF; --bg-sunken:#E8EDF5; --line:#D6DEEA; --line-strong:#B2C0D6; --fg:#0F1729; --fg-muted:#4E5A70; --fg-faint:#5B677D; --accent:#1D4ED8; --accent-soft:rgba(29,78,216,.09); --accent-fg:#FFFFFF; --live:#15803D; } }
+:root[data-palette="blue"][data-theme="light"] { --bg:#F5F7FB; --bg-raised:#FFFFFF; --bg-sunken:#E8EDF5; --line:#D6DEEA; --line-strong:#B2C0D6; --fg:#0F1729; --fg-muted:#4E5A70; --fg-faint:#5B677D; --accent:#1D4ED8; --accent-soft:rgba(29,78,216,.09); --accent-fg:#FFFFFF; --live:#15803D; }
+
+/* palette picker */
+.pal-row { display:flex; gap:8px; align-items:center; flex-wrap:wrap; }
+.pal-btn {
+  display:inline-flex; align-items:center; gap:8px; font-family:var(--ff-mono); font-size:.72rem; letter-spacing:.12em; text-transform:uppercase;
+  color:var(--fg-muted); background:none; border:1px solid var(--line-strong); border-radius:3px; padding:6px 10px; cursor:pointer;
+}
+.pal-btn:hover { color:var(--accent); border-color:var(--accent); }
+.pal-btn .pal-dot { width:11px; height:11px; border-radius:50%; background:var(--accent); box-shadow:0 0 0 2px var(--accent-soft); }
+.pal-pop {
+  position:fixed; z-index:140; width:250px; background:var(--bg-raised); border:1px solid var(--line-strong); border-radius:8px;
+  box-shadow:0 24px 60px -24px rgba(0,0,0,.55); padding:12px; opacity:0; transform:translateY(6px); transition:opacity .16s, transform .2s cubic-bezier(.2,.75,.25,1); pointer-events:none;
+}
+.pal-pop.on { opacity:1; transform:none; pointer-events:auto; }
+.pal-pop h4 { margin:0 0 8px; font-family:var(--ff-mono); font-size:.66rem; letter-spacing:.16em; text-transform:uppercase; color:var(--fg-faint); font-weight:500; }
+.pal-opt {
+  display:flex; align-items:center; gap:10px; width:100%; text-align:left; background:none; border:1px solid transparent; border-radius:6px;
+  padding:7px 8px; cursor:pointer; color:var(--fg-muted); font:inherit; font-size:.88rem;
+}
+.pal-opt:hover { background:var(--accent-soft); color:var(--fg); }
+.pal-opt[aria-checked="true"] { border-color:var(--accent); color:var(--fg); }
+.pal-sw { display:flex; width:34px; height:18px; border-radius:4px; overflow:hidden; border:1px solid var(--line-strong); flex:none; }
+.pal-sw i { flex:1; }
+.pal-opt .pal-tick { margin-left:auto; color:var(--accent); font-family:var(--ff-mono); font-size:.75rem; visibility:hidden; }
+.pal-opt[aria-checked="true"] .pal-tick { visibility:visible; }
+.pal-modes { display:grid; grid-template-columns:repeat(3,1fr); gap:6px; margin-top:12px; }
+.pal-mode {
+  font-family:var(--ff-mono); font-size:.68rem; letter-spacing:.1em; text-transform:uppercase; color:var(--fg-muted);
+  background:var(--bg); border:1px solid var(--line-strong); border-radius:4px; padding:6px 0; cursor:pointer;
+}
+.pal-mode[aria-checked="true"] { color:var(--accent-fg); background:var(--accent); border-color:var(--accent); }
+.topbar .pal-btn { padding:6px 8px; }
+.topbar .pal-btn span.lbl { display:none; }
+

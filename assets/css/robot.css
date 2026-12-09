@@ -1,0 +1,91 @@
+/* robot.css: Byte, the floating guide */
+.rb-wrap {
+  position:fixed; right:max(20px,env(safe-area-inset-right,0px)); bottom:max(18px,env(safe-area-inset-bottom,0px));
+  z-index:90; display:flex; flex-direction:row-reverse; align-items:flex-end; gap:6px; pointer-events:none;
+}
+.rb-wrap > * { pointer-events:auto; }
+.rb-wrap[hidden] { display:none; }
+
+.rb-bot {
+  position:relative; width:104px; height:132px; padding:0; border:0; background:none; cursor:pointer;
+  animation:rbIn .9s cubic-bezier(.2,.9,.25,1.15) both;
+}
+.rb-bot:focus-visible { outline:2px solid var(--accent); outline-offset:4px; border-radius:16px; }
+.rb-float { width:100%; height:100%; animation:rbFloat 4.2s ease-in-out infinite; }
+.rb-bot.hop .rb-float { animation:rbHop .55s cubic-bezier(.3,1.6,.5,1), rbFloat 4.2s ease-in-out .55s infinite; }
+.rb-bot svg { width:100%; height:100%; overflow:visible; filter:drop-shadow(0 10px 14px rgba(0,0,0,.28)); }
+.rb-shadow {
+  position:absolute; left:50%; bottom:-6px; width:46px; height:8px; margin-left:-23px; border-radius:50%;
+  background:radial-gradient(closest-side, rgba(0,0,0,.35), transparent); animation:rbShadow 4.2s ease-in-out infinite;
+}
+@keyframes rbIn { from { transform:translate(140px,30px) rotate(18deg); opacity:0 } to { transform:none; opacity:1 } }
+@keyframes rbFloat { 0%,100% { transform:translateY(0) rotate(-2deg) } 50% { transform:translateY(-10px) rotate(2deg) } }
+@keyframes rbShadow { 0%,100% { transform:scaleX(1); opacity:.9 } 50% { transform:scaleX(.72); opacity:.5 } }
+@keyframes rbHop { 0% { transform:translateY(0) } 40% { transform:translateY(-22px) scale(1.04,.96) } 100% { transform:translateY(0) } }
+
+/* svg parts */
+.rb-acc { fill:var(--accent); }
+.rb-acc-s { stroke:var(--accent); fill:none; }
+.rb-glow { fill:var(--accent); opacity:.35; filter:blur(3px); }
+.rb-eyes { transform-box:fill-box; transform-origin:center; animation:rbBlink 5.2s infinite; }
+@keyframes rbBlink { 0%,93%,100% { transform:scaleY(1) } 95% { transform:scaleY(.12) } }
+.rb-eyes-move { transition:transform .25s ease-out; }
+.rb-mouth { transform-box:fill-box; transform-origin:center; transition:transform .1s; }
+.rb-bot.talking .rb-mouth { animation:rbTalk .16s ease-in-out infinite alternate; }
+@keyframes rbTalk { from { transform:scaleY(.4) } to { transform:scaleY(1.7) } }
+.rb-arm { transform-box:fill-box; transform-origin:12% 88%; }
+.rb-bot.waving .rb-arm { animation:rbWave .5s ease-in-out 4 alternate; }
+@keyframes rbWave { from { transform:rotate(-14deg) } to { transform:rotate(22deg) } }
+.rb-tip { animation:rbTip 1.6s ease-in-out infinite; transform-box:fill-box; transform-origin:center; }
+@keyframes rbTip { 50% { opacity:.45; transform:scale(.8) } }
+.rb-thrust { transform-box:fill-box; transform-origin:top center; animation:rbThrust .22s ease-in-out infinite alternate; }
+@keyframes rbThrust { from { transform:scaleY(.75); opacity:.55 } to { transform:scaleY(1.15); opacity:.95 } }
+
+/* speech bubble */
+.rb-bubble {
+  position:relative; width:310px; margin-bottom:62px; background:var(--bg-raised); color:var(--fg);
+  border:1px solid var(--line-strong); border-radius:16px 16px 4px 16px; padding:13px 15px 11px;
+  box-shadow:0 22px 50px -24px rgba(0,0,0,.55); transform-origin:100% 100%;
+  animation:rbPop .32s cubic-bezier(.2,.9,.3,1.2) both;
+}
+.rb-bubble[hidden] { display:none; }
+@keyframes rbPop { from { transform:scale(.6); opacity:0 } to { transform:none; opacity:1 } }
+.rb-bubble::after {
+  content:""; position:absolute; right:-7px; bottom:14px; width:12px; height:12px; background:var(--bg-raised);
+  border-right:1px solid var(--line-strong); border-bottom:1px solid var(--line-strong); transform:rotate(-45deg);
+}
+.rb-head { display:flex; align-items:center; gap:8px; margin-bottom:6px; }
+.rb-name { font-family:var(--ff-display); font-weight:750; font-size:.95rem; letter-spacing:-.01em; }
+.rb-chip {
+  font-family:var(--ff-mono); font-size:.62rem; letter-spacing:.12em; text-transform:uppercase; color:var(--accent);
+  border:1px solid var(--accent-soft); background:var(--accent-soft); border-radius:999px; padding:2px 8px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;
+}
+.rb-x {
+  margin-left:auto; width:24px; height:24px; border-radius:50%; border:0; background:none; color:var(--fg-faint);
+  cursor:pointer; font-size:1rem; line-height:1;
+}
+.rb-x:hover { color:var(--fg); background:var(--bg-sunken); }
+.rb-text { font-size:.9rem; line-height:1.55; color:var(--fg-muted); min-height:4.6em; }
+.rb-text b { color:var(--fg); font-weight:600; }
+.rb-ctl { display:flex; gap:6px; margin-top:10px; flex-wrap:wrap; }
+.rb-btn {
+  display:inline-flex; align-items:center; gap:6px; font-family:var(--ff-mono); font-size:.66rem; letter-spacing:.1em; text-transform:uppercase;
+  color:var(--fg-muted); background:var(--bg); border:1px solid var(--line-strong); border-radius:999px; padding:5px 10px; cursor:pointer;
+}
+.rb-btn:hover { color:var(--accent); border-color:var(--accent); }
+.rb-btn.on { color:var(--accent-fg); background:var(--accent); border-color:var(--accent); }
+.rb-btn.nudge { animation:rbNudge 1.4s ease-in-out infinite; }
+@keyframes rbNudge { 50% { box-shadow:0 0 0 5px var(--accent-soft) } }
+.rb-btn svg { width:12px; height:12px; }
+
+@media (max-width:700px) {
+  .rb-wrap { right:8px; bottom:8px; gap:2px; }
+  .rb-bot { width:66px; height:86px; }
+  .rb-bubble { width:min(270px, calc(100vw - 92px)); margin-bottom:46px; padding:11px 12px 9px; }
+  .rb-text { font-size:.84rem; min-height:0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .rb-bot, .rb-float, .rb-shadow, .rb-eyes, .rb-tip, .rb-thrust, .rb-bubble, .rb-btn.nudge { animation:none !important; }
+  .rb-bot.waving .rb-arm, .rb-bot.talking .rb-mouth { animation:none; }
+}
+@media print { .rb-wrap { display:none !important; } }

@@ -4,14 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Santhosh B — Engineering Portfolio</title>
-<meta name="description" content="Santhosh B — Technical Lead in Coimbatore, India. Seven years building multi-tenant SaaS, AI-integrated platforms, microservices and multi-cloud infrastructure in Node.js, Python, Angular and Vue 3.">
+<meta name="description" content="Santhosh B — Technical Lead in Coimbatore, India. Seven years building multi-tenant SaaS, AI-integrated platforms, large legacy data migrations and multi-cloud infrastructure in TypeScript (Hapi on Bun, Angular), Python and Flutter.">
 <meta name="author" content="Santhosh B">
-<meta name="theme-color" content="#0A0E13" media="(prefers-color-scheme: dark)">
-<meta name="theme-color" content="#F7F5F2" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#061015" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#061015" media="(prefers-color-scheme: light)">
 <link rel="canonical" href="https://santhoshprakashb-hub.github.io/santhosh-portfolio/">
 
 <!-- apply a saved theme before first paint, so there is no flash of the wrong one -->
-<script>try{var t=localStorage.getItem("sb-theme");if(t==="dark"||t==="light")document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
+<script>(function(){var d=document.documentElement,t=null,p=null;try{t=localStorage.getItem("sb-theme");p=localStorage.getItem("sb-palette")}catch(e){}if(t==="light"||t==="dark")d.setAttribute("data-theme",t);else if(t!=="system")d.setAttribute("data-theme","dark");if(!p)p="cyan";if(/^(cyan|violet|green|blue)$/.test(p))d.setAttribute("data-palette",p)})()</script>
 
 <meta property="og:type" content="profile">
 <meta property="og:url" content="https://santhoshprakashb-hub.github.io/santhosh-portfolio/">
@@ -38,16 +38,20 @@
   "email": "mailto:santhoshprakashb@gmail.com",
   "address": { "@type": "PostalAddress", "addressLocality": "Coimbatore", "addressRegion": "Tamil Nadu", "addressCountry": "IN" },
   "alumniOf": { "@type": "CollegeOrUniversity", "name": "Arjun College of Technology" },
-  "knowsAbout": ["Software architecture", "Multi-tenant SaaS", "Node.js", "Python", "FastAPI", "Angular", "Vue 3", "PostgreSQL", "Retrieval-Augmented Generation", "Microservices", "AWS", "Kubernetes"],
+  "knowsAbout": ["Software architecture", "Multi-tenant SaaS", "TypeScript", "Node.js", "Bun", "Hapi", "Python", "FastAPI", "Angular", "Flutter", "PostgreSQL", "Retrieval-Augmented Generation", "Legacy data migration", "Microservices", "AWS", "Kubernetes"],
   "sameAs": ["https://www.linkedin.com/in/santhosh-b-3b7562365", "https://github.com/santhoshprakashb-hub"]
 }
 </script>
 
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='12' fill='%230A0E13'/><text x='32' y='44' font-family='Helvetica,Arial' font-size='34' font-weight='700' fill='%23F0A848' text-anchor='middle'>S</text></svg>">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='12' fill='%23061015'/><text x='32' y='44' font-family='Helvetica,Arial' font-size='34' font-weight='700' fill='%232DD4E6' text-anchor='middle'>S</text></svg>">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..800&family=IBM+Plex+Mono:wght@400;500;600&family=Public+Sans:ital,wght@0,400;0,500;0,600;1,400&display=swap">
 <link rel="stylesheet" href="assets/css/styles.css">
+<link rel="stylesheet" href="assets/css/motion.css">
+<link rel="stylesheet" href="assets/css/themes.css">
+<link rel="stylesheet" href="assets/css/robot.css">
+<script>try{if(!sessionStorage.getItem("sb-booted")&&!(window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches))document.documentElement.classList.add("boot")}catch(e){}</script>
 </head>
 <body>
 
@@ -70,7 +74,6 @@
   <aside class="rail">
     <div class="rail-id">
       <div class="rail-top">
-        <img class="rail-avatar" src="assets/img/santhosh.jpg" alt="" width="42" height="42">
         <span class="rail-name">Santhosh&nbsp;B</span>
       </div>
       <span class="rail-role">Technical Lead — architecture, backend systems and AI-integrated SaaS</span>
@@ -84,15 +87,21 @@
       <a href="#experience"><span class="num">05</span><span>Experience</span></a>
       <a href="#stack"><span class="num">06</span><span>Technical stack</span></a>
       <a href="#practice"><span class="num">07</span><span>How I work</span></a>
-      <a href="#contact"><span class="num">08</span><span>Contact</span></a>
+      <a href="#terminal"><span class="num">08</span><span>Terminal</span></a>
+      <a href="#contact"><span class="num">09</span><span>Contact</span></a>
     </nav>
     <div class="rail-foot">
+      <div class="hud" id="hud" aria-hidden="true" hidden></div>
+      <button class="cmd-open" type="button" hidden aria-label="Open command menu"><span>Command menu</span><kbd>Ctrl K</kbd></button>
       <div class="rail-links">
         <a href="https://www.linkedin.com/in/santhosh-b-3b7562365" target="_blank" rel="noopener">LinkedIn</a>
         <a href="mailto:santhoshprakashb@gmail.com">Email</a>
         <a href="https://github.com/santhoshprakashb-hub" target="_blank" rel="noopener">GitHub</a>
       </div>
-      <button class="theme-btn" type="button" id="themeToggleRail">Light mode</button>
+      <div class="pal-row">
+        <button class="theme-btn" type="button" id="themeToggleRail">Light mode</button>
+        <button class="pal-btn" type="button" hidden aria-haspopup="dialog" aria-expanded="false" aria-label="Choose colour theme"><span class="pal-dot"></span><span class="lbl">Colour</span></button>
+      </div>
     </div>
   </aside>
 
@@ -100,7 +109,11 @@
     <header class="topbar">
       <div class="topbar-row">
         <a class="topbar-name" href="#profile">Santhosh B</a>
-        <button class="theme-btn" type="button" id="themeToggleTop">Light</button>
+        <span class="tb-actions">
+          <button class="cmd-open" type="button" hidden aria-label="Open command menu"><span>Menu</span><kbd>Ctrl K</kbd></button>
+          <button class="pal-btn" type="button" hidden aria-haspopup="dialog" aria-expanded="false" aria-label="Choose colour theme"><span class="pal-dot"></span><span class="lbl">Colour</span></button>
+          <button class="theme-btn" type="button" id="themeToggleTop">Light</button>
+        </span>
       </div>
       <nav class="topnav" id="topnav" aria-label="Sections">
         <div class="topnav-scroll">
@@ -111,6 +124,7 @@
           <a href="#experience">Experience</a>
           <a href="#stack">Stack</a>
           <a href="#practice">How I work</a>
+          <a href="#terminal">Terminal</a>
           <a href="#contact">Contact</a>
         </div>
       </nav>
@@ -126,8 +140,9 @@
         <h1>I design the systems,<br>then <em>build them</em>.</h1>
         <p class="hero-sub">Seven years turning business problems into production platforms — and now owning the architecture behind them.</p>
         <p class="hero-body">
-          I lead the engineering team at SAARC Masts Tech and own the architecture of its <strong>multi-tenant education platform</strong>,
-          moved from legacy PHP and .NET onto Node.js, Angular and PostgreSQL. Before that I built a <strong>RAG banking assistant</strong>
+          I lead the engineering team at SAARC Masts Tech and own the architecture of its <strong>multi-tenant education platform</strong>:
+          a decade-old PHP and .NET product suite rebuilt on TypeScript (Hapi on Bun, Angular 20, PostgreSQL), with a Flutter mobile app beside it,
+          and a <strong>legacy data migration programme</strong> bringing 30+ colleges onto it. Before that I built a <strong>RAG banking assistant</strong>
           in Python and FastAPI, and <strong>multi-cloud orchestration SaaS</strong> across AWS, NTT and VMware.
         </p>
         <div class="hero-meta">
@@ -135,7 +150,7 @@
         </div>
         <div class="cta-row">
           <a class="cta" href="#contact">Get in touch</a>
-          <a class="cta ghost" href="assets/Santhosh_B_Technical_Lead_Resume.pdf" download>Download CV (PDF)</a>
+          <a class="cta ghost" href="assets/Santhosh_B_Technical_Lead_Resume.pdf" target="_blank" rel="noopener">View CV (PDF)</a>
           <a class="cta ghost" href="#work">See the work</a>
         </div>
         </div>
@@ -154,9 +169,11 @@
         <div class="stats">
           <div class="stat"><span class="stat-n">12</span><span class="stat-l">Engineers<br>led</span></div>
           <div class="stat"><span class="stat-n">139,485</span><span class="stat-l">Students on<br>the ERP</span></div>
+          <div class="stat"><span class="stat-n">30+</span><span class="stat-l">Colleges<br>migrated</span></div>
           <div class="stat"><span class="stat-n">300,000</span><span class="stat-l">VMs under<br>orchestration</span></div>
-          <div class="stat"><span class="stat-n">7+</span><span class="stat-l">Years<br>engineering</span></div>
         </div>
+
+        <div class="ticker" aria-hidden="true"><div class="ticker-track"><span>TypeScript</span><span>Hapi</span><span>Bun</span><span>Drizzle ORM</span><span>Angular 20</span><span>NgRx Signals</span><span>Flutter</span><span>PostgreSQL</span><span>Redis</span><span>pgvector</span><span>RAG</span><span>BullMQ</span><span>Apache Kafka</span><span>FastAPI</span><span>Kubernetes</span><span>Prometheus</span><span>TypeScript</span><span>Hapi</span><span>Bun</span><span>Drizzle ORM</span><span>Angular 20</span><span>NgRx Signals</span><span>Flutter</span><span>PostgreSQL</span><span>Redis</span><span>pgvector</span><span>RAG</span><span>BullMQ</span><span>Apache Kafka</span><span>FastAPI</span><span>Kubernetes</span><span>Prometheus</span></div></div>
       </section>
 
       <!-- ============ CAPABILITIES ============ -->
@@ -175,17 +192,17 @@
           <article class="pillar">
             <span class="pillar-n">02</span>
             <h3>Backend &amp; distributed systems</h3>
-            <p>Node.js and Python (FastAPI) services, REST API design, event streaming with Apache Kafka, queueing over RabbitMQ, gateway routing through Kong, and relational and time-series data modelling. Two production monolith decompositions, each done incrementally alongside ongoing feature delivery.</p>
+            <p>TypeScript services on Hapi and Bun with Drizzle ORM and Zod contracts, Python (FastAPI) services, BullMQ job queues, Socket.IO real-time updates, event streaming with Apache Kafka and gateway routing through Kong. Two production monolith decompositions and one large legacy data migration, each done alongside ongoing feature delivery.</p>
           </article>
           <article class="pillar">
             <span class="pillar-n">03</span>
             <h3>AI integration &amp; automation</h3>
-            <p>Two RAG systems: pgvector behind an in-product assistant that explains screens, generates reports and builds dashboards, and Weaviate behind a conversational banking assistant piloted over IVR and WhatsApp. Retrieval grounded in the product's own data, and automated workflows built into the product rather than bolted on beside it.</p>
+            <p>Two RAG systems: pgvector behind an in-product assistant that explains screens, reads uploaded files, streams answers and builds reports and dashboards, and Weaviate behind a conversational banking assistant piloted over IVR and WhatsApp. Now leading R&amp;D on a small, self-hosted language model fine-tuned on the product's own data to answer questions and carry out actions.</p>
           </article>
           <article class="pillar">
             <span class="pillar-n">04</span>
             <h3>Engineering leadership</h3>
-            <p>Code review that focuses on design and maintainability, with SonarQube, Snyk and GitHub Actions handling the mechanical checks. Mentoring developers toward real ownership, coordinating releases, and leading how the team adopts new tooling — currently agentic coding assistance across design, implementation and review.</p>
+            <p>Code review that focuses on design and maintainability, with pre-commit and pre-push gates (secrets scan, typecheck, convention rules, unit tests) and GitHub Actions handling the mechanical checks. Mentoring developers toward real ownership, coordinating releases, and running agentic development — parallel AI coding agents with independent review — as an everyday engineering practice.</p>
           </article>
         </div>
       </section>
@@ -194,8 +211,8 @@
       <section id="work">
         <div class="sec-head">
           <span class="mono sec-eyebrow">03 — Selected work</span>
-          <h2 class="sec-title">Eight projects, newest first</h2>
-          <p class="lede">Education ERP, conversational banking, multi-cloud orchestration, print and packaging, performance tooling, geospatial visualisation, MSME finance and business listings — each with what I owned and what it ran on.</p>
+          <h2 class="sec-title">Seven projects, newest first</h2>
+          <p class="lede">Education ERP and its legacy migration, conversational banking, multi-cloud orchestration, print and packaging, performance tooling, geospatial visualisation and MSME finance — each with what I owned and what it ran on.</p>
         </div>
 
         <div class="filters" id="filters" role="group" aria-label="Filter projects by area">
@@ -212,7 +229,7 @@
           <article class="proj flag" data-cat="ai saas frontend">
             <div class="proj-top">
               <div class="proj-title-row">
-                <h3>SAARC Platform — netKampuss, COE &amp; AI Layer</h3>
+                <h3>SAARC Platform — netKampuss, Migration &amp; AI Layer</h3>
                 <span class="tag">Architecture</span>
                 <span class="tag">AI · RAG</span>
                 <span class="tag neutral">Current</span>
@@ -220,22 +237,22 @@
               <p class="proj-org">Architecture owner at <b>SAARC Masts Tech</b> · Aug 2025 – present</p>
             </div>
             <div class="spec">
-              <div class="spec-cell"><span class="spec-k">Owned</span><span class="spec-v">Architecture, tenancy model, AI layer, release coordination</span></div>
-              <div class="spec-cell"><span class="spec-k">Scale</span><span class="spec-v">100 institutions · 139,485 students</span></div>
-              <div class="spec-cell"><span class="spec-k">Core</span><span class="spec-v">Node.js, Angular 21, PostgreSQL, Redis, pgvector</span></div>
+              <div class="spec-cell"><span class="spec-k">Owned</span><span class="spec-v">Architecture, tenancy model, legacy data migration, AI layer, releases</span></div>
+              <div class="spec-cell"><span class="spec-k">Scale</span><span class="spec-v">100 institutions · 139,485 students · 30+ colleges migrated</span></div>
+              <div class="spec-cell"><span class="spec-k">Core</span><span class="spec-v">Hapi on Bun, Drizzle, Angular 20, PostgreSQL, Redis, Flutter</span></div>
             </div>
             <div class="proj-body">
               <p>The products worked, but the architecture underneath them was a decade old — PHP and .NET applications with no tenancy model. I moved them onto a <strong>multi-tenant SaaS platform</strong> on a centralised sharded database, phased so institutions could keep working through the move, and then built an AI layer into the product rather than beside it.</p>
 
               <figure class="dgm" data-anim>
                 <div class="dgm-pan">
-                <svg viewBox="0 0 880 380" role="img" aria-label="Institutions use an Angular 21 app that calls a Node.js API. The API resolves the tenant, caches reads in Redis, and runs tenant-scoped queries against a sharded PostgreSQL database that also holds pgvector embeddings. The AI assistant retrieves from pgvector and can only change data through the API after the user approves the proposed change." xmlns="http://www.w3.org/2000/svg">
+                <svg viewBox="0 0 880 380" role="img" aria-label="Institutions use an Angular 20 web app and a Flutter mobile app that call a TypeScript API on Hapi and Bun. The API resolves the tenant, caches reads in Redis, and runs tenant-scoped queries against a sharded PostgreSQL database that also holds pgvector embeddings. The AI assistant retrieves from pgvector and can only change data through the API after the user approves the proposed change." xmlns="http://www.w3.org/2000/svg">
                   <g class="node" style="--i:0"><rect x="16"  y="172" width="120" height="72" rx="4" class="bx"/>
                     <text x="76"  y="204" class="t">Institutions</text><text x="76"  y="223" class="st">100 tenants</text></g>
                   <g class="node" style="--i:1"><rect x="188" y="172" width="176" height="72" rx="4" class="bx"/>
-                    <text x="276" y="204" class="t">Angular 21 app</text><text x="276" y="223" class="st">RxJS shareReplay</text></g>
+                    <text x="276" y="204" class="t">Angular 20 · Flutter</text><text x="276" y="223" class="st">RxJS shareReplay</text></g>
                   <g class="node" style="--i:2"><rect x="416" y="172" width="176" height="72" rx="4" class="bx"/>
-                    <text x="504" y="204" class="t">Node.js API</text><text x="504" y="223" class="st">tenant context</text></g>
+                    <text x="504" y="204" class="t">Hapi API · Bun</text><text x="504" y="223" class="st">tenant context</text></g>
                   <g class="node" style="--i:3"><rect x="660" y="36"  width="204" height="208" rx="4" class="bx"/>
                     <text x="762" y="122" class="t">PostgreSQL</text><text x="762" y="141" class="st">sharded · tenant-isolated</text>
                     <text x="762" y="160" class="st">+ pgvector embeddings</text></g>
@@ -274,7 +291,9 @@
               <ul class="build">
                 <li><b>Tenancy and data architecture.</b> A centralised sharded PostgreSQL database with per-tenant isolation, replacing single-tenant legacy deployments.</li>
                 <li><b>Faster read paths.</b> Hot reads cached in Redis on the server and shared across components with RxJS <code>shareReplay</code> in the Angular client, so a screen no longer repeats the same round trips the PHP and .NET pages made.</li>
-                <li><b>Quality as infrastructure.</b> Centralised logging, Sentry, SonarQube, Snyk and Jest and Mocha coverage, wired into GitHub Actions so standards are checked on every change.</li>
+                <li><b>Quality as infrastructure.</b> Pre-commit and pre-push gates — secrets scan, baseline-aware typecheck, convention rules on changed lines, unit tests — plus Biome, Sentry, SonarQube, Snyk and GitHub Actions, so standards are checked on every change, by people and agents alike.</li>
+                <li><b>Security hardening.</b> A tenant-isolation audit of the API: platform-wide routes behind service keys, IAM rules tightened, and access following active memberships only — a login reused across colleges never opens a college the person has left.</li>
+                <li><b>Latency you can see.</b> Per-route p50/p95/p99 latency exported to Prometheus, Sentry tracing, emails and other side effects moved off the request path, and Redis calls pipelined in the auth hook.</li>
               </ul>
 
               <h4 class="proj-sub">netKampuss — School &amp; College ERP</h4>
@@ -283,22 +302,38 @@
                 <li><b>Module coherence.</b> Shared development standards and review practice, so modules built in parallel agree on the same students, staff, terms and structures.</li>
               </ul>
 
-              <h4 class="proj-sub">Controller of Examination (COE)</h4>
+              <h4 class="proj-sub">Legacy data migration — V1 to V2</h4>
               <ul class="build">
-                <li><b>Examination office product</b> — registrations, schedules, results and the records behind them — on the same tenant-isolated foundation as the ERP, so institutions don't run a second system.</li>
+                <li><b>30+ colleges, years of academic records.</b> Students, staff, fees, exams, attendance, library, hostel and files moved from the legacy product onto the new platform, about 15 colleges live in production so far, in planned overnight waves.</li>
+                <li><b>Every row accounted for.</b> Each source row is loaded, rejected with a recorded reason, or archived — reconciliation must show zero unaccounted rows, and re-running the load must write nothing.</li>
+                <li><b>Rehearsed, then run by the book.</b> Full drills on a production-sized database, a written runbook that every decision goes into, and files reorganised copy-then-verify-then-delete so no document is lost and every link keeps working.</li>
+                <li><b>Logins without noise.</b> Accounts provisioned silently for every migrated student and staff member, with one identity per person across colleges.</li>
+              </ul>
+
+              <h4 class="proj-sub">Product modules</h4>
+              <ul class="build">
+                <li><b>Controller of Examination (COE)</b> — registrations, schedules, results and the records behind them — on the same tenant-isolated foundation as the ERP.</li>
+                <li><b>Outcome-Based Education.</b> One configurable attainment engine that runs three colleges' different accreditation methods as parameters, not code paths, with a four-stage approval chain and a consolidated workbook export.</li>
+                <li><b>Setup Center.</b> A single onboarding hub of 45 items across 13 modules; each can be filled from recommended defaults, an AI description, a form or a spreadsheet, and nothing is written until the user confirms a review table.</li>
+                <li><b>Admissions and messaging.</b> A public application link with OTP and application-fee payment, and notification rules that send only approved SMS (DLT) and WhatsApp templates.</li>
               </ul>
 
               <h4 class="proj-sub">AI layer</h4>
               <ul class="build">
                 <li><b>In-product assistant on pgvector</b> that explains what a screen does, navigates users to what they need, generates reports and builds dashboards. Data changes require explicit approval — see <a href="#decisions">Decisions</a>.</li>
+                <li><b>Files in, documents out.</b> Users attach Word, Excel, PDF or image files, answers stream as they are written, and any answer or whole conversation exports to PDF, Word or Excel.</li>
+                <li><b>Own small model (R&amp;D).</b> A compact open-weight language model fine-tuned on the product's data to answer questions and carry out actions, plus a next-action reminder agent in the mobile app.</li>
                 <li><b>Tenant self-service.</b> Institutions compose their own dashboards and reports, which removes most bespoke reporting requests from the team's queue.</li>
               </ul>
               <div class="stack">
-                <span class="chip">Node.js</span><span class="chip">Angular 21</span><span class="chip">RxJS</span>
+                <span class="chip">TypeScript</span><span class="chip">Hapi</span><span class="chip">Bun</span>
+                <span class="chip">Drizzle ORM</span><span class="chip">Zod</span><span class="chip">BullMQ</span><span class="chip">Socket.IO</span>
+                <span class="chip">Angular 20</span><span class="chip">NgRx Signals</span><span class="chip">PrimeNG</span><span class="chip">Tailwind CSS</span>
+                <span class="chip">Flutter</span><span class="chip">Riverpod</span>
                 <span class="chip">PostgreSQL</span><span class="chip">Sharded multi-tenant DB</span><span class="chip">Redis</span>
-                <span class="chip">pgvector</span><span class="chip">RAG</span><span class="chip">GitHub Actions</span>
-                <span class="chip">Sentry</span><span class="chip">SonarQube</span><span class="chip">Snyk</span>
-                <span class="chip">Jest</span><span class="chip">Mocha</span><span class="chip">PHP / .NET migration</span>
+                <span class="chip">pgvector</span><span class="chip">RAG</span><span class="chip">Logto (OIDC)</span>
+                <span class="chip">AWS S3</span><span class="chip">Prometheus</span><span class="chip">Sentry</span>
+                <span class="chip">GitHub Actions</span><span class="chip">Biome</span><span class="chip">PHP / .NET migration</span>
               </div>
             </div>
           </article>
@@ -402,7 +437,7 @@
 
               <figure class="dgm" data-anim>
                 <div class="dgm-pan">
-                <svg viewBox="0 0 880 360" role="img" aria-label="A tenant's deploy request enters the Cloudmatiq platform, which enqueues work through RabbitMQ to provision across AWS, NTT ECL 2.0 and VMware, configures the resulting instances over winexe and WinRM, and feeds InfluxDB metrics back into the customer's central monitoring." xmlns="http://www.w3.org/2000/svg">
+                <svg viewBox="0 0 880 360" role="img" aria-label="A tenant's deploy request enters the Cloudmatiq platform, which enqueues work through RabbitMQ to provision across AWS, NTT ECL 2.0 and VMware, configures the resulting instances over WinRM, and feeds InfluxDB metrics back into the customer's central monitoring." xmlns="http://www.w3.org/2000/svg">
                   <g class="node" style="--i:0"><rect x="16"  y="144" width="112" height="72" rx="4" class="bx"/>
                     <text x="72"  y="176" class="t">Tenant</text><text x="72"  y="195" class="st">deploy request</text></g>
                   <g class="node" style="--i:1"><rect x="188" y="144" width="216" height="72" rx="4" class="bx on"/>
@@ -439,7 +474,7 @@
                     <text x="760" y="238" text-anchor="start">instrument</text>
                     <text x="520" y="278">feed back</text>
                   </g>
-                  <text x="520" y="170" class="lb la">winexe / WinRM · shell install</text>
+                  <text x="520" y="170" class="lb la">WinRM · shell install</text>
                 </svg>
                 </div>
                 <span class="dgm-hint" aria-hidden="true">Swipe to see the whole diagram →</span>
@@ -448,18 +483,18 @@
 
               <ul class="build">
                 <li><b>Scale.</b> 128 tenants and 300,000 VMs across <strong>284 cloud accounts</strong>, with orchestration runs executing across up to <strong>10,000 VMs in parallel</strong>.</li>
-                <li><b>Platform modules and APIs.</b> Secure Node.js REST APIs carrying deployment and business logic, with an Angular 8 operations front end for infrastructure teams.</li>
-                <li><b>Remote execution channel.</b> Secure connections into Windows instances using <strong>winexe and WinRM</strong>, with shell scripts automating installation of required software — the mechanism that turns a provisioned machine into a configured one.</li>
+                <li><b>Platform modules and APIs.</b> Secure Node.js REST APIs carrying deployment and business logic, with an Angular operations front end for infrastructure teams.</li>
+                <li><b>Remote execution channel.</b> Secure connections into Windows instances using <strong>WinRM</strong>, with shell scripts automating installation of required software — the mechanism that turns a provisioned machine into a configured one.</li>
                 <li><b>Metrics and asset discovery.</b> Running instances instrumented with <strong>InfluxDB</strong>, collecting millions of metric records to inventory network assets and measure infrastructure performance over time.</li>
                 <li><b>Cross-cloud integration.</b> AWS APIs, NTT ECL 2.0 and RabbitMQ wired together for provisioning across providers and asynchronous messaging between platform components.</li>
                 <li><b>Customer implementations.</b> I delivered the <strong>Esko and SDL implementations</strong> of the platform, alongside other Cloudmatiq modules.</li>
                 <li><b>Client-facing scope definition.</b> Requirement meetings run directly with clients and translated into technical scope.</li>
               </ul>
               <div class="stack">
-                <span class="chip">Node.js</span><span class="chip">Angular 8</span><span class="chip">AWS APIs</span>
+                <span class="chip">Node.js</span><span class="chip">Angular</span><span class="chip">AWS APIs</span>
                 <span class="chip">NTT ECL 2.0</span><span class="chip">VMware</span><span class="chip">InfluxDB</span>
                 <span class="chip">MySQL</span><span class="chip">RabbitMQ</span><span class="chip">WinRM</span>
-                <span class="chip">winexe</span><span class="chip">Shell</span>
+                <span class="chip">Shell</span>
               </div>
             </div>
           </article>
@@ -512,11 +547,9 @@
               <p class="proj-org">Developer at <b>Aaludra Technologies</b> · May 2020 – Nov 2020</p>
             </div>
             <div class="proj-body">
-              <p>A platform for presenting captured geospatial data, delivered through GeoServer, in a form people could actually read — the engineering problem being layering: the same ground, seen through several datasets at once, staying legible and fast. I developed the Vue 3 and Quasar client, rendering GeoServer data as interactive layers through OpenLayers and Cesium, secured with Auth0 and backed by Hasura, with JSReports for operational reporting and Kubernetes, vcluster and Telepresence in the development workflow.</p>
+              <p>A platform for presenting captured geospatial data in a form people could actually read — the same ground, seen through several datasets at once, staying legible and fast. I built the Vue 3 client, rendering GeoServer data as interactive map layers.</p>
               <div class="stack">
-                <span class="chip">Vue 3</span><span class="chip">Quasar</span><span class="chip">OpenLayers</span>
-                <span class="chip">Cesium</span><span class="chip">GeoServer</span><span class="chip">Auth0</span>
-                <span class="chip">Hasura</span><span class="chip">Kubernetes</span><span class="chip">vcluster</span><span class="chip">Telepresence</span>
+                <span class="chip">Vue 3</span><span class="chip">GeoServer</span><span class="chip">Kubernetes</span>
               </div>
             </div>
           </article>
@@ -532,32 +565,14 @@
               <p class="proj-org">Developer at <b>Aaludra Technologies</b> · Jan 2019 – Apr 2020</p>
             </div>
             <div class="proj-body">
-              <p>A suite of business modules for MSME businesses across web and mobile. The significant work was structural: <strong>taking the project from a monolith to 8 microservices</strong> while it was still being delivered — services split out and routed through Kong API Gateway, with end-to-end REST behaviour validated after the split. Data model and database design in MariaDB with Sequelize, Redis-backed sessions with Angular route guards, and the codebase organised as an Nx monorepo on Node.js 14 LTS with Angular 9 interfaces and Bytebase version-controlling database changes.</p>
+              <p>A suite of business modules for MSME businesses across web and mobile. The significant work was structural: <strong>taking the project from a monolith to 8 microservices</strong> while it was still being delivered — services split out and routed through Kong API Gateway, with end-to-end REST behaviour validated after the split. Data model and database design, Redis-backed sessions with Angular route guards, and the codebase organised as an Nx monorepo.</p>
               <div class="stack">
-                <span class="chip">Node.js 14 LTS</span><span class="chip">MariaDB</span><span class="chip">Sequelize</span>
-                <span class="chip">Redis</span><span class="chip">Kong API Gateway</span><span class="chip">Nx monorepo</span>
-                <span class="chip">Angular 9</span><span class="chip">PrimeNG</span><span class="chip">Bytebase</span>
+                <span class="chip">Node.js</span><span class="chip">Kong API Gateway</span><span class="chip">Redis</span>
+                <span class="chip">Angular</span><span class="chip">Nx monorepo</span>
               </div>
             </div>
           </article>
 
-          <!-- 8. Business Directory -->
-          <article class="proj compact" data-cat="frontend saas">
-            <div class="proj-top">
-              <div class="proj-title-row">
-                <h3>Business Directory</h3>
-                <span class="tag neutral">Business listings</span>
-              </div>
-              <p class="proj-org">Developer at <b>Aaludra Technologies</b> · Jan 2019 – Dec 2019 — ran in parallel with atBooks</p>
-            </div>
-            <div class="proj-body">
-              <p>A feature-rich web and mobile business directory product, delivered end to end — data model design, secure REST APIs, Redis session security and a PrimeNG interface on Angular 6 and Node.js 12 LTS.</p>
-              <div class="stack">
-                <span class="chip">Angular 6</span><span class="chip">Node.js 12 LTS</span><span class="chip">MySQL</span>
-                <span class="chip">Sequelize</span><span class="chip">Redis</span><span class="chip">PrimeNG</span>
-              </div>
-            </div>
-          </article>
 
         </div>
       </section>
@@ -566,7 +581,7 @@
       <section id="decisions">
         <div class="sec-head">
           <span class="mono sec-eyebrow">04 — Architecture decisions</span>
-          <h2 class="sec-title">Three calls, and why I made them</h2>
+          <h2 class="sec-title">Four calls, and why I made them</h2>
           <p class="lede">The context, the options on the table, and the trade-off I accepted.</p>
         </div>
         <div class="adrs">
@@ -612,6 +627,20 @@
               <dd>An assistant that drafts a change and waits is useful; one that applies it silently is a liability. A model error becomes a rejected draft, not corrupted records. Alphanow went further and stayed read-only.</dd>
             </dl>
           </article>
+          <article class="adr">
+            <span class="adr-n">ADR 04 · Legacy migration</span>
+            <h3>Every row loaded, rejected or archived</h3>
+            <dl>
+              <dt>Context</dt>
+              <dd>30+ colleges moving years of academic, fee and exam records off the legacy product, with colleges already live on the new platform that must not notice.</dd>
+              <dt>Options</dt>
+              <dd>A best-effort ETL that skips what doesn't fit · a big-bang cut-over · a ledgered loader where every source row has a recorded outcome.</dd>
+              <dt>Chose</dt>
+              <dd>The ledger. Reconciliation must show zero unaccounted rows, re-runs write nothing, and the run is rehearsed on a production-sized copy first.</dd>
+              <dt>Trade-off</dt>
+              <dd>Slower to build and every odd row needs a decision — but data integrity, accessibility and recoverability come before speed or storage savings.</dd>
+            </dl>
+          </article>
         </div>
       </section>
 
@@ -634,11 +663,12 @@
               <p class="tl-co"><b>SAARC Masts Tech Private Limited</b> — leading a 12-member development team</p>
               <ul class="build">
                 <li>Own system design and architecture decisions across the product portfolio, acting as the technical point of contact for architecture and implementation.</li>
-                <li>Migrated legacy PHP and .NET applications to a multi-tenant SaaS architecture on Node.js, Angular 21 and a centralised sharded PostgreSQL database, with Redis and client-side caching on the hot read paths.</li>
-                <li>Lead delivery of netKampuss (School and College ERP) and the Controller of Examination product.</li>
-                <li>Architected the platform AI layer: a RAG assistant on pgvector that explains screens, navigates, generates reports and builds dashboards.</li>
-                <li>Established centralised logging, Sentry, SonarQube, Snyk, GitHub Actions CI/CD and Jest and Mocha coverage.</li>
-                <li>Drive adoption of agentic coding assistance — standardising team use of Claude, GitHub Copilot and Antigravity across design, implementation and review.</li>
+                <li>Rebuilt a legacy PHP and .NET product suite as a multi-tenant SaaS platform — TypeScript API on Hapi and Bun with Drizzle ORM, Angular 20 web, Flutter mobile, centralised sharded PostgreSQL with per-tenant isolation, Redis.</li>
+                <li>Lead the V1-to-V2 legacy data migration of 30+ colleges (about 15 live in production): every source row loaded, rejected with a reason or archived, rehearsed drills, a written runbook and zero-loss file reorganisation.</li>
+                <li>Lead delivery of netKampuss (School and College ERP, 100 institutions, 139,485 students), the Controller of Examination product, the Outcome-Based Education engine and the Setup Center.</li>
+                <li>Architected the platform AI layer — a RAG assistant on pgvector with file reading, streaming and document export — and lead R&amp;D on a small self-hosted language model fine-tuned on product data.</li>
+                <li>Hardened tenant isolation and IAM, and added per-route p50/p95/p99 latency metrics and Sentry tracing.</li>
+                <li>Run agentic development across the team — parallel AI coding agents with pre-commit/pre-push quality gates and independent PR review.</li>
               </ul>
             </div>
           </div>
@@ -686,7 +716,7 @@
               <p class="tl-co"><b>Aaludra Technologies</b> — promoted to Senior Software Engineer in Jan 2021</p>
               <ul class="build">
                 <li>Built enterprise SaaS products and cloud orchestration tooling end to end — backend APIs, data models and front-end applications.</li>
-                <li>Delivered four platforms: Cloudmatiq, Qehnelo, atBooks and Business Directory.</li>
+                <li>Delivered Cloudmatiq, Qehnelo and atBooks, among other products.</li>
                 <li>Progressed from individual contributor to senior engineer with design and client-facing ownership.</li>
               </ul>
             </div>
@@ -714,7 +744,7 @@
         <div class="sec-head">
           <span class="mono sec-eyebrow">06 — Technical stack</span>
           <h2 class="sec-title">What I build with</h2>
-          <p class="lede">Grouped by area. Everything above the last row I have used in production work; the last row is tooling I've used that isn't central to the projects above.</p>
+          <p class="lede">Grouped by area. Every item here I have used in production on the projects above.</p>
         </div>
         <div class="matrix">
           <div class="row">
@@ -723,77 +753,64 @@
               <span class="chip">System design</span><span class="chip">Software architecture</span><span class="chip">Multi-tenant architecture</span>
               <span class="chip">HLD / LLD documentation</span><span class="chip">Code review</span><span class="chip">Developer mentoring</span>
               <span class="chip">Team leadership</span><span class="chip">Technical risk management</span>
-              <span class="chip">Release coordination</span><span class="chip">Agile Scrum</span>
+              <span class="chip">Release coordination</span><span class="chip">Migration runbooks</span>
             </div>
           </div>
           <div class="row">
             <span class="row-k">AI &amp; automation</span>
             <div class="stack">
               <span class="chip">RAG</span><span class="chip">pgvector</span><span class="chip">Weaviate</span>
-              <span class="chip">Conversational AI</span><span class="chip">IVR</span><span class="chip">Twilio (TTS, STT)</span>
-              <span class="chip">WhatsApp Business (Twilio, Meta)</span><span class="chip">SMS</span>
-              <span class="chip">Workflow automation</span>
-              <span class="chip">Claude</span><span class="chip">GitHub Copilot</span><span class="chip">Antigravity</span>
+              <span class="chip">Small language model fine-tuning</span><span class="chip">Conversational AI</span><span class="chip">IVR</span>
+              <span class="chip">Twilio (TTS, STT)</span><span class="chip">WhatsApp Business</span><span class="chip">SMS (DLT)</span>
+              <span class="chip">Claude Code</span><span class="chip">GitHub Copilot</span><span class="chip">Antigravity</span>
             </div>
           </div>
           <div class="row">
             <span class="row-k">Backend</span>
             <div class="stack">
-              <span class="chip">Node.js</span><span class="chip">Express.js</span><span class="chip">TypeScript</span>
-              <span class="chip">JavaScript (ES6+)</span><span class="chip">Python</span><span class="chip">FastAPI</span>
-              <span class="chip">REST API design</span><span class="chip">Sequelize</span><span class="chip">Hasura (GraphQL)</span>
-              <span class="chip">Apache Kafka</span><span class="chip">RabbitMQ</span><span class="chip">Kong API Gateway</span>
-              <span class="chip">Auth0</span><span class="chip">JWT</span>
+              <span class="chip">TypeScript</span><span class="chip">Node.js</span><span class="chip">Bun</span><span class="chip">Hapi</span>
+              <span class="chip">Drizzle ORM</span><span class="chip">Zod</span><span class="chip">BullMQ</span><span class="chip">Socket.IO</span>
+              <span class="chip">Python</span><span class="chip">FastAPI</span><span class="chip">REST API design</span>
+              <span class="chip">Apache Kafka</span><span class="chip">Kong API Gateway</span><span class="chip">Logto (OIDC)</span>
             </div>
           </div>
           <div class="row">
-            <span class="row-k">Frontend</span>
+            <span class="row-k">Web &amp; mobile</span>
             <div class="stack">
-              <span class="chip">Angular 6 → 21</span><span class="chip">RxJS</span><span class="chip">Vue 3</span>
-              <span class="chip">Quasar</span><span class="chip">PrimeNG</span><span class="chip">PrimeVue</span><span class="chip">SASS</span>
-              <span class="chip">OpenLayers</span><span class="chip">Cesium</span><span class="chip">Single-page applications</span>
+              <span class="chip">Angular 20</span><span class="chip">NgRx Signals</span><span class="chip">RxJS</span>
+              <span class="chip">PrimeNG</span><span class="chip">Tailwind CSS</span><span class="chip">Vue 3</span>
+              <span class="chip">Flutter</span><span class="chip">Riverpod</span><span class="chip">Firebase Cloud Messaging</span>
             </div>
           </div>
           <div class="row">
-            <span class="row-k">Databases</span>
+            <span class="row-k">Data</span>
             <div class="stack">
-              <span class="chip">PostgreSQL</span><span class="chip">MySQL</span><span class="chip">MariaDB</span>
-              <span class="chip">InfluxDB</span><span class="chip">Redis</span><span class="chip">Bytebase</span>
+              <span class="chip">PostgreSQL</span><span class="chip">Redis</span><span class="chip">pgvector</span>
               <span class="chip">Database sharding</span><span class="chip">Tenant isolation</span><span class="chip">Data modelling</span>
+              <span class="chip">Large-scale data migration</span><span class="chip">Reconciliation</span>
             </div>
           </div>
           <div class="row">
             <span class="row-k">Cloud &amp; infrastructure</span>
             <div class="stack">
-              <span class="chip">AWS (Lambda, APIs)</span><span class="chip">NTT Cloud ECL 2.0</span><span class="chip">VMware</span>
-              <span class="chip">Docker</span><span class="chip">Kubernetes</span><span class="chip">vcluster</span>
-              <span class="chip">Telepresence</span><span class="chip">GeoServer</span><span class="chip">Multi-cloud provisioning</span>
+              <span class="chip">AWS (S3, Lambda)</span><span class="chip">Docker</span><span class="chip">Kubernetes</span>
+              <span class="chip">VMware</span><span class="chip">Multi-cloud provisioning</span><span class="chip">Infisical (secrets)</span>
             </div>
           </div>
           <div class="row">
-            <span class="row-k">DevOps, quality &amp; CI/CD</span>
+            <span class="row-k">Quality &amp; observability</span>
             <div class="stack">
-              <span class="chip">GitHub Actions</span><span class="chip">GitLab CI</span><span class="chip">Sentry</span>
-              <span class="chip">SonarQube</span><span class="chip">Snyk</span><span class="chip">Centralised logging</span>
-              <span class="chip">Jest</span><span class="chip">Mocha</span><span class="chip">Nx monorepo</span>
-              <span class="chip">Infrastructure automation</span><span class="chip">Shell scripting</span>
-              <span class="chip">WinRM</span><span class="chip">winexe</span>
+              <span class="chip">GitHub Actions</span><span class="chip">Husky gates</span><span class="chip">Biome</span>
+              <span class="chip">SonarQube</span><span class="chip">Snyk</span><span class="chip">Sentry</span>
+              <span class="chip">Prometheus (p50/p95/p99)</span><span class="chip">Centralised logging</span><span class="chip">Nx monorepo</span>
             </div>
           </div>
           <div class="row">
             <span class="row-k">Distributed systems</span>
             <div class="stack">
               <span class="chip">Microservices design</span><span class="chip">Monolith decomposition</span><span class="chip">Multi-tenant SaaS</span>
-              <span class="chip">API gateway routing</span><span class="chip">Event streaming</span><span class="chip">Message queues</span>
-              <span class="chip">Caching</span><span class="chip">Metrics instrumentation</span><span class="chip">Performance tuning</span>
-            </div>
-          </div>
-          <div class="row">
-            <span class="row-k">Also worked with</span>
-            <div class="stack">
-              <span class="chip">MongoDB</span><span class="chip">Terraform</span><span class="chip">Swagger</span>
-              <span class="chip">Webpack</span><span class="chip">Pino</span><span class="chip">Winston</span>
-              <span class="chip">JSReport</span>
+              <span class="chip">API gateway routing</span><span class="chip">Event streaming</span><span class="chip">Job queues</span>
+              <span class="chip">Caching</span><span class="chip">Real-time updates</span><span class="chip">Performance tuning</span>
             </div>
           </div>
         </div>
@@ -813,7 +830,7 @@
           </article>
           <article class="pr">
             <h3>Agentic development, deliberately</h3>
-            <p>I'm leading the team's adoption of agentic coding assistance across design, implementation and review, using Claude, GitHub Copilot and Antigravity. The engineering question is not whether to use them but where review has to tighten when they are in the loop.</p>
+            <p>Several AI coding agents work in parallel, each in its own git worktree, coordinated through a shared build board and held to the same pre-commit and pre-push gates as people. Every change gets an independent review by an agent that didn't write it. The engineering question is not whether to use agents but where review has to tighten when they are in the loop.</p>
           </article>
           <article class="pr">
             <h3>Mentoring toward ownership</h3>
@@ -822,10 +839,31 @@
         </div>
       </section>
 
+      <!-- ============ TERMINAL ============ -->
+      <section id="terminal">
+        <div class="sec-head">
+          <span class="mono sec-eyebrow">08 — Terminal</span>
+          <h2 class="sec-title">Query me directly</h2>
+          <p class="lede">A small shell over everything on this page. Try <code>whoami</code>, <code>stack</code>, <code>projects</code>, <code>migration</code> or <code>help</code>.</p>
+        </div>
+        <div class="term" id="term">
+          <div class="term-bar"><i></i><i></i><i></i><span>santhosh@portfolio: ~</span></div>
+          <div class="term-out" id="termOut" aria-live="polite">
+            <p><span class="t-p">santhosh@portfolio:~$</span> whoami</p>
+            <p>Santhosh B — Technical Lead, SAARC Masts Tech, Coimbatore. 7+ years: multi-tenant SaaS, legacy data migration, AI-integrated products.</p>
+          </div>
+          <form class="term-in" id="termForm" autocomplete="off" hidden>
+            <label for="termInput" class="t-p">santhosh@portfolio:~$</label>
+            <input id="termInput" type="text" spellcheck="false" autocapitalize="off" aria-label="Terminal command">
+          </form>
+          <div class="term-chips" id="termChips" hidden></div>
+        </div>
+      </section>
+
       <!-- ============ CONTACT ============ -->
       <section id="contact">
         <div class="sec-head">
-          <span class="mono sec-eyebrow">08 — Contact</span>
+          <span class="mono sec-eyebrow">09 — Contact</span>
           <h2 class="sec-title">Get in touch</h2>
           <p class="lede">Based in Coimbatore, Tamil Nadu. Email is the fastest way to reach me.</p>
         </div>
@@ -859,5 +897,8 @@
 </div>
 
 <script src="assets/js/main.js"></script>
+<script src="assets/js/motion.js"></script>
+<script src="assets/js/terminal.js"></script>
+<script src="assets/js/robot.js"></script>
 </body>
 </html>
