@@ -69,7 +69,7 @@
     ],
     education: ["B.E., Computer Science — Arjun College of Technology, Coimbatore (2014–2018)", "Languages: English, Tamil"],
     contact: [
-      "email     <a href=\"mailto:santhoshprakashb@gmail.com\">santhoshprakashb@gmail.com</a>",
+      "email     <a href=\"mailto:hello@santhoshb.com\">hello@santhoshb.com</a>",
       "linkedin  <a href=\"https://www.linkedin.com/in/santhosh-b-3b7562365\" target=\"_blank\" rel=\"noopener\">santhosh-b-3b7562365</a>",
       "github    <a href=\"https://github.com/santhoshprakashb-hub\" target=\"_blank\" rel=\"noopener\">santhoshprakashb-hub</a>",
       "phone     <a href=\"tel:+917373348597\">+91 73733 48597</a>",
@@ -168,7 +168,7 @@
     echo: function (a) { print(esc(a.join(" "))); },
     sudo: function (a) {
       var j = a.join(" ").toLowerCase();
-      if (/hire/.test(j)) print(["[sudo] permission granted.", "Opening a channel to Santhosh… <span class=\"t-ok\">200 OK</span>", "→ <a href=\"mailto:santhoshprakashb@gmail.com?subject=Let%27s%20talk\">santhoshprakashb@gmail.com</a>"]);
+      if (/hire/.test(j)) print(["[sudo] permission granted.", "Opening a channel to Santhosh… <span class=\"t-ok\">200 OK</span>", "→ <a href=\"mailto:hello@santhoshb.com?subject=Let%27s%20talk\">hello@santhoshb.com</a>"]);
       else print("sudo: nice try. Try <b>sudo hire santhosh</b>.", "t-err");
     },
     clear: function () { out.innerHTML = ""; }

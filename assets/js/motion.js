@@ -109,7 +109,7 @@
   ["themeToggleRail", "themeToggleTop"].forEach(function (id) { var b = document.getElementById(id); if (b) b.addEventListener("click", function () { setTimeout(function () { paintPop(); themeChanged(); }, 0); }); });
 
   /* ================================================== command palette */
-  var EMAIL = "santhoshprakashb@gmail.com";
+  var EMAIL = "hello@santhoshb.com";
   function copyEmail() {
     function ok() { toast("HTTP/1.1 <b>200 OK</b> · email copied to clipboard"); }
     if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(EMAIL).then(ok, function () { location.href = "mailto:" + EMAIL; });
