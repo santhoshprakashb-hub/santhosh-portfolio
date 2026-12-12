@@ -72,7 +72,9 @@
       "email     <a href=\"mailto:santhoshprakashb@gmail.com\">santhoshprakashb@gmail.com</a>",
       "linkedin  <a href=\"https://www.linkedin.com/in/santhosh-b-3b7562365\" target=\"_blank\" rel=\"noopener\">santhosh-b-3b7562365</a>",
       "github    <a href=\"https://github.com/santhoshprakashb-hub\" target=\"_blank\" rel=\"noopener\">santhoshprakashb-hub</a>",
-      "location  Coimbatore, Tamil Nadu, India"
+      "phone     <a href=\"tel:+917373348597\">+91 73733 48597</a>",
+      "location  Coimbatore, Tamil Nadu, India",
+      "open to   Lead / Architect / Forward Deployed Engineer roles · Coimbatore or Bangalore"
     ]
   };
 

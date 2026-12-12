@@ -543,7 +543,9 @@
   }
 
   /* ---------------------------------------- telemetry HUD */
-  var hud = $("#hud");
+  /* HUD switched off for now: set HUD_ON to true to bring the panel back */
+  var HUD_ON = false;
+  var hud = HUD_ON ? $("#hud") : null;
   if (hud) {
     hud.hidden = false;
     var traceId = (Math.random().toString(16).slice(2, 6) + "·" + Math.random().toString(16).slice(2, 6));

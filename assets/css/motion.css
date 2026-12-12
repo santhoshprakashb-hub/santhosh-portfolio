@@ -421,3 +421,18 @@ details.more[open] > summary { margin-bottom:6px; }
 @media (max-width:900px), (pointer:coarse) {
   #topnav a, .topnav a, .more-btn, .copy-btn, .contact-grid a { min-height:40px; display:inline-flex; align-items:center; }
 }
+
+/* open-to line beside the status */
+.hero-meta { flex-wrap:wrap; row-gap:6px; }
+.status.open-to { color:var(--fg-muted); }
+.status.open-to::before { content:""; width:6px; height:6px; border-radius:50%; border:1.5px solid var(--accent); }
+
+/* netkampuss.com screenshot on the SAARC card */
+.site-shot { display:block; position:relative; margin:0 0 20px; border:1px solid var(--line); border-radius:12px; overflow:hidden; background:var(--bg-2, transparent); transition:transform .3s ease, border-color .3s ease; }
+.site-shot img { display:block; width:100%; height:auto; }
+.site-shot-bar { position:absolute; left:10px; bottom:10px; display:inline-flex; align-items:center; gap:6px; padding:4px 10px; border-radius:999px; font:500 .72rem/1.4 var(--ff-mono); color:#fff; background:rgba(11,18,32,.72); }
+.site-shot:hover { border-color:var(--accent); transform:translateY(-2px); }
+@media (prefers-reduced-motion: reduce) { .site-shot, .site-shot:hover { transition:none; transform:none; } }
+
+/* status HUD hidden for now: remove the hidden attribute on #hud to show it */
+.hud[hidden]{display:none !important}
