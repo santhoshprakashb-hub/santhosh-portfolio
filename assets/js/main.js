@@ -172,6 +172,8 @@
     ["#work .filters", 0],
     ["#projects > .proj", 0],
     ["#projects > .sub-head", 0],
+    ["#lab .sec-head", 0],
+    ["#lab-projects > .proj", 1],
     ["#decisions .sec-head", 0],
     ["#decisions .adr", 1],
     ["#experience .sec-head", 0],

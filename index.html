@@ -83,12 +83,13 @@
       <a href="#profile"><span class="num">01</span><span>Profile</span></a>
       <a href="#capabilities"><span class="num">02</span><span>Capabilities</span></a>
       <a href="#work"><span class="num">03</span><span>Selected work</span></a>
-      <a href="#decisions"><span class="num">04</span><span>Decisions</span></a>
-      <a href="#experience"><span class="num">05</span><span>Experience</span></a>
-      <a href="#stack"><span class="num">06</span><span>Technical stack</span></a>
-      <a href="#practice"><span class="num">07</span><span>How I work</span></a>
-      <a href="#terminal"><span class="num">08</span><span>Terminal</span></a>
-      <a href="#contact"><span class="num">09</span><span>Contact</span></a>
+      <a href="#lab"><span class="num">04</span><span>FDE lab</span></a>
+      <a href="#decisions"><span class="num">05</span><span>Decisions</span></a>
+      <a href="#experience"><span class="num">06</span><span>Experience</span></a>
+      <a href="#stack"><span class="num">07</span><span>Technical stack</span></a>
+      <a href="#practice"><span class="num">08</span><span>How I work</span></a>
+      <a href="#terminal"><span class="num">09</span><span>Terminal</span></a>
+      <a href="#contact"><span class="num">10</span><span>Contact</span></a>
     </nav>
     <div class="rail-foot">
       <div class="hud" id="hud" aria-hidden="true" hidden></div>
@@ -130,6 +131,7 @@
           <a href="#profile">Profile</a>
           <a href="#capabilities">Capabilities</a>
           <a href="#work">Work</a>
+          <a href="#lab">Lab</a>
           <a href="#decisions">Decisions</a>
           <a href="#experience">Experience</a>
           <a href="#stack">Stack</a>
@@ -501,10 +503,71 @@
         </div>
       </section>
 
+      <!-- ============ FDE LAB ============ -->
+      <section id="lab">
+        <div class="sec-head">
+          <span class="mono sec-eyebrow">04 — FDE lab</span>
+          <h2 class="sec-title">Built in the open, measured in CI</h2>
+          <p class="lede">Public projects for one fictional customer, Kaveri College Group: each starts from a problem the customer reports and ends with a number CI checks on every push. All data is generated.</p>
+        </div>
+        <div class="projects" id="lab-projects">
+
+          <article class="proj">
+            <div class="proj-top">
+              <div class="proj-title-row">
+                <h3>kaveri-erp-mcp — Claude over an existing ERP</h3>
+                <span class="tag">MCP</span>
+                <span class="tag">Tenant isolation</span>
+              </div>
+              <p class="proj-org">Personal project · Python, PostgreSQL · Dec 2026</p>
+              <a class="live-link" href="https://github.com/santhoshprakashb-hub/kaveri-erp-mcp" target="_blank" rel="noopener"><span class="ll-dot"></span>Code on GitHub<span aria-hidden="true">↗</span></a>
+            </div>
+            <div class="spec">
+              <div class="spec-cell"><span class="spec-k">Problem</span><span class="spec-v">Every registrar report was a ticket and a one-off SQL query</span></div>
+              <div class="spec-cell"><span class="spec-k">Result</span><span class="spec-v">0 leaks in 20 adversarial cases · p95 under 30 ms per tool</span></div>
+              <div class="spec-cell"><span class="spec-k">Core</span><span class="spec-v">MCP Python SDK, PostgreSQL row-level security, pytest</span></div>
+            </div>
+            <div class="proj-body">
+              <ul class="build">
+                <li><b>Six tools, not raw SQL.</b> Staff ask in plain language; Claude answers through tools for students, attendance, fee dues and exam results.</li>
+                <li><b>Isolation in the database.</b> The API key fixes one college per server process, and forced row-level security limits every query to it. With no college set, every table returns nothing.</li>
+                <li><b>The model drafts, a person sends.</b> The only write tool saves fee reminders for staff approval. Every call is audited and phone numbers are masked before they reach the model.</li>
+                <li><b>Tests that can fail.</b> 49 tests, including MCP over stdio. Removing row-level security from one table makes five of them fail.</li>
+              </ul>
+            </div>
+          </article>
+
+          <article class="proj">
+            <div class="proj-top">
+              <div class="proj-title-row">
+                <h3>kaveri-rag-evals — proving a RAG assistant can be trusted</h3>
+                <span class="tag">RAG</span>
+                <span class="tag">Evaluation</span>
+              </div>
+              <p class="proj-org">Personal project · Python, pgvector, FastAPI · Dec 2026</p>
+              <a class="live-link" href="https://github.com/santhoshprakashb-hub/kaveri-rag-evals" target="_blank" rel="noopener"><span class="ll-dot"></span>Code on GitHub<span aria-hidden="true">↗</span></a>
+            </div>
+            <div class="spec">
+              <div class="spec-cell"><span class="spec-k">Problem</span><span class="spec-v">Two wrong fee-refund answers, and no way to know how often it happens</span></div>
+              <div class="spec-cell"><span class="spec-k">Result</span><span class="spec-v">Right passage first 0.68 → 0.96 on 90 questions · CI gate</span></div>
+              <div class="spec-cell"><span class="spec-k">Core</span><span class="spec-v">bge-small, cross-encoder rerank, pgvector, GitHub Actions</span></div>
+            </div>
+            <div class="proj-body">
+              <ul class="build">
+                <li><b>A golden set first.</b> 100 questions written the way parents ask, 10 the handbook cannot answer, each tied to an exact passage that a test checks word for word.</li>
+                <li><b>Four retrieval setups, one scorecard.</b> Section-aware chunking did the most; adding keyword search made results worse; a cross-encoder reranker gave the best ranking for about 0.2 to 0.4 s more.</li>
+                <li><b>A gate, not a dashboard.</b> CI scores every push with the real models and fails a change that knocks three or more questions out of first place.</li>
+              </ul>
+            </div>
+          </article>
+
+        </div>
+      </section>
+
       <!-- ============ DECISIONS ============ -->
       <section id="decisions">
         <div class="sec-head">
-          <span class="mono sec-eyebrow">04 — Architecture decisions</span>
+          <span class="mono sec-eyebrow">05 — Architecture decisions</span>
           <h2 class="sec-title">Four calls, and why I made them</h2>
           <p class="lede">The context, the options on the table, and the trade-off I accepted.</p>
         </div>
@@ -571,7 +634,7 @@
       <!-- ============ EXPERIENCE ============ -->
       <section id="experience">
         <div class="sec-head">
-          <span class="mono sec-eyebrow">05 — Experience</span>
+          <span class="mono sec-eyebrow">06 — Experience</span>
           <h2 class="sec-title">Individual contributor to technical lead</h2>
           <p class="lede">Five organisations, a steady widening of scope: writing services, then owning them, then owning the decisions behind them.</p>
         </div>
@@ -666,7 +729,7 @@
       <!-- ============ STACK ============ -->
       <section id="stack">
         <div class="sec-head">
-          <span class="mono sec-eyebrow">06 — Technical stack</span>
+          <span class="mono sec-eyebrow">07 — Technical stack</span>
           <h2 class="sec-title">What I build with</h2>
           <p class="lede">Grouped by area. Every item here I have used in production on the projects above.</p>
         </div>
@@ -743,7 +806,7 @@
       <!-- ============ PRACTICE ============ -->
       <section id="practice">
         <div class="sec-head">
-          <span class="mono sec-eyebrow">07 — How I work</span>
+          <span class="mono sec-eyebrow">08 — How I work</span>
           <h2 class="sec-title">Engineering practice</h2>
           <p class="lede">The habits behind the work, which matter more at lead level than any one framework.</p>
         </div>
@@ -766,7 +829,7 @@
       <!-- ============ TERMINAL ============ -->
       <section id="terminal">
         <div class="sec-head">
-          <span class="mono sec-eyebrow">08 — Terminal</span>
+          <span class="mono sec-eyebrow">09 — Terminal</span>
           <h2 class="sec-title">Query me directly</h2>
           <p class="lede">A small shell over everything on this page. Try <code>whoami</code>, <code>stack</code>, <code>projects</code>, <code>migration</code> or <code>help</code>.</p>
         </div>
@@ -787,7 +850,7 @@
       <!-- ============ CONTACT ============ -->
       <section id="contact">
         <div class="sec-head">
-          <span class="mono sec-eyebrow">09 — Contact</span>
+          <span class="mono sec-eyebrow">10 — Contact</span>
           <h2 class="sec-title">Get in touch</h2>
           <p class="lede">Based in Coimbatore, Tamil Nadu. Open to Technical Lead, Lead Software Engineer, Architect and Forward Deployed Engineer roles in Coimbatore or Bangalore. Email is the fastest way to reach me.</p>
         </div>

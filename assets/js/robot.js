@@ -15,6 +15,7 @@
     profile: { t: "Hello", s: "Hi, I'm <b>Byte</b>, Santhosh's robot helper! Santhosh designs big computer systems, and then he builds them too. He leads a team of <b>12 engineers</b> in Coimbatore, and his school and college app helps <b>139,485 students</b>!" },
     capabilities: { t: "Superpowers", s: "These are Santhosh's four superpowers! He plans how big software fits together, he builds the engines behind apps, he teaches computers to answer questions with <b>AI</b>, and he helps his whole team grow." },
     work: { t: "Projects", s: "Here are seven projects! The newest one moved <b>30+ colleges</b> from an old system to a brand new one without losing a single record. Wow! Press the buttons on top to filter them." },
+    lab: { t: "Lab", s: "This is Santhosh's lab! He builds real projects in public for a pretend college, and the computer tests them every time he changes something. If a score drops, the test turns <b>red</b>." },
     decisions: { t: "Big decisions", s: "Grown-up engineers write down <b>why</b> they chose something. Santhosh wrote four of these. My favourite one: an AI robot like me can suggest a change, but a real person must say yes first. Smart, right?" },
     experience: { t: "Journey", s: "Santhosh started as an intern in <b>2017</b>. Then he became an engineer, then a senior engineer, and now he is a <b>technical lead</b>! Watch the line fill up as you scroll, just like a rocket launch." },
     stack: { t: "Toolbox", s: "This is Santhosh's toolbox! <b>TypeScript</b>, <b>Angular</b>, <b>Flutter</b>, <b>PostgreSQL</b>, AI tools and lots more. He picks the right tool for every job." },
@@ -22,7 +23,7 @@
     terminal: { t: "Secret computer", s: "Ooh, a secret computer! Type <b>whoami</b> or <b>projects</b> and press enter. Psst... try <b>sudo hire santhosh</b>!" },
     contact: { t: "Say hello", s: "Want to talk to Santhosh? Copy his email or visit his LinkedIn. He would love to hear from you. Bye bye, and thanks for visiting!" }
   };
-  var ORDER = ["profile", "capabilities", "work", "decisions", "experience", "stack", "practice", "terminal", "contact"];
+  var ORDER = ["profile", "capabilities", "work", "lab", "decisions", "experience", "stack", "practice", "terminal", "contact"];
 
   /* ---------------------------------------------------------- markup */
   var SVG =

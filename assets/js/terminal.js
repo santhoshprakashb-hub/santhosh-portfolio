@@ -149,9 +149,9 @@
     },
     goto: function (a) {
       var id = (a[0] || "").toLowerCase().replace(/^#/, "");
-      var map = { profile: "profile", work: "work", projects: "work", capabilities: "capabilities", decisions: "decisions", experience: "experience", stack: "stack", practice: "practice", contact: "contact" };
+      var map = { profile: "profile", work: "work", projects: "work", lab: "lab", capabilities: "capabilities", decisions: "decisions", experience: "experience", stack: "stack", practice: "practice", contact: "contact" };
       if (map[id] && goto(map[id])) print("→ #" + map[id], "t-dim");
-      else print("goto: no section '" + esc(id) + "' — try work, decisions, experience, stack, contact", "t-err");
+      else print("goto: no section '" + esc(id) + "' — try work, lab, decisions, experience, stack, contact", "t-err");
     },
     ls: function () { print("about.txt  projects/  decisions/  stack.json  cv.pdf  contact.vcf"); },
     cat: function (a) {
