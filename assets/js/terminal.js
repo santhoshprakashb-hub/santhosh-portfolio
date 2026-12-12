@@ -31,7 +31,7 @@
       ["Cloudmatiq — Multi-cloud SaaS", "2020–22", "128 tenants, 300,000 VMs, 284 cloud accounts, 10,000 parallel VMs."],
       ["Performance Management Tooling", "2023–25", "Node.js/PostgreSQL microservices, Vue 3, AWS Lambda."],
       ["Microservices Migration — Esko", "2022–23", "Monolith to microservices, 14 APIs, performance tuning."],
-      ["Qehnelo — Geospatial", "2020", "Vue 3 client rendering GeoServer map layers."],
+      ["Qehnelo — Geospatial", "2020", "Vue client rendering GeoServer map layers."],
       ["atBooks — MSME suite", "2019–20", "Monolith to 8 microservices behind Kong."]
     ],
     migration: [

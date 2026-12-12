@@ -366,3 +366,58 @@ section.fx-line.seen::before { animation:lineDraw 1.6s cubic-bezier(.65,0,.35,1)
 
 /* portrait can be switched off with the hidden attribute */
 .portrait[hidden] { display:none !important; }
+
+/* ---------------------------------------------------- review fixes (Dec 2026) */
+/* stats: readable labels */
+.stat-l { font-family:var(--ff-body); text-transform:none; letter-spacing:0; font-size:.92rem; color:var(--fg-muted); }
+
+/* fifth capability spans the full row */
+@media (min-width:760px) { .pillars .pillar.wide { grid-column:1 / -1; } }
+
+/* collapsible project details */
+details.more { margin-top:14px; }
+details.more > summary {
+  list-style:none; cursor:pointer; display:inline-flex; align-items:center; gap:8px; min-height:40px; padding:0 14px;
+  font-family:var(--ff-mono); font-size:.74rem; letter-spacing:.1em; text-transform:uppercase;
+  color:var(--accent); border:1px solid color-mix(in srgb, var(--accent) 40%, transparent); border-radius:999px; background:var(--accent-soft);
+}
+details.more > summary::-webkit-details-marker { display:none; }
+details.more > summary::after { content:"▾"; transition:transform .2s; }
+details.more[open] > summary::after { transform:rotate(180deg); }
+details.more .more-close, details.more[open] .more-open { display:none; }
+details.more[open] .more-close { display:inline; }
+details.more[open] > summary { margin-bottom:6px; }
+
+/* bigger touch targets */
+.filter, .theme-btn, .pal-btn, .cmd-open, .term-chip, .rb-btn, .live-link { min-height:40px; }
+.rail-icons a { width:40px; height:40px; }
+
+/* keep the hero globe off the paragraph text */
+.mesh {
+  -webkit-mask-image:linear-gradient(90deg, transparent 0, transparent 56%, #000 74%, #000 100%);
+          mask-image:linear-gradient(90deg, transparent 0, transparent 56%, #000 74%, #000 100%);
+}
+
+/* CV link in the mobile header */
+.cv-top {
+  display:inline-flex; align-items:center; min-height:40px; padding:0 12px; text-decoration:none;
+  font-family:var(--ff-mono); font-size:.72rem; letter-spacing:.12em; text-transform:uppercase;
+  color:var(--accent-fg); background:var(--accent); border-radius:4px;
+}
+
+@media (max-width:700px) {
+  /* buttons on the first screen: lede, then actions, then the longer paragraph */
+  .hero-text { display:flex; flex-direction:column; }
+  .hero-text > .cta-row { order:1; margin-top:20px; }
+  .hero-text > .hero-body, .hero-text > .hero-meta { order:2; }
+  .hero-text > .hero-body { margin-top:24px; }
+  /* no keyboard hints on phones */
+  .cmd-open kbd { display:none; }
+  /* Byte stays small in the corner */
+  .rb-bot { width:56px !important; height:65px !important; }
+  .rb-wrap { right:4px; bottom:4px; }
+  .rb-bubble { margin-bottom:34px; }
+}
+@media (max-width:900px), (pointer:coarse) {
+  #topnav a, .topnav a, .more-btn, .copy-btn, .contact-grid a { min-height:40px; display:inline-flex; align-items:center; }
+}
