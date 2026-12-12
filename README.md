@@ -130,8 +130,8 @@ every animation is skipped rather than merely shortened.
 - No tracking, no analytics, no cookies, no external requests except the Google Fonts
   stylesheet.
 - Open Graph, Twitter card, canonical and JSON-LD `Person` tags use absolute URLs on
-  `https://santhoshprakashb-hub.github.io/santhosh-portfolio/`. If you move to a custom
-  domain, search-and-replace that base URL in `index.html`.
+  `https://santhoshb.com/` (the custom domain, set by the `CNAME` file). If the domain
+  changes, update `CNAME` and search-and-replace that base URL in `index.html`.
 - Three architecture diagrams (SAARC platform, Conversational Banking, Cloudmatiq) share
   arrowhead markers defined once at the top of `<body>`, so filtering cards never breaks
   them. They are hand-authored inline
