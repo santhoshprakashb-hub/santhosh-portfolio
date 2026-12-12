@@ -91,6 +91,8 @@
     btn.setAttribute("aria-controls", body.id);
     function set(collapsed) {
       c.classList.toggle("is-collapsed", collapsed);
+      var more = c.querySelector("details.more");
+      if (more && window.matchMedia("(max-width: 759px)").matches) more.open = !collapsed;
       btn.setAttribute("aria-expanded", String(!collapsed));
       btn.textContent = collapsed ? "Show details +" : "Show less −";
     }

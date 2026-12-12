@@ -12,7 +12,7 @@
   var D = {
     whoami: [
       "Santhosh B — Technical Lead at SAARC Masts Tech, Coimbatore, India.",
-      "7+ years building multi-tenant SaaS, AI-integrated products and multi-cloud platforms.",
+      "Nearly 8 years building multi-tenant SaaS, AI-integrated products and multi-cloud platforms.",
       "Leads a 12-engineer team; owns architecture, the legacy data migration and the AI layer.",
       "Type <b>help</b> to see what else you can ask."
     ],
@@ -74,7 +74,7 @@
       "github    <a href=\"https://github.com/santhoshprakashb-hub\" target=\"_blank\" rel=\"noopener\">santhoshprakashb-hub</a>",
       "phone     <a href=\"tel:+917373348597\">+91 73733 48597</a>",
       "location  Coimbatore, Tamil Nadu, India",
-      "open to   Lead / Architect / Forward Deployed Engineer roles · Coimbatore or Bangalore"
+      "open to   Technical Lead, Lead Software Engineer, Architect and Forward Deployed Engineer roles · Coimbatore or Bangalore"
     ]
   };
 
@@ -161,7 +161,7 @@
     },
     uptime: function () {
       var s = Math.floor((Date.now() - t0) / 1000);
-      print("up " + s + "s on this page · 7+ years in production engineering · load average: 12 engineers");
+      print("up " + s + "s on this page · nearly 8 years in production engineering · load average: 12 engineers");
     },
     ping: function () { print(["PING santhosh (coimbatore.in)", "64 bytes: icmp_seq=1 time=1 email away", "Type <b>contact</b>."]); },
     date: function () { print(new Date().toString()); },

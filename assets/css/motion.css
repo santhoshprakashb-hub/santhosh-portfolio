@@ -436,3 +436,18 @@ details.more[open] > summary { margin-bottom:6px; }
 
 /* status HUD hidden for now: remove the hidden attribute on #hud to show it */
 .hud[hidden]{display:none !important}
+
+/* phones: smaller netKampuss screenshot (top of the page only) */
+@media (max-width:700px) {
+  .site-shot { aspect-ratio:16/7; }
+  .site-shot picture, .site-shot img { height:100%; }
+  .site-shot img { object-fit:cover; object-position:top left; }
+  .site-shot-bar { left:8px; bottom:8px; font-size:.66rem; }
+}
+
+/* phones: a collapsed flagship card is a preview; the diagram and screenshot open with "Show details +" */
+@media (max-width:759px) {
+  .proj.is-collapsed .proj-body .dgm,
+  .proj.is-collapsed .proj-body .site-shot { display:none; }
+}
+@media (max-width:759px) { .proj details.more > summary { display:none; } }
