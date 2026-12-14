@@ -86,6 +86,12 @@ Opening `index.html` from the folder works, but browsers block local font files 
 so the page falls back to system fonts there. To see it exactly as it will look live, serve the
 folder, for example with `npx serve .` or VS Code's Live Server, and open the address it prints.
 
+## Cache versions
+
+GitHub Pages lets browsers keep files for 10 minutes. `index.html` loads `site.css`, `site.js`
+and `hero3d.bundle.js` with `?v=3`: raise that number whenever you change any of them, so a
+returning visitor never gets the new page with an old stylesheet.
+
 ## Publishing
 
 Commit and push to `main`; GitHub Pages serves the repo root. Nothing to build.

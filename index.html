@@ -52,7 +52,7 @@
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' fill='%23ECE8DF'/><rect x='6' y='6' width='52' height='52' fill='none' stroke='%23161513' stroke-width='3'/><text x='32' y='43' font-family='Georgia,serif' font-style='italic' font-size='30' fill='%23161513' text-anchor='middle'>sb</text><rect x='44' y='44' width='8' height='8' fill='%23FF4A1C'/></svg>">
 <link rel="preload" href="assets/fonts/instrument-serif-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/inter-tight-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/css/site.css">
+<link rel="stylesheet" href="assets/css/site.css?v=3">
 <script>document.documentElement.classList.add("js")</script>
 <script>
   /* load the 3D model only where WebGL exists; everyone else keeps the poster.
@@ -62,7 +62,7 @@
       var c = document.createElement("canvas");
       if (!(c.getContext("webgl2") || c.getContext("webgl"))) return;
       var s = document.createElement("script");
-      s.src = "assets/js/hero3d.bundle.js"; s.defer = true;
+      s.src = "assets/js/hero3d.bundle.js?v=3"; s.defer = true;
       document.head.appendChild(s);
     } catch (e) {}
   })();
@@ -682,6 +682,6 @@
 </div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-<script src="assets/js/site.js" defer></script>
+<script src="assets/js/site.js?v=3" defer></script>
 </body>
 </html>
