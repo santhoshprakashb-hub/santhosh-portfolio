@@ -70,7 +70,6 @@
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
-<div class="progress" id="progress" aria-hidden="true"></div>
 
 <header class="hdr" id="hdr">
   <a class="brand" href="#top">
@@ -95,13 +94,13 @@
 
 <div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-label="Menu">
   <button class="sheet-close" type="button" id="sheetClose" aria-label="Close menu">×</button>
-  <a class="big" href="#about"><span>01</span>About</a>
-  <a class="big" href="#work"><span>02</span>Work</a>
-  <a class="big" href="#lab"><span>03</span>Lab</a>
-  <a class="big" href="#decisions"><span>04</span>Decisions</a>
-  <a class="big" href="#experience"><span>05</span>Experience</a>
-  <a class="big" href="#toolbox"><span>06</span>Toolbox</a>
-  <a class="big" href="#contact"><span>07</span>Contact</a>
+  <a class="big" href="#about">About</a>
+  <a class="big" href="#work">Work</a>
+  <a class="big" href="#lab">Lab</a>
+  <a class="big" href="#decisions">Decisions</a>
+  <a class="big" href="#experience">Experience</a>
+  <a class="big" href="#toolbox">Toolbox</a>
+  <a class="big" href="#contact">Contact</a>
   <div class="sheet-foot">
     <a href="mailto:hello@santhoshb.com">hello@santhoshb.com</a>
     <a href="https://www.linkedin.com/in/santhosh-b-3b7562365" target="_blank" rel="noopener">LinkedIn ↗</a>
@@ -111,55 +110,79 @@
 
 <main id="main">
 
-<!-- ================================================================ HERO -->
-<section class="hero" id="top" aria-labelledby="hero-title">
-  <div class="wrap hero-in">
-    <div class="hero-copy">
-      <p class="sheetno mono fade" style="--d:.1s"><span>Sheet 01 / Profile</span><span>Coimbatore · 11.0° N 76.9° E</span><span><b>Technical Lead</b></span></p>
-      <h1 id="hero-title">
-        <span class="ln"><span style="--l:0">I design</span></span>
-        <span class="ln"><span style="--l:1">the systems,</span></span>
-        <span class="ln"><span style="--l:2">then <em>build them.</em></span></span>
-      </h1>
-      <p class="hero-lede fade" style="--d:.7s">I'm Santhosh, Technical Lead at SAARC Masts Tech. For nearly eight years I've turned business problems into production platforms: <strong>multi-tenant SaaS</strong> for 100 institutions, <strong>legacy migrations where every row is accounted for</strong>, and <strong>AI that proposes a change and waits for a person to approve it</strong>.</p>
-      <div class="ctas fade" style="--d:.85s">
-        <a class="btn solid" href="#work">See the work <span class="arr" aria-hidden="true">→</span></a>
-        <a class="btn" href="assets/Santhosh_B_Technical_Lead_Resume.pdf" target="_blank" rel="noopener">Download CV</a>
-        <a class="btn" href="#contact">Get in touch</a>
+<!-- ================================================================ HERO
+     A pinned sequence: the first screen is the introduction, then three scroll steps walk
+     through the model. With reduced motion or no JavaScript it is an ordinary section. -->
+<section class="hero" id="top" data-hero data-step="0" aria-labelledby="hero-title">
+  <div class="hero-pin">
+    <div class="stage" data-stage role="img" aria-label="An architectural model of the netKampuss platform. It opens as one grey block, the old single-tenant product suite, which splits into one hundred white columns, one for each institution, standing on four sharded PostgreSQL slabs. A glass plane above them is the tenant-aware API, with an orange core where every request resolves its tenant, and an AI assistant floats above that.">
+      <img class="poster" src="assets/img/hero-poster.webp" alt="" width="1166" height="1031" fetchpriority="high">
+      <canvas aria-hidden="true"></canvas>
+      <div class="anno" data-anchor="legacy" aria-hidden="true"><i></i><span>Legacy suite<small>PHP + .NET · single-tenant</small></span></div>
+      <div class="anno" data-anchor="tenants" data-steps="0" data-side="left" aria-hidden="true"><i></i><span>100 institutions<small>one column each</small></span></div>
+      <div class="anno" data-anchor="focus" data-steps="1" aria-hidden="true"><i></i><span>One institution<small>sees only its own rows</small></span></div>
+      <div class="anno" data-anchor="shards" data-steps="0 1" aria-hidden="true"><i></i><span>Sharded PostgreSQL<small>per-tenant isolation · pgvector</small></span></div>
+      <div class="anno sm0" data-anchor="api" data-steps="0 2" aria-hidden="true"><i></i><span>Tenant-aware API<small>Hapi on Bun · tenant resolved once</small></span></div>
+      <div class="anno sm0" data-anchor="ai" data-steps="0 3" aria-hidden="true"><i></i><span>AI assistant<small>reads through retrieval</small></span></div>
+      <div class="anno" data-anchor="draft" data-steps="3" aria-hidden="true"><i></i><span>Draft change<small>written only after a person approves</small></span></div>
+    </div>
+
+    <div class="wrap hero-in">
+      <div class="hero-copy">
+        <p class="kicker">Santhosh B, Technical Lead · Coimbatore</p>
+        <h1 id="hero-title">I design the systems, then <em>build&nbsp;them.</em></h1>
+        <p class="hero-lede">For nearly eight years I've turned business problems into production platforms. The model beside this is the latest: a decade-old PHP and .NET suite, rebuilt as one platform for 100 schools and colleges.</p>
+        <div class="ctas">
+          <a class="btn solid" href="#work">See the work <span class="arr" aria-hidden="true">→</span></a>
+          <a class="btn" href="assets/Santhosh_B_Technical_Lead_Resume.pdf" target="_blank" rel="noopener">Download CV</a>
+        </div>
+        <p class="status"><span class="dot" aria-hidden="true"></span>Technical Lead at SAARC Masts Tech. Open to lead and architect roles in Coimbatore or Bangalore.</p>
       </div>
     </div>
-  </div>
 
-  <div class="stage" data-stage role="img" aria-label="An architectural model of the netKampuss platform: one hundred white columns, one for each institution, stand on four sharded PostgreSQL slabs. Above them a glass plane is the tenant-aware API, and an AI assistant floats above that. Orange requests rise from an institution, cross the API and drop through a central tenant-context core into the database.">
-    <img class="poster" src="assets/img/hero-poster.webp" alt="" width="1163" height="1058" fetchpriority="high">
-    <canvas aria-hidden="true"></canvas>
-    <div class="anno hide-sm" data-anchor="ai"><i></i><span>AI assistant<small>proposes · a person approves</small></span></div>
-    <div class="anno hide-sm" data-anchor="api"><i></i><span>Tenant-aware API<small>Hapi on Bun · tenant resolved once</small></span></div>
-    <div class="anno" data-side="left" data-anchor="tenants"><i></i><span>100 institutions<small>one column each</small></span></div>
-    <div class="anno down" data-anchor="shards"><i></i><span>Sharded PostgreSQL<small>per-tenant isolation · pgvector</small></span></div>
-  </div>
-  <p class="stage-hint mono" aria-hidden="true">Drag to turn · scroll to explode</p>
+    <ol class="steps">
+      <li class="beat" data-beat="1">
+        <p class="beat-k">Tenancy</p>
+        <p class="beat-h">100 institutions, one database, no shared rows.</p>
+        <p class="beat-b">All of them live in one sharded PostgreSQL database. The tenant is resolved once, in the API, and applied to every query below it, so no institution can read another's data.</p>
+      </li>
+      <li class="beat" data-beat="2">
+        <p class="beat-k">The API</p>
+        <p class="beat-h">Every request takes the same way in.</p>
+        <p class="beat-b">The Angular web app and the Flutter app both cross one tenant-aware API on Hapi and Bun. Hot reads come from Redis, and latency is tracked per route at p50, p95 and p99.</p>
+      </li>
+      <li class="beat" data-beat="3">
+        <p class="beat-k">The AI layer</p>
+        <p class="beat-h">The model proposes. A person commits.</p>
+        <p class="beat-b">The assistant reads through retrieval on pgvector and builds reports and dashboards. It can only change data through the API, and only after someone approves the draft. <a href="#case-saarc">Read the case study</a></p>
+      </li>
+    </ol>
 
-  <div class="tblock">
-    <div class="who"><span class="k mono"><span class="dot" aria-hidden="true"></span>Now</span><b>Technical Lead, SAARC Masts Tech</b> since Aug 2025. Open to Technical Lead, Lead Engineer, Architect and Forward Deployed Engineer roles in Coimbatore or Bangalore.</div>
-    <div><span class="k mono">Engineers led</span><span class="n" data-count="12">12</span></div>
-    <div><span class="k mono">Students on the ERP</span><span class="n" data-count="139485">139,485</span></div>
-    <div><span class="k mono">Colleges migrating</span><span class="n" data-count="30" data-suffix="+">30+</span></div>
-    <div><span class="k mono">VMs orchestrated</span><span class="n" data-count="300000">300,000</span></div>
+    <div class="story-nav" role="group" aria-label="Jump to a step">
+      <span class="story-hint">Scroll to see how it's built</span>
+      <button type="button" data-go="1"><span>Tenancy</span></button>
+      <button type="button" data-go="2"><span>The API</span></button>
+      <button type="button" data-go="3"><span>The AI layer</span></button>
+    </div>
+
+    <nav class="index" aria-label="Selected work">
+      <a href="#case-saarc"><span class="ix-n">100</span><span class="ix-t">institutions on one platform<b>netKampuss &amp; migration</b></span></a>
+      <a href="#case-alphanow"><span class="ix-n">2</span><span class="ix-t">channels, one read-only service<b>Alphanow</b></span></a>
+      <a href="#case-cloudmatiq"><span class="ix-n">3</span><span class="ix-t">clouds: AWS, NTT and VMware<b>Cloudmatiq</b></span></a>
+    </nav>
   </div>
 </section>
 
 <!-- ================================================================ ABOUT -->
 <section class="sec" id="about" aria-labelledby="about-title">
   <div class="wrap">
-    <header class="sec-hd rv">
-      <span class="sec-no mono">01 — About</span>
-      <div><h2 id="about-title">The engineer in the room<br>with the <em>decision</em>.</h2></div>
+    <header class="sec-hd">
+      <span class="sec-no">About</span>
+      <div><h2 id="about-title">The engineer in the room with the decision.</h2></div>
     </header>
 
     <div class="about">
-      <figure class="portrait rv">
-        <span class="dim" aria-hidden="true"><span class="mono">2017 → now</span></span>
+      <figure class="portrait">
         <div class="portrait-frame">
           <div class="portrait-img">
             <picture>
@@ -172,11 +195,11 @@
       </figure>
 
       <div class="story">
-        <p class="big rv">I started as a trainee in 2017. Since then the job has kept moving one level up: writing services, then owning them, then owning <em>the decisions behind them</em>.</p>
-        <p class="rv">Today I lead a team of twelve engineers at SAARC Masts Tech, an edtech SaaS company in Coimbatore. I own the architecture of its education platform: a decade-old PHP and .NET product suite rebuilt as one multi-tenant platform on TypeScript, Angular and PostgreSQL, with a Flutter app beside it. That platform is what the model at the top of this page is drawn from.</p>
-        <p class="rv">Before SAARC I built a conversational banking assistant for a UK company, piloted with a bank in the UAE. Before that, multi-cloud orchestration that ran across 300,000 VMs. Different domains, one habit: be the engineer who sits with the customer, makes the call, writes it down and then builds it.</p>
+        <p class="big">I started as a trainee in 2017. Since then the job has kept moving one level up: writing services, then owning them, then owning the decisions behind them.</p>
+        <p>Today I lead a team of twelve engineers at SAARC Masts Tech, an edtech SaaS company in Coimbatore. I own the architecture of its education platform: a decade-old PHP and .NET product suite rebuilt as one multi-tenant platform on TypeScript, Angular and PostgreSQL, with a Flutter app beside it. That platform is what the model at the top of this page is drawn from.</p>
+        <p>Before SAARC I built a conversational banking assistant for a UK company, piloted with a bank in the UAE. Before that, multi-cloud orchestration that ran across 300,000 VMs. Different domains, one habit: be the engineer who sits with the customer, makes the call, writes it down and then builds it.</p>
 
-        <div class="facts rv">
+        <div class="facts">
           <div><span class="mono">Based in</span><b>Coimbatore</b><small>Open to Bangalore</small></div>
           <div><span class="mono">Education</span><b>B.E., Computer Science</b><small>Arjun College of Technology, 2014–18</small></div>
           <div><span class="mono">Languages</span><b>English · Tamil</b><small>Speak, read and write</small></div>
@@ -184,16 +207,16 @@
 
         <div class="owns">
           <h3>What I'm accountable for</h3>
-          <div class="own rv"><span class="i">01</span><h4>Architecture &amp; system design</h4><p>Service boundaries, data models, integration contracts and technology choices, written up as HLD and LLD documents the team builds against. I'm the technical point of contact for architecture and implementation, and I flag delivery risk on complex work early.</p></div>
-          <div class="own rv"><span class="i">02</span><h4>Backend &amp; distributed systems</h4><p>TypeScript services on Hapi and Bun with Drizzle and Zod, Python on FastAPI, BullMQ queues, Socket.IO, Kafka and Kong. Two production monolith decompositions and one large legacy data migration, each done while feature work kept shipping.</p></div>
-          <div class="own rv"><span class="i">03</span><h4>AI integration</h4><p>Two RAG systems: pgvector inside the product, explaining screens and building reports, and Weaviate behind a banking assistant piloted over voice and WhatsApp. I now lead R&amp;D on a small self-hosted model fine-tuned on the product's own data.</p></div>
-          <div class="own rv"><span class="i">04</span><h4>Engineering standards</h4><p>Design-focused code review, pre-commit and pre-push gates, GitHub Actions, release coordination and written architecture decisions. Agentic development, with parallel AI coding agents and independent review, is part of how the team works every day.</p></div>
-          <div class="own rv"><span class="i">05</span><h4>Working with customers</h4><p>Requirement meetings turned into scope on Cloudmatiq, rollouts into Esko's and SDL's own infrastructure, a banking pilot built against a bank's APIs, and 30+ colleges taken through migration rehearsals and sign-off.</p></div>
+          <div class="own"><h4>Architecture &amp; system design</h4><p>Service boundaries, data models, integration contracts and technology choices, written up as HLD and LLD documents the team builds against. I'm the technical point of contact for architecture and implementation, and I flag delivery risk on complex work early.</p></div>
+          <div class="own"><h4>Backend &amp; distributed systems</h4><p>TypeScript services on Hapi and Bun with Drizzle and Zod, Python on FastAPI, BullMQ queues, Socket.IO, Kafka and Kong. Two production monolith decompositions and one large legacy data migration, each done while feature work kept shipping.</p></div>
+          <div class="own"><h4>AI integration</h4><p>Two RAG systems: pgvector inside the product, explaining screens and building reports, and Weaviate behind a banking assistant piloted over voice and WhatsApp. I now lead R&amp;D on a small self-hosted model fine-tuned on the product's own data.</p></div>
+          <div class="own"><h4>Engineering standards</h4><p>Design-focused code review, pre-commit and pre-push gates, GitHub Actions, release coordination and written architecture decisions. Agentic development, with parallel AI coding agents and independent review, is part of how the team works every day.</p></div>
+          <div class="own"><h4>Working with customers</h4><p>Requirement meetings turned into scope on Cloudmatiq, rollouts into Esko's and SDL's own infrastructure, a banking pilot built against a bank's APIs, and 30+ colleges taken through migration rehearsals and sign-off.</p></div>
         </div>
       </div>
     </div>
 
-    <div class="principles rv">
+    <div class="principles">
       <h3 class="lbl">How I work</h3>
       <div class="pr"><h4>Every decision gets an owner.</h4><p>Architecture stalls when nobody is accountable for the call. I make the call, write it down and build against it, so it isn't reopened every sprint.</p></div>
       <div class="pr"><h4>Agents, with tighter review.</h4><p>AI coding agents work in parallel, each in its own git worktree, held to the same gates as people. Every change is reviewed by an agent that didn't write it.</p></div>
@@ -205,20 +228,20 @@
 <!-- ================================================================ WORK -->
 <section class="sec night" id="work" aria-labelledby="work-title">
   <div class="wrap">
-    <header class="sec-hd rv">
-      <span class="sec-no mono">02 — Selected work</span>
+    <header class="sec-hd">
+      <span class="sec-no">Selected work</span>
       <div>
-        <h2 id="work-title">Three systems I'd put my <em>name</em> on.</h2>
+        <h2 id="work-title">Three systems, from the customer's problem to production.</h2>
         <p>Each one: the problem as the customer had it, what I owned, how it works, and the numbers it runs at.</p>
       </div>
     </header>
 
     <!-- CASE 1 -->
     <article class="case" id="case-saarc" aria-labelledby="c1">
-      <div class="case-hd rv">
-        <span class="case-no" aria-hidden="true">01</span>
+      <div class="case-hd">
+        <p class="case-fig"><span class="cf-n">139,485</span><span class="cf-l">students across the platform: 64,061 in school, 75,424 in college</span></p>
         <div>
-          <h3 id="c1">One platform for <em>100 institutions</em></h3>
+          <h3 id="c1">One platform for 100 institutions</h3>
           <p class="case-meta"><b>netKampuss, legacy migration and AI layer</b> · Architecture owner at SAARC Masts Tech · Aug 2025 – present</p>
         </div>
         <a class="live" href="https://www.netkampuss.com/" target="_blank" rel="noopener"><i aria-hidden="true"></i>netkampuss.com ↗</a>
@@ -233,27 +256,27 @@
           </dl>
         </div>
         <div>
-          <div class="brief rv">
+          <div class="brief">
             <div><span class="mono">The problem</span><p>A decade-old PHP and .NET product suite with no tenancy model, serving schools and colleges that couldn't stop working while it was replaced.</p></div>
             <div><span class="mono">What I did</span><p>Moved it onto one multi-tenant platform on a centralised sharded database, in phases, then built an AI layer into the product rather than beside it.</p></div>
           </div>
 
-          <a class="shot rv" href="https://www.netkampuss.com/" target="_blank" rel="noopener" data-tilt aria-label="Open the live netkampuss.com site">
+          <a class="shot" href="https://www.netkampuss.com/" target="_blank" rel="noopener" aria-label="Open the live netkampuss.com site">
             <div class="shot-in">
               <div class="shot-bar" aria-hidden="true"><i></i><i></i><i></i><span>netkampuss.com</span></div>
               <picture><source srcset="assets/img/netkampuss-site.webp" type="image/webp"><img src="assets/img/netkampuss-site.jpg" alt="The netkampuss.com home page, headed 'Run the whole campus on one intelligent platform', with a dashboard preview" width="960" height="543" loading="lazy" decoding="async"></picture>
-              <span class="shot-glare" aria-hidden="true"></span>
+              
             </div>
           </a>
 
-          <div class="nums rv">
-            <div><span class="n" data-count="100">100</span><span class="l">active institutions on one platform</span></div>
-            <div><span class="n" data-count="139485">139,485</span><span class="l">students: 64,061 school, 75,424 college</span></div>
-            <div><span class="n" data-count="22000" data-prefix="~">~22,000</span><span class="l">students moved in one overnight run of 13 colleges</span></div>
+          <div class="nums">
+            <div><span class="n">30+</span><span class="l">colleges in the V1-to-V2 migration, about 15 live so far</span></div>
+            <div><span class="n">~22,000</span><span class="l">students moved in one overnight run of 13 colleges</span></div>
+            <div><span class="n">15,600</span><span class="l">files copied and verified that night</span></div>
             <div><span class="n">0</span><span class="l">unaccounted rows. Fee ledgers matched to the rupee</span></div>
           </div>
 
-          <figure class="dgm rv">
+          <figure class="dgm">
             <div class="dgm-pan">
               <svg class="fx-dgm" focusable="false" viewBox="0 0 884 420" role="img" aria-label="Institutions use an Angular 20 web app and a Flutter mobile app that call a TypeScript API on Hapi and Bun. The API resolves the tenant, caches reads in Redis, and runs tenant-scoped queries against a sharded PostgreSQL database that also holds pgvector embeddings. The AI assistant retrieves from pgvector and can only change data through the API after the user approves the proposed change." xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="saarc-st" x1="0" y1="0" x2="1" y2="1"><stop offset="0" style="stop-color:var(--accent);stop-opacity:.55"/><stop offset="1" style="stop-color:var(--accent-2);stop-opacity:.15"/></linearGradient><pattern id="saarc-dots" width="22" height="22" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r="1" class="dotp"/></pattern><radialGradient id="saarc-glow" cx=".55" cy=".45" r=".6"><stop offset="0" style="stop-color:var(--accent);stop-opacity:.10"/><stop offset="1" style="stop-color:var(--accent);stop-opacity:0"/></radialGradient></defs><rect width="884" height="420" fill="url(#saarc-dots)" class="bgdots"/><rect width="884" height="420" fill="url(#saarc-glow)"/><g class="edge"><path class="flow" style="--i:0" pathLength="1" d="M178 220 C199 220 199 220 220 220"/><path class="dash" d="M178 220 C199 220 199 220 220 220"/><circle r="2.6" class="pkt"><animateMotion dur="2.6s" begin="0.00s" repeatCount="indefinite" path="M178 220 C199 220 199 220 220 220" keyPoints="0;1" keyTimes="0;1" calcMode="linear"/></circle></g><g class="edge"><path class="flow" style="--i:1" pathLength="1" d="M416 220 C447 220 447 220 478 220"/><path class="dash" d="M416 220 C447 220 447 220 478 220"/><circle r="2.6" class="pkt"><animateMotion dur="2.6s" begin="0.37s" repeatCount="indefinite" path="M416 220 C447 220 447 220 478 220" keyPoints="0;1" keyTimes="0;1" calcMode="linear"/></circle><g class="pill"><rect x="425" y="210" width="43" height="20" rx="10"/><text x="447" y="224">REST</text></g></g><g class="edge"><path class="flow" style="--i:2" pathLength="1" d="M650 220 C673 220 673 233 696 233"/><path class="dash" d="M650 220 C673 220 673 233 696 233"/><circle r="2.6" class="pkt"><animateMotion dur="2.6s" begin="0.74s" repeatCount="indefinite" path="M650 220 C673 220 673 233 696 233" keyPoints="0;1" keyTimes="0;1" calcMode="linear"/></circle><g class="pill"><rect x="648" y="216" width="50" height="20" rx="10"/><text x="673" y="230">query</text></g></g><g class="edge"><path class="flow" style="--i:3" pathLength="1" d="M318 188 C318 127 478 127 478 66"/><path class="dash" d="M318 188 C318 127 478 127 478 66"/><circle r="2.6" class="pkt"><animateMotion dur="2.6s" begin="1.11s" repeatCount="indefinite" path="M318 188 C318 127 478 127 478 66" keyPoints="0;1" keyTimes="0;1" calcMode="linear"/></circle><g class="pill"><rect x="380" y="117" width="37" height="20" rx="10"/><text x="398" y="130">ask</text></g></g><g class="edge hl"><path class="flow" style="--i:4" pathLength="1" d="M650 66 C673 66 673 207 696 207"/><path class="dash" d="M650 66 C673 66 673 207 696 207"/><circle r="3.2" class="pkt"><animateMotion dur="2.6s" begin="1.48s" repeatCount="indefinite" path="M650 66 C673 66 673 207 696 207" keyPoints="0;1" keyTimes="0;1" calcMode="linear"/></circle><g class="pill hl"><rect x="639" y="127" width="68" height="20" rx="10"/><text x="673" y="140">retrieve</text></g></g><g class="edge hl"><path class="flow" style="--i:5" pathLength="1" d="M564 98 C564 143 564 143 564 188"/><path class="dash" d="M564 98 C564 143 564 143 564 188"/><circle r="3.2" class="pkt"><animateMotion dur="2.6s" begin="1.85s" repeatCount="indefinite" path="M564 98 C564 143 564 143 564 188" keyPoints="0;1" keyTimes="0;1" calcMode="linear"/></circle><g class="pill hl"><rect x="514" y="133" width="100" height="20" rx="10"/><text x="564" y="146">user approves</text></g></g><g class="edge"><path class="flow" style="--i:6" pathLength="1" d="M564 252 C564 294 564 294 564 336"/><path class="dash" d="M564 252 C564 294 564 294 564 336"/><circle r="2.6" class="pkt"><animateMotion dur="2.6s" begin="0.22s" repeatCount="indefinite" path="M564 252 C564 294 564 294 564 336" keyPoints="0;1" keyTimes="0;1" calcMode="linear"/></circle><g class="pill"><rect x="539" y="284" width="50" height="20" rx="10"/><text x="564" y="298">cache</text></g></g><g class="node nd" style="--i:0"><rect x="14" y="188" width="164" height="64" rx="14" class="card" style="stroke:url(#saarc-st)"/><circle cx="42" cy="220.0" r="17" class="badge"/><circle cx="42" cy="220.0" r="17" class="badge-ring"/><g transform="translate(33 211.0) scale(.75)"><path d="M3 21h18M5 21V10l7-5 7 5v11M9 21v-6h6v6" class="ico"/></g><text x="68" y="217.0" class="t2">Institutions</text><text x="68" y="234.0" class="st2">100 tenants</text></g><g class="node nd" style="--i:1"><rect x="220" y="188" width="196" height="64" rx="14" class="card" style="stroke:url(#saarc-st)"/><circle cx="248" cy="220.0" r="17" class="badge"/><circle cx="248" cy="220.0" r="17" class="badge-ring"/><g transform="translate(239 211.0) scale(.75)"><path d="M2 5h14v10H2zM6 19h6M9 15v4M17 9h5v11h-5z" class="ico"/></g><text x="274" y="217.0" class="t2">Angular 20 · Flutter</text><text x="274" y="234.0" class="st2">web + mobile</text></g><g class="node nd" style="--i:2"><rect x="478" y="188" width="172" height="64" rx="14" class="card" style="stroke:url(#saarc-st)"/><circle cx="506" cy="220.0" r="17" class="badge"/><circle cx="506" cy="220.0" r="17" class="badge-ring"/><g transform="translate(497 211.0) scale(.75)"><path d="M4 4h16v6H4zM4 14h16v6H4zM8 7h.01M8 17h.01M12 7h5M12 17h5" class="ico"/></g><text x="532" y="217.0" class="t2">Hapi API · Bun</text><text x="532" y="234.0" class="st2">tenant context</text></g><g class="node nd" style="--i:3"><rect x="696" y="188" width="180" height="64" rx="14" class="card" style="stroke:url(#saarc-st)"/><circle cx="724" cy="220.0" r="17" class="badge"/><circle cx="724" cy="220.0" r="17" class="badge-ring"/><g transform="translate(715 211.0) scale(.75)"><path d="M4 6c0-1.7 3.6-3 8-3s8 1.3 8 3-3.6 3-8 3-8-1.3-8-3zM4 6v12c0 1.7 3.6 3 8 3s8-1.3 8-3V6M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3" class="ico"/></g><text x="750" y="217.0" class="t2">PostgreSQL</text><text x="750" y="234.0" class="st2">sharded · pgvector</text></g><g class="node nd hl" style="--i:4"><rect x="474" y="30" width="180" height="72" rx="18" class="halo"/><rect x="478" y="34" width="172" height="64" rx="14" class="card" style="stroke:url(#saarc-st)"/><circle cx="506" cy="66.0" r="17" class="badge"/><circle cx="506" cy="66.0" r="17" class="badge-ring"/><g transform="translate(497 57.0) scale(.75)"><path d="M12 3l1.8 4.7 4.7 1.8-4.7 1.8L12 16l-1.8-4.7L5.5 9.5l4.7-1.8zM18.5 14.5l.8 2 2 .8-2 .8-.8 2-.8-2-2-.8 2-.8z" class="ico"/></g><text x="532" y="63.0" class="t2">AI assistant</text><text x="532" y="80.0" class="st2">RAG · reports</text></g><g class="node nd" style="--i:5"><rect x="478" y="336" width="172" height="64" rx="14" class="card" style="stroke:url(#saarc-st)"/><circle cx="506" cy="368.0" r="17" class="badge"/><circle cx="506" cy="368.0" r="17" class="badge-ring"/><g transform="translate(497 359.0) scale(.75)"><path d="M13 2L4 14h7l-1 8 9-12h-7z" class="ico"/></g><text x="532" y="365.0" class="t2">Redis</text><text x="532" y="382.0" class="st2">hot read cache</text></g></svg>
             </div>
@@ -301,19 +324,17 @@
             </div>
           </details>
 
-          <div class="chips" role="list" aria-label="Technologies">
-            <span class="chip" role="listitem">TypeScript</span><span class="chip" role="listitem">Hapi</span><span class="chip" role="listitem">Bun</span><span class="chip" role="listitem">Drizzle ORM</span><span class="chip" role="listitem">Zod</span><span class="chip" role="listitem">BullMQ</span><span class="chip" role="listitem">Socket.IO</span><span class="chip" role="listitem">Angular 20</span><span class="chip" role="listitem">NgRx Signals</span><span class="chip" role="listitem">PrimeNG</span><span class="chip" role="listitem">Tailwind CSS</span><span class="chip" role="listitem">Flutter</span><span class="chip" role="listitem">Riverpod</span><span class="chip" role="listitem">PostgreSQL</span><span class="chip" role="listitem">Redis</span><span class="chip" role="listitem">pgvector</span><span class="chip" role="listitem">RAG</span><span class="chip" role="listitem">Logto (OIDC)</span><span class="chip" role="listitem">AWS S3</span><span class="chip" role="listitem">Prometheus</span><span class="chip" role="listitem">Sentry</span><span class="chip" role="listitem">GitHub Actions</span><span class="chip" role="listitem">Biome</span>
-          </div>
+          <p class="built-with"><span>Built with</span> TypeScript, Hapi, Bun, Drizzle ORM, Zod, BullMQ, Socket.IO, Angular 20, NgRx Signals, PrimeNG, Tailwind CSS, Flutter, Riverpod, PostgreSQL, Redis, pgvector, RAG, Logto (OIDC), AWS S3, Prometheus, Sentry, GitHub Actions, Biome</p>
         </div>
       </div>
     </article>
 
     <!-- CASE 2 -->
     <article class="case" id="case-alphanow" aria-labelledby="c2">
-      <div class="case-hd rv">
-        <span class="case-no" aria-hidden="true">02</span>
+      <div class="case-hd">
+        <p class="case-fig"><span class="cf-n">10,000+</span><span class="cf-l">requests handled during the UAE bank pilot</span></p>
         <div>
-          <h3 id="c2">Banking answers on a <em>phone call</em></h3>
+          <h3 id="c2">Banking answers on a phone call</h3>
           <p class="case-meta"><b>Alphanow, conversational banking assistant</b> · Optimal10, UK (remote) · piloted with a bank in the UAE · 2023 – 2025</p>
         </div>
       </div>
@@ -326,17 +347,11 @@
           </dl>
         </div>
         <div>
-          <div class="brief rv">
+          <div class="brief">
             <div><span class="mono">The problem</span><p>Most banking questions are small: what's my balance, what went out last week, how does this service work. Customers shouldn't need an app to ask them.</p></div>
             <div><span class="mono">What I did</span><p>Built one Python service behind an IVR voice line and WhatsApp, answering from retrieval over the bank's own material. It's deliberately read-only and never moves money.</p></div>
           </div>
-          <div class="nums rv">
-            <div><span class="n" data-count="10000" data-suffix="+">10,000+</span><span class="l">requests handled during the pilot</span></div>
-            <div><span class="n">2</span><span class="l">surfaces, one service: voice and WhatsApp</span></div>
-            <div><span class="n">0</span><span class="l">writes to accounts, by design</span></div>
-            <div><span class="n">1</span><span class="l">Kafka pipeline for usage and behaviour data</span></div>
-          </div>
-          <figure class="dgm rv">
+          <figure class="dgm">
             <div class="dgm-pan">
               <svg class="fx-dgm" focusable="false" viewBox="0 0 884 320" role="img" aria-label="A customer reaches the assistant by phone call or WhatsApp through Twilio; a Python FastAPI service answers from Weaviate retrieval over the bank's own material and reads balance and transaction history from the bank's read-only APIs." xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="alpha-st" x1="0" y1="0" x2="1" y2="1"><stop offset="0" style="stop-color:var(--accent);stop-opacity:.55"/><stop offset="1" style="stop-color:var(--accent-2);stop-opacity:.15"/></linearGradient><pattern id="alpha-dots" width="22" height="22" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r="1" class="dotp"/></pattern><radialGradient id="alpha-glow" cx=".55" cy=".45" r=".6"><stop offset="0" style="stop-color:var(--accent);stop-opacity:.10"/><stop offset="1" style="stop-color:var(--accent);stop-opacity:0"/></radialGradient></defs><rect width="884" height="320" fill="url(#alpha-dots)" class="bgdots"/><rect width="884" height="320" fill="url(#alpha-glow)"/><g class="edge"><path class="flow" style="--i:0" pathLength="1" d="M184 147 C208 147 208 66 232 66"/><path class="dash" d="M184 147 C208 147 208 66 232 66"/><circle r="2.6" class="pkt"><animateMotion dur="2.6s" begin="0.00s" repeatCount="indefinite" path="M184 147 C208 147 208 66 232 66" keyPoints="0;1" keyTimes="0;1" calcMode="linear"/></circle><g class="pill"><rect x="186" y="97" width="43" height="20" rx="10"/><text x="208" y="110">call</text></g></g><g class="edge"><path class="flow" style="--i:1" pathLength="1" d="M184 173 C208 173 208 254 232 254"/><path class="dash" d="M184 173 C208 173 208 254 232 254"/><circle r="2.6" class="pkt"><animateMotion dur="2.6s" begin="0.37s" repeatCount="indefinite" path="M184 173 C208 173 208 254 232 254" keyPoints="0;1" keyTimes="0;1" calcMode="linear"/></circle><g class="pill"><rect x="177" y="203" width="62" height="20" rx="10"/><text x="208" y="217">message</text></g></g><g class="edge"><path class="flow" style="--i:2" pathLength="1" d="M428 66 C451 66 451 147 474 147"/><path class="dash" d="M428 66 C451 66 451 147 474 147"/><circle r="2.6" class="pkt"><animateMotion dur="2.6s" begin="0.74s" repeatCount="indefinite" path="M428 66 C451 66 451 147 474 147" keyPoints="0;1" keyTimes="0;1" calcMode="linear"/></circle></g><g class="edge"><path class="flow" style="--i:3" pathLength="1" d="M428 254 C451 254 451 173 474 173"/><path class="dash" d="M428 254 C451 254 451 173 474 173"/><circle r="2.6" class="pkt"><animateMotion dur="2.6s" begin="1.11s" repeatCount="indefinite" path="M428 254 C451 254 451 173 474 173" keyPoints="0;1" keyTimes="0;1" calcMode="linear"/></circle></g><g class="edge hl"><path class="flow" style="--i:4" pathLength="1" d="M654 147 C677 147 677 66 700 66"/><path class="dash" d="M654 147 C677 147 677 66 700 66"/><circle r="3.2" class="pkt"><animateMotion dur="2.6s" begin="1.48s" repeatCount="indefinite" path="M654 147 C677 147 677 66 700 66" keyPoints="0;1" keyTimes="0;1" calcMode="linear"/></circle><g class="pill hl"><rect x="643" y="97" width="68" height="20" rx="10"/><text x="677" y="110">retrieve</text></g></g><g class="edge"><path class="flow" style="--i:5" pathLength="1" d="M654 173 C677 173 677 254 700 254"/><path class="dash" d="M654 173 C677 173 677 254 700 254"/><circle r="2.6" class="pkt"><animateMotion dur="2.6s" begin="1.85s" repeatCount="indefinite" path="M654 173 C677 173 677 254 700 254" keyPoints="0;1" keyTimes="0;1" calcMode="linear"/></circle><g class="pill"><rect x="652" y="203" width="50" height="20" rx="10"/><text x="677" y="217">fetch</text></g></g><g class="node nd" style="--i:0"><rect x="14" y="128" width="170" height="64" rx="14" class="card" style="stroke:url(#alpha-st)"/><circle cx="42" cy="160.0" r="17" class="badge"/><circle cx="42" cy="160.0" r="17" class="badge-ring"/><g transform="translate(33 151.0) scale(.75)"><path d="M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM4 21c0-4 4-6 8-6s8 2 8 6" class="ico"/></g><text x="68" y="157.0" class="t2">Customer</text><text x="68" y="174.0" class="st2">phone · chat</text></g><g class="node nd" style="--i:1"><rect x="232" y="34" width="196" height="64" rx="14" class="card" style="stroke:url(#alpha-st)"/><circle cx="260" cy="66.0" r="17" class="badge"/><circle cx="260" cy="66.0" r="17" class="badge-ring"/><g transform="translate(251 57.0) scale(.75)"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2" class="ico"/></g><text x="286" y="63.0" class="t2">Twilio voice</text><text x="286" y="80.0" class="st2">IVR · TTS · STT</text></g><g class="node nd" style="--i:2"><rect x="232" y="222" width="196" height="64" rx="14" class="card" style="stroke:url(#alpha-st)"/><circle cx="260" cy="254.0" r="17" class="badge"/><circle cx="260" cy="254.0" r="17" class="badge-ring"/><g transform="translate(251 245.0) scale(.75)"><path d="M4 5h16v11H9l-5 4zM8 9.5h8M8 12.5h5" class="ico"/></g><text x="286" y="251.0" class="t2">WhatsApp · SMS</text><text x="286" y="268.0" class="st2">Twilio · Meta</text></g><g class="node nd" style="--i:3"><rect x="474" y="128" width="180" height="64" rx="14" class="card" style="stroke:url(#alpha-st)"/><circle cx="502" cy="160.0" r="17" class="badge"/><circle cx="502" cy="160.0" r="17" class="badge-ring"/><g transform="translate(493 151.0) scale(.75)"><path d="M12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9 7 7M17 17l2.1 2.1M4.9 19.1 7 17M17 7l2.1-2.1" class="ico"/></g><text x="528" y="157.0" class="t2">FastAPI service</text><text x="528" y="174.0" class="st2">Python · sessions</text></g><g class="node nd hl" style="--i:4"><rect x="696" y="30" width="178" height="72" rx="18" class="halo"/><rect x="700" y="34" width="170" height="64" rx="14" class="card" style="stroke:url(#alpha-st)"/><circle cx="728" cy="66.0" r="17" class="badge"/><circle cx="728" cy="66.0" r="17" class="badge-ring"/><g transform="translate(719 57.0) scale(.75)"><path d="M12 3l1.8 4.7 4.7 1.8-4.7 1.8L12 16l-1.8-4.7L5.5 9.5l4.7-1.8zM18.5 14.5l.8 2 2 .8-2 .8-.8 2-.8-2-2-.8 2-.8z" class="ico"/></g><text x="754" y="63.0" class="t2">Weaviate</text><text x="754" y="80.0" class="st2">bank knowledge</text></g><g class="node nd" style="--i:5"><rect x="700" y="222" width="170" height="64" rx="14" class="card" style="stroke:url(#alpha-st)"/><circle cx="728" cy="254.0" r="17" class="badge"/><circle cx="728" cy="254.0" r="17" class="badge-ring"/><g transform="translate(719 245.0) scale(.75)"><path d="M3 10l9-6 9 6M5 10v8M9.5 10v8M14.5 10v8M19 10v8M3 21h18" class="ico"/></g><text x="754" y="251.0" class="t2">Bank APIs</text><text x="754" y="268.0" class="st2">read-only</text></g></svg>
             </div>
@@ -356,17 +371,17 @@
               </ul>
             </div>
           </details>
-          <div class="chips" role="list" aria-label="Technologies"><span class="chip" role="listitem">Python</span><span class="chip" role="listitem">FastAPI</span><span class="chip" role="listitem">RAG</span><span class="chip" role="listitem">Weaviate</span><span class="chip" role="listitem">Twilio (TTS/STT)</span><span class="chip" role="listitem">WhatsApp</span><span class="chip" role="listitem">SMS</span><span class="chip" role="listitem">Meta WhatsApp Business</span><span class="chip" role="listitem">IVR</span><span class="chip" role="listitem">Apache Kafka</span></div>
+          <p class="built-with"><span>Built with</span> Python, FastAPI, RAG, Weaviate, Twilio (TTS/STT), WhatsApp, SMS, Meta WhatsApp Business, IVR, Apache Kafka</p>
         </div>
       </div>
     </article>
 
     <!-- CASE 3 -->
     <article class="case" id="case-cloudmatiq" aria-labelledby="c3">
-      <div class="case-hd rv">
-        <span class="case-no" aria-hidden="true">03</span>
+      <div class="case-hd">
+        <p class="case-fig"><span class="cf-n">300,000</span><span class="cf-l">VMs under orchestration</span></p>
         <div>
-          <h3 id="c3">300,000 VMs, <em>one control plane</em></h3>
+          <h3 id="c3">300,000 VMs, one control plane</h3>
           <p class="case-meta"><b>Cloudmatiq, multi-cloud orchestration SaaS</b> · Core engineering at Aaludra Technologies · Dec 2020 – Feb 2022, then its Esko and SDL rollouts from Esko</p>
         </div>
       </div>
@@ -379,17 +394,16 @@
           </dl>
         </div>
         <div>
-          <div class="brief rv">
+          <div class="brief">
             <div><span class="mono">The problem</span><p>Provisioning across clouds is the easy half. Customers need machines that are configured, scaled and watched by the monitoring they already run.</p></div>
             <div><span class="mono">What I did</span><p>Built the APIs, the remote-execution channel into Windows instances and the metrics loop that feeds the customer's own monitoring, then delivered two customer rollouts.</p></div>
           </div>
-          <div class="nums rv">
-            <div><span class="n" data-count="128">128</span><span class="l">tenants</span></div>
-            <div><span class="n" data-count="300000">300,000</span><span class="l">VMs under orchestration</span></div>
-            <div><span class="n" data-count="284">284</span><span class="l">cloud accounts</span></div>
-            <div><span class="n" data-count="10000">10,000</span><span class="l">VMs in a single parallel run</span></div>
+          <div class="nums n3">
+            <div><span class="n">128</span><span class="l">tenants</span></div>
+            <div><span class="n">284</span><span class="l">cloud accounts</span></div>
+            <div><span class="n">10,000</span><span class="l">VMs in a single parallel run</span></div>
           </div>
-          <figure class="dgm rv">
+          <figure class="dgm">
             <div class="dgm-pan">
               <svg class="fx-dgm" focusable="false" viewBox="0 0 884 384" role="img" aria-label="A tenant's deploy request enters the Cloudmatiq platform, which enqueues work through RabbitMQ to provision across AWS, NTT ECL 2.0 and VMware, configures the resulting instances over WinRM, and feeds InfluxDB metrics back into the customer's central monitoring." xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="cloud-st" x1="0" y1="0" x2="1" y2="1"><stop offset="0" style="stop-color:var(--accent);stop-opacity:.55"/><stop offset="1" style="stop-color:var(--accent-2);stop-opacity:.15"/></linearGradient><pattern id="cloud-dots" width="22" height="22" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r="1" class="dotp"/></pattern><radialGradient id="cloud-glow" cx=".55" cy=".45" r=".6"><stop offset="0" style="stop-color:var(--accent);stop-opacity:.10"/><stop offset="1" style="stop-color:var(--accent);stop-opacity:0"/></radialGradient></defs><rect width="884" height="384" fill="url(#cloud-dots)" class="bgdots"/><rect width="884" height="384" fill="url(#cloud-glow)"/><g class="edge"><path class="flow" style="--i:0" pathLength="1" d="M164 192 C200 192 200 192 236 192"/><path class="dash" d="M164 192 C200 192 200 192 236 192"/><circle r="2.6" class="pkt"><animateMotion dur="2.6s" begin="0.00s" repeatCount="indefinite" path="M164 192 C200 192 200 192 236 192" keyPoints="0;1" keyTimes="0;1" calcMode="linear"/></circle><g class="pill"><rect x="172" y="182" width="56" height="20" rx="10"/><text x="200" y="196">deploy</text></g></g><g class="edge"><path class="flow" style="--i:1" pathLength="1" d="M348 160 C348 127 348 127 348 94"/><path class="dash" d="M348 160 C348 127 348 127 348 94"/><circle r="2.6" class="pkt"><animateMotion dur="2.6s" begin="0.37s" repeatCount="indefinite" path="M348 160 C348 127 348 127 348 94" keyPoints="0;1" keyTimes="0;1" calcMode="linear"/></circle><g class="pill"><rect x="317" y="117" width="62" height="20" rx="10"/><text x="348" y="130">enqueue</text></g></g><g class="edge"><path class="flow" style="--i:2" pathLength="1" d="M460 62 C541 62 541 62 622 62"/><path class="dash" d="M460 62 C541 62 541 62 622 62"/><circle r="2.6" class="pkt"><animateMotion dur="2.6s" begin="0.74s" repeatCount="indefinite" path="M460 62 C541 62 541 62 622 62" keyPoints="0;1" keyTimes="0;1" calcMode="linear"/></circle><g class="pill"><rect x="504" y="52" width="75" height="20" rx="10"/><text x="541" y="66">provision</text></g></g><g class="edge"><path class="flow" style="--i:3" pathLength="1" d="M747 94 C747 127 747 127 747 160"/><path class="dash" d="M747 94 C747 127 747 127 747 160"/><circle r="2.6" class="pkt"><animateMotion dur="2.6s" begin="1.11s" repeatCount="indefinite" path="M747 94 C747 127 747 127 747 160" keyPoints="0;1" keyTimes="0;1" calcMode="linear"/></circle><g class="pill"><rect x="719" y="117" width="56" height="20" rx="10"/><text x="747" y="130">launch</text></g></g><g class="edge hl"><path class="flow" style="--i:4" pathLength="1" d="M460 192 C541 192 541 192 622 192"/><path class="dash" d="M460 192 C541 192 541 192 622 192"/><circle r="3.2" class="pkt"><animateMotion dur="2.6s" begin="1.48s" repeatCount="indefinite" path="M460 192 C541 192 541 192 622 192" keyPoints="0;1" keyTimes="0;1" calcMode="linear"/></circle><g class="pill hl"><rect x="485" y="182" width="112" height="20" rx="10"/><text x="541" y="196">WinRM · install</text></g></g><g class="edge"><path class="flow" style="--i:5" pathLength="1" d="M747 224 C747 257 747 257 747 290"/><path class="dash" d="M747 224 C747 257 747 257 747 290"/><circle r="2.6" class="pkt"><animateMotion dur="2.6s" begin="1.85s" repeatCount="indefinite" path="M747 224 C747 257 747 257 747 290" keyPoints="0;1" keyTimes="0;1" calcMode="linear"/></circle><g class="pill"><rect x="706" y="247" width="81" height="20" rx="10"/><text x="747" y="260">instrument</text></g></g><g class="edge"><path class="flow" style="--i:6" pathLength="1" d="M622 322 C541 322 541 322 460 322"/><path class="dash" d="M622 322 C541 322 541 322 460 322"/><circle r="2.6" class="pkt"><animateMotion dur="2.6s" begin="0.22s" repeatCount="indefinite" path="M622 322 C541 322 541 322 460 322" keyPoints="0;1" keyTimes="0;1" calcMode="linear"/></circle><g class="pill"><rect x="504" y="312" width="75" height="20" rx="10"/><text x="541" y="326">feed back</text></g></g><g class="node nd" style="--i:0"><rect x="14" y="160" width="150" height="64" rx="14" class="card" style="stroke:url(#cloud-st)"/><circle cx="42" cy="192.0" r="17" class="badge"/><circle cx="42" cy="192.0" r="17" class="badge-ring"/><g transform="translate(33 183.0) scale(.75)"><path d="M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM4 21c0-4 4-6 8-6s8 2 8 6" class="ico"/></g><text x="68" y="189.0" class="t2">Tenant</text><text x="68" y="206.0" class="st2">deploy request</text></g><g class="node nd hl" style="--i:1"><rect x="232" y="156" width="232" height="72" rx="18" class="halo"/><rect x="236" y="160" width="224" height="64" rx="14" class="card" style="stroke:url(#cloud-st)"/><circle cx="264" cy="192.0" r="17" class="badge"/><circle cx="264" cy="192.0" r="17" class="badge-ring"/><g transform="translate(255 183.0) scale(.75)"><path d="M7 18a4 4 0 0 1-.6-8A6 6 0 0 1 18 11.5 3.5 3.5 0 0 1 17.5 18z" class="ico"/></g><text x="290" y="189.0" class="t2">Cloudmatiq platform</text><text x="290" y="206.0" class="st2">128 tenants · 300K VMs</text></g><g class="node nd" style="--i:2"><rect x="236" y="30" width="224" height="64" rx="14" class="card" style="stroke:url(#cloud-st)"/><circle cx="264" cy="62.0" r="17" class="badge"/><circle cx="264" cy="62.0" r="17" class="badge-ring"/><g transform="translate(255 53.0) scale(.75)"><path d="M4 6h16M4 12h16M4 18h10M17 16l3 2-3 2" class="ico"/></g><text x="290" y="59.0" class="t2">RabbitMQ</text><text x="290" y="76.0" class="st2">async jobs</text></g><g class="node nd" style="--i:3"><rect x="622" y="30" width="250" height="64" rx="14" class="card" style="stroke:url(#cloud-st)"/><circle cx="650" cy="62.0" r="17" class="badge"/><circle cx="650" cy="62.0" r="17" class="badge-ring"/><g transform="translate(641 53.0) scale(.75)"><path d="M7 18a4 4 0 0 1-.6-8A6 6 0 0 1 18 11.5 3.5 3.5 0 0 1 17.5 18z" class="ico"/></g><text x="676" y="59.0" class="t2">AWS · NTT ECL 2.0 · VMware</text><text x="676" y="76.0" class="st2">284 cloud accounts</text></g><g class="node nd" style="--i:4"><rect x="622" y="160" width="250" height="64" rx="14" class="card" style="stroke:url(#cloud-st)"/><circle cx="650" cy="192.0" r="17" class="badge"/><circle cx="650" cy="192.0" r="17" class="badge-ring"/><g transform="translate(641 183.0) scale(.75)"><path d="M7 7h10v10H7zM10 3v4M14 3v4M10 17v4M14 17v4M3 10h4M3 14h4M17 10h4M17 14h4" class="ico"/></g><text x="676" y="189.0" class="t2">Provisioned instances</text><text x="676" y="206.0" class="st2">auto-scaled · monitored</text></g><g class="node nd" style="--i:5"><rect x="622" y="290" width="250" height="64" rx="14" class="card" style="stroke:url(#cloud-st)"/><circle cx="650" cy="322.0" r="17" class="badge"/><circle cx="650" cy="322.0" r="17" class="badge-ring"/><g transform="translate(641 313.0) scale(.75)"><path d="M3 4h18v13H3zM7 13l3-3 3 2 4-5M8 21h8" class="ico"/></g><text x="676" y="319.0" class="t2">InfluxDB</text><text x="676" y="336.0" class="st2">metrics · asset inventory</text></g><g class="node nd" style="--i:6"><rect x="236" y="290" width="224" height="64" rx="14" class="card" style="stroke:url(#cloud-st)"/><circle cx="264" cy="322.0" r="17" class="badge"/><circle cx="264" cy="322.0" r="17" class="badge-ring"/><g transform="translate(255 313.0) scale(.75)"><path d="M3 4h18v13H3zM7 13l3-3 3 2 4-5M8 21h8" class="ico"/></g><text x="290" y="319.0" class="t2">Customer monitoring</text><text x="290" y="336.0" class="st2">integrated out of the box</text></g></svg>
             </div>
@@ -409,32 +423,32 @@
               </ul>
             </div>
           </details>
-          <div class="chips" role="list" aria-label="Technologies"><span class="chip" role="listitem">Node.js</span><span class="chip" role="listitem">Angular</span><span class="chip" role="listitem">AWS APIs</span><span class="chip" role="listitem">NTT ECL 2.0</span><span class="chip" role="listitem">VMware</span><span class="chip" role="listitem">InfluxDB</span><span class="chip" role="listitem">MySQL</span><span class="chip" role="listitem">RabbitMQ</span><span class="chip" role="listitem">WinRM</span><span class="chip" role="listitem">Shell</span></div>
+          <p class="built-with"><span>Built with</span> Node.js, Angular, AWS APIs, NTT ECL 2.0, VMware, InfluxDB, MySQL, RabbitMQ, WinRM, Shell</p>
         </div>
       </div>
     </article>
 
     <div class="earlier" id="earlier">
-      <h3 class="rv">Earlier work</h3>
-      <div class="ew rv">
+      <h3>Earlier work</h3>
+      <div class="ew">
         <span class="when mono">2023 – 2025</span>
         <div><h4>Performance tooling &amp; platform services</h4><p class="org">Optimal10, UK · remote</p></div>
-        <div><p>Node.js and PostgreSQL microservices, including REST API design and data models. Vue 3 features for the performance management tooling, AWS Lambda and infrastructure automation underneath, and code review across the services.</p><div class="chips"><span class="chip">Node.js</span><span class="chip">PostgreSQL</span><span class="chip">Vue 3</span><span class="chip">AWS Lambda</span></div></div>
+        <div><p>Node.js and PostgreSQL microservices, including REST API design and data models. Vue 3 features for the performance management tooling, AWS Lambda and infrastructure automation underneath, and code review across the services.</p><p class="built-with">Node.js, PostgreSQL, Vue 3, AWS Lambda</p></div>
       </div>
-      <div class="ew rv">
+      <div class="ew">
         <span class="when mono">2022 – 2023</span>
         <div><h4>Monolith to microservices</h4><p class="org">TeamLease, Esko Graphics · Bangalore</p></div>
-        <div><p>My second production decomposition, at a global print and packaging software company: monoliths migrated to Node.js services on PostgreSQL, delivering 14 APIs across the decomposed services, with CI/CD on self-hosted GitLab runners and performance tuning.</p><div class="chips"><span class="chip">Node.js</span><span class="chip">PostgreSQL</span><span class="chip">Microservices</span><span class="chip">GitLab CI</span></div></div>
+        <div><p>My second production decomposition, at a global print and packaging software company: monoliths migrated to Node.js services on PostgreSQL, delivering 14 APIs across the decomposed services, with CI/CD on self-hosted GitLab runners and performance tuning.</p><p class="built-with">Node.js, PostgreSQL, Microservices, GitLab CI</p></div>
       </div>
-      <div class="ew rv">
+      <div class="ew">
         <span class="when mono">2020</span>
         <div><h4>Qehnelo</h4><p class="org">Aaludra Technologies · geospatial</p></div>
-        <div><p>Captured geospatial data made readable: the same ground seen through several datasets at once, still legible and fast. I built the Vue client that renders GeoServer data as interactive map layers.</p><div class="chips"><span class="chip">Vue</span><span class="chip">GeoServer</span><span class="chip">Kubernetes</span></div></div>
+        <div><p>Captured geospatial data made readable: the same ground seen through several datasets at once, still legible and fast. I built the Vue client that renders GeoServer data as interactive map layers.</p><p class="built-with">Vue, GeoServer, Kubernetes</p></div>
       </div>
-      <div class="ew rv">
+      <div class="ew">
         <span class="when mono">2019 – 2020</span>
         <div><h4>atBooks</h4><p class="org">Aaludra Technologies · MSME finance</p></div>
-        <div><p>Business modules for small businesses on web and mobile. The real work was structural: a monolith taken to 8 microservices behind Kong while it was still being delivered, with Redis-backed sessions and an Nx monorepo.</p><div class="chips"><span class="chip">Node.js</span><span class="chip">Kong API Gateway</span><span class="chip">Redis</span><span class="chip">Angular</span><span class="chip">Nx monorepo</span></div></div>
+        <div><p>Business modules for small businesses on web and mobile. The real work was structural: a monolith taken to 8 microservices behind Kong while it was still being delivered, with Redis-backed sessions and an Nx monorepo.</p><p class="built-with">Node.js, Kong API Gateway, Redis, Angular, Nx monorepo</p></div>
       </div>
     </div>
   </div>
@@ -443,18 +457,18 @@
 <!-- ================================================================ LAB -->
 <section class="sec" id="lab" aria-labelledby="lab-title">
   <div class="wrap">
-    <header class="sec-hd rv">
-      <span class="sec-no mono">03 — Lab</span>
+    <header class="sec-hd">
+      <span class="sec-no">Lab</span>
       <div>
-        <h2 id="lab-title">Built in public, <em>graded by CI.</em></h2>
+        <h2 id="lab-title">Built in public, graded by CI.</h2>
         <p>Forward-deployed engineering exercises for one fictional customer, Kaveri College Group. Each starts from a problem the customer reports and ends with a number that CI checks on every push. All data is generated.</p>
       </div>
     </header>
     <div class="lab">
-      <article class="repo rv">
+      <article class="repo">
         <div class="repo-top mono"><span>Personal project · Dec 2026</span><span>Python · PostgreSQL</span></div>
         <h3><code>kaveri-erp-mcp</code>Claude over an existing ERP, with no leaks</h3>
-        <div class="result"><span class="n">0<em>/20</em></span><span class="l">leaks in 20 adversarial cases, p95 under 30 ms per tool</span></div>
+        <div class="result"><span class="n">0 / 20</span><span class="l">leaks in 20 adversarial cases, p95 under 30 ms per tool</span></div>
         <p class="prob"><b>Problem:</b> every registrar report was a ticket and a one-off SQL query.</p>
         <ul>
           <li><b>Six tools, not raw SQL.</b> Staff ask in plain language, and Claude answers through tools for students, attendance, fee dues and results.</li>
@@ -464,10 +478,10 @@
         </ul>
         <a class="btn gh" href="https://github.com/santhoshprakashb-hub/kaveri-erp-mcp" target="_blank" rel="noopener">Code on GitHub <span class="arr" aria-hidden="true">↗</span></a>
       </article>
-      <article class="repo rv" style="--d:.1s">
+      <article class="repo" style="--d:.1s">
         <div class="repo-top mono"><span>Personal project · Dec 2026</span><span>Python · pgvector · FastAPI</span></div>
         <h3><code>kaveri-rag-evals</code>Proving a RAG assistant can be trusted</h3>
-        <div class="result"><span class="n">0.68 → <em>0.96</em></span><span class="l">right passage ranked first, on 90 questions, gated in CI</span></div>
+        <div class="result"><span class="n">0.68 → 0.96</span><span class="l">right passage ranked first, on 90 questions, gated in CI</span></div>
         <p class="prob"><b>Problem:</b> two wrong fee-refund answers, and no way to know how often it happened.</p>
         <ul>
           <li><b>A golden set first.</b> 100 questions written the way parents ask, 10 the handbook can't answer, each tied to an exact passage.</li>
@@ -483,14 +497,14 @@
 <!-- ================================================================ DECISIONS -->
 <section class="sec" id="decisions" aria-labelledby="dec-title" style="padding-top:0">
   <div class="wrap">
-    <header class="sec-hd rv">
-      <span class="sec-no mono">04 — Decisions</span>
+    <header class="sec-hd">
+      <span class="sec-no">Decisions</span>
       <div>
-        <h2 id="dec-title">Four calls, and <em>why</em> I made them.</h2>
+        <h2 id="dec-title">Four calls, and why I made them.</h2>
         <p>Architecture decision records: the context, the options, what I chose, and the trade-off I accepted.</p>
       </div>
     </header>
-    <div class="adr-wrap rv" data-adr>
+    <div class="adr-wrap" data-adr>
       <div class="adr-tabs" role="tablist" aria-label="Architecture decisions">
         <button class="adr-tab" type="button" role="tab" id="t-adr1" aria-controls="adr1" aria-selected="true"><span class="mono">ADR 01</span><span class="t">One sharded database, isolated per tenant</span><span class="s">SAARC platform</span></button>
         <button class="adr-tab" type="button" role="tab" id="t-adr2" aria-controls="adr2" aria-selected="false" tabindex="-1"><span class="mono">ADR 02</span><span class="t">pgvector here, Weaviate on Alphanow</span><span class="s">Retrieval</span></button>
@@ -539,115 +553,90 @@
   </div>
 </section>
 
-<!-- ================================================================ EXPERIENCE -->
-<section class="sec" id="experience" aria-labelledby="exp-title" style="background:var(--paper-2)">
+<!-- ================================================================ EXPERIENCE
+     Set as a drawing's revision table: each role is a revision that widened the scope. -->
+<section class="sec" id="experience" aria-labelledby="exp-title">
   <div class="wrap">
-    <header class="sec-hd rv">
-      <span class="sec-no mono">05 — Experience</span>
+    <header class="sec-hd">
+      <span class="sec-no">Experience</span>
       <div>
-        <h2 id="exp-title">From trainee to <em>technical lead</em>.</h2>
-        <p>Five organisations, with the scope widening at each one.</p>
+        <h2 id="exp-title">From trainee to technical lead.</h2>
+        <p>Kept the way a drawing keeps its revisions: five organisations, each one widening the scope of the last.</p>
       </div>
     </header>
-    <div class="tl" data-tl>
-      <span class="tl-fill" aria-hidden="true"></span>
-      <div class="job now rv">
-        <div class="when mono"><b>Aug 2025 — Now</b>Coimbatore · on-site</div>
-        <div>
-          <h3>Technical Lead</h3>
-          <p class="co"><b>SAARC Masts Tech Private Limited</b> · leading a 12-member development team</p>
-          <ul>
-            <li>Own system design and architecture decisions across the product portfolio, as the technical point of contact for architecture and implementation.</li>
-            <li>Rebuilt a legacy PHP and .NET suite as a multi-tenant SaaS platform: TypeScript on Hapi and Bun with Drizzle, Angular 20, Flutter, sharded PostgreSQL with per-tenant isolation, and Redis.</li>
-            <li>Lead the V1-to-V2 migration of 30+ colleges (about 15 live so far): every row loaded, rejected or archived, rehearsed drills, and a written runbook.</li>
-            <li>Lead delivery of netKampuss (100 institutions, 139,485 students), the Controller of Examination product, the Outcome-Based Education engine and the Setup Center.</li>
-            <li>Architected the platform AI layer on pgvector, and lead R&amp;D on a small self-hosted model fine-tuned on product data.</li>
-            <li>Hardened tenant isolation and IAM, and added per-route p50/p95/p99 latency metrics and Sentry tracing.</li>
-          </ul>
-        </div>
-      </div>
-      <div class="job rv">
-        <div class="when mono"><b>Jun 2023 — Aug 2025</b>Optimal10, UK · remote</div>
-        <div>
-          <h3>Senior Software Tool Engineer</h3>
-          <p class="co"><b>Optimal10</b></p>
-          <ul>
-            <li>Built Alphanow, Optimal10's conversational banking product (Python, FastAPI, RAG on Weaviate, Twilio and Kafka), which handled 10,000+ read-only queries in a UAE bank pilot.</li>
-            <li>Built and maintained Node.js and PostgreSQL microservices, including REST API design and data models.</li>
-            <li>Contributed Vue 3 features to performance management tooling, integrated AWS Lambda and infrastructure automation, and reviewed code across the services.</li>
-          </ul>
-        </div>
-      </div>
-      <div class="job rv">
-        <div class="when mono"><b>Feb 2022 — Jun 2023</b>Bangalore</div>
-        <div>
-          <h3>Senior Software Tool Engineer</h3>
-          <p class="co"><b>TeamLease, Esko Graphics</b></p>
-          <ul>
-            <li>Migrated monolithic applications to Node.js microservices on PostgreSQL, delivering 14 APIs across the decomposed services.</li>
-            <li>Contributed to performance tuning, with CI/CD on self-hosted GitLab runners.</li>
-            <li>Delivered the Esko and SDL implementations of Cloudmatiq.</li>
-          </ul>
-        </div>
-      </div>
-      <div class="job rv">
-        <div class="when mono"><b>Jan 2019 — Feb 2022</b>Coimbatore</div>
-        <div>
-          <h3>Software Engineer → Senior Software Engineer</h3>
-          <p class="co"><b>Aaludra Technologies</b> · promoted in Jan 2021</p>
-          <ul>
-            <li>Built enterprise SaaS products and cloud orchestration tooling end to end: backend APIs, data models and front ends.</li>
-            <li>Delivered Cloudmatiq, Qehnelo and atBooks, among other products, growing into design and client-facing ownership.</li>
-          </ul>
-        </div>
-      </div>
-      <div class="job rv">
-        <div class="when mono"><b>Feb 2017 — Dec 2017</b>Coimbatore</div>
-        <div>
-          <h3>Intern &amp; Trainee, Software Development</h3>
-          <p class="co"><b>GNTS Technologies</b></p>
-          <ul><li>Internship and traineeship in web application development.</li></ul>
-        </div>
-      </div>
-    </div>
+    <table class="revs">
+      <thead><tr><th scope="col">Rev</th><th scope="col">Dates</th><th scope="col">Role</th><th scope="col">What changed</th></tr></thead>
+      <tbody>
+        <tr class="now">
+          <td class="rev">E</td>
+          <td class="dates">Aug 2025 – now</td>
+          <td><b>Technical Lead</b><span>SAARC Masts Tech · Coimbatore, on-site</span></td>
+          <td>Leads a team of 12 and owns architecture across the product portfolio: the multi-tenant rebuild, the 30+ college migration and the AI layer. <a href="#case-saarc">Case study</a></td>
+        </tr>
+        <tr>
+          <td class="rev">D</td>
+          <td class="dates">Jun 2023 – Aug 2025</td>
+          <td><b>Senior Software Tool Engineer</b><span>Optimal10, UK · remote</span></td>
+          <td>Built Alphanow, plus Node.js and PostgreSQL microservices, Vue 3 tooling and AWS Lambda automation, and reviewed code across the services. <a href="#case-alphanow">Case study</a></td>
+        </tr>
+        <tr>
+          <td class="rev">C</td>
+          <td class="dates">Feb 2022 – Jun 2023</td>
+          <td><b>Senior Software Tool Engineer</b><span>TeamLease, Esko Graphics · Bangalore</span></td>
+          <td>A second monolith decomposition, delivering 14 APIs across the services, and the Esko and SDL rollouts of Cloudmatiq.</td>
+        </tr>
+        <tr>
+          <td class="rev">B</td>
+          <td class="dates">Jan 2019 – Feb 2022</td>
+          <td><b>Software Engineer, then Senior</b><span>Aaludra Technologies · Coimbatore · promoted Jan 2021</span></td>
+          <td>End-to-end SaaS and cloud tooling: Cloudmatiq, Qehnelo and atBooks, including a first monolith split into 8 services. <a href="#case-cloudmatiq">Case study</a></td>
+        </tr>
+        <tr>
+          <td class="rev">A</td>
+          <td class="dates">Feb – Dec 2017</td>
+          <td><b>Intern &amp; Trainee</b><span>GNTS Technologies · Coimbatore</span></td>
+          <td>Internship and traineeship in web application development.</td>
+        </tr>
+      </tbody>
+    </table>
   </div>
 </section>
 
 <!-- ================================================================ TOOLBOX -->
 <section class="sec" id="toolbox" aria-labelledby="tool-title">
   <div class="wrap">
-    <header class="sec-hd rv">
-      <span class="sec-no mono">06 — Toolbox</span>
+    <header class="sec-hd">
+      <span class="sec-no">Toolbox</span>
       <div>
-        <h2 id="tool-title">Tools, traced to <em>where</em> I used them.</h2>
+        <h2 id="tool-title">Every tool, traced to where it shipped.</h2>
         <p>No skill bars. Pick a tool to see which project on this page it shipped in.</p>
       </div>
     </header>
     <div class="tools" data-tools>
       <div>
-        <div class="tgroup rv"><h3>Leadership &amp; architecture</h3><div class="chips">
+        <div class="tgroup"><h3>Leadership &amp; architecture</h3><div class="chips">
           <button class="chip" type="button" data-p="saarc">System design</button><button class="chip" type="button" data-p="saarc">Multi-tenant architecture</button><button class="chip" type="button" data-p="saarc">HLD / LLD documentation</button><button class="chip" type="button" data-p="saarc alpha">Code review</button><button class="chip" type="button" data-p="saarc">Release coordination</button><button class="chip" type="button" data-p="saarc">Migration runbooks</button><button class="chip" type="button" data-p="saarc">Architecture decision records</button>
         </div></div>
-        <div class="tgroup rv"><h3>AI &amp; automation</h3><div class="chips">
+        <div class="tgroup"><h3>AI &amp; automation</h3><div class="chips">
           <button class="chip" type="button" data-p="saarc alpha lab">RAG</button><button class="chip" type="button" data-p="saarc lab">pgvector</button><button class="chip" type="button" data-p="alpha">Weaviate</button><button class="chip" type="button" data-p="lab">MCP</button><button class="chip" type="button" data-p="lab">RAG evaluation</button><button class="chip" type="button" data-p="saarc">Small model fine-tuning</button><button class="chip" type="button" data-p="alpha">Twilio (TTS, STT)</button><button class="chip" type="button" data-p="alpha">WhatsApp Business</button><button class="chip" type="button" data-p="saarc">Claude Code</button><button class="chip" type="button" data-p="saarc">GitHub Copilot</button><button class="chip" type="button" data-p="saarc">Google Antigravity</button>
         </div></div>
-        <div class="tgroup rv"><h3>Backend</h3><div class="chips">
+        <div class="tgroup"><h3>Backend</h3><div class="chips">
           <button class="chip" type="button" data-p="saarc">TypeScript</button><button class="chip" type="button" data-p="saarc optimal esko cloud atbooks">Node.js</button><button class="chip" type="button" data-p="saarc">Bun</button><button class="chip" type="button" data-p="saarc">Hapi</button><button class="chip" type="button" data-p="saarc">Drizzle ORM</button><button class="chip" type="button" data-p="saarc">Zod</button><button class="chip" type="button" data-p="saarc">BullMQ</button><button class="chip" type="button" data-p="saarc">Socket.IO</button><button class="chip" type="button" data-p="alpha lab">Python</button><button class="chip" type="button" data-p="alpha lab">FastAPI</button><button class="chip" type="button" data-p="alpha">Apache Kafka</button><button class="chip" type="button" data-p="cloud">RabbitMQ</button><button class="chip" type="button" data-p="atbooks">Kong API Gateway</button>
         </div></div>
-        <div class="tgroup rv"><h3>Web &amp; mobile</h3><div class="chips">
+        <div class="tgroup"><h3>Web &amp; mobile</h3><div class="chips">
           <button class="chip" type="button" data-p="saarc">Angular 20</button><button class="chip" type="button" data-p="saarc">NgRx Signals</button><button class="chip" type="button" data-p="saarc">RxJS</button><button class="chip" type="button" data-p="saarc">PrimeNG</button><button class="chip" type="button" data-p="saarc">Tailwind CSS</button><button class="chip" type="button" data-p="optimal qehnelo">Vue</button><button class="chip" type="button" data-p="saarc">Flutter</button><button class="chip" type="button" data-p="saarc">Riverpod</button>
         </div></div>
-        <div class="tgroup rv"><h3>Data</h3><div class="chips">
+        <div class="tgroup"><h3>Data</h3><div class="chips">
           <button class="chip" type="button" data-p="saarc optimal esko lab">PostgreSQL</button><button class="chip" type="button" data-p="saarc atbooks">Redis</button><button class="chip" type="button" data-p="cloud">InfluxDB</button><button class="chip" type="button" data-p="cloud">MySQL</button><button class="chip" type="button" data-p="saarc">Database sharding</button><button class="chip" type="button" data-p="saarc lab">Tenant isolation</button><button class="chip" type="button" data-p="saarc">Large-scale migration</button>
         </div></div>
-        <div class="tgroup rv"><h3>Cloud &amp; infrastructure</h3><div class="chips">
+        <div class="tgroup"><h3>Cloud &amp; infrastructure</h3><div class="chips">
           <button class="chip" type="button" data-p="saarc optimal cloud">AWS</button><button class="chip" type="button" data-p="cloud">NTT ECL 2.0</button><button class="chip" type="button" data-p="cloud">VMware</button><button class="chip" type="button" data-p="qehnelo">Kubernetes</button><button class="chip" type="button" data-p="cloud">WinRM</button>
         </div></div>
-        <div class="tgroup rv"><h3>Quality &amp; observability</h3><div class="chips">
+        <div class="tgroup"><h3>Quality &amp; observability</h3><div class="chips">
           <button class="chip" type="button" data-p="saarc lab">GitHub Actions</button><button class="chip" type="button" data-p="esko">GitLab CI</button><button class="chip" type="button" data-p="saarc">Biome</button><button class="chip" type="button" data-p="saarc">SonarQube</button><button class="chip" type="button" data-p="saarc">Snyk</button><button class="chip" type="button" data-p="saarc">Sentry</button><button class="chip" type="button" data-p="saarc">Prometheus</button><button class="chip" type="button" data-p="lab">pytest</button><button class="chip" type="button" data-p="atbooks">Nx monorepo</button>
         </div></div>
       </div>
-      <aside class="readout rv" aria-live="polite" id="readout">
+      <aside class="readout" aria-live="polite" id="readout">
         <span class="mono">Readout</span>
         <h3 id="roTitle">Pick a tool</h3>
         <p id="roBody">Every tool here links back to the work it shipped in. Pick one and its projects are listed here, and related tools light up.</p>
@@ -660,15 +649,15 @@
 <!-- ================================================================ CONTACT -->
 <section class="contact" id="contact" aria-labelledby="contact-title">
   <div class="wrap">
-    <span class="sec-no mono rv" style="display:inline-block">07 — Contact</span>
-    <h2 id="contact-title" class="rv" style="margin-top:28px">Have a system that needs <em>an owner?</em></h2>
-    <p class="lede rv">I'm open to Technical Lead, Lead Software Engineer, Architect and Forward Deployed Engineer roles in Coimbatore or Bangalore. Email reaches me fastest.</p>
+    <span class="sec-no" style="display:inline-block">Contact</span>
+    <h2 id="contact-title" style="margin-top:28px">Have a system that needs <em>an owner?</em></h2>
+    <p class="lede">I'm open to Technical Lead, Lead Software Engineer, Architect and Forward Deployed Engineer roles in Coimbatore or Bangalore. Email reaches me fastest.</p>
 
-    <div class="mail rv">
+    <div class="mail">
       <a class="addr" href="mailto:hello@santhoshb.com">hello@santhoshb.com</a>
       <button class="copy" type="button" data-copy="hello@santhoshb.com">Copy address</button>
     </div>
-    <div class="links rv">
+    <div class="links">
       <a href="tel:+917373348597"><span class="mono">Phone</span><b>+91&nbsp;73733&nbsp;48597 <span aria-hidden="true">↗</span></b></a>
       <a href="https://www.linkedin.com/in/santhosh-b-3b7562365" target="_blank" rel="noopener"><span class="mono">LinkedIn</span><b>santhosh-b <span aria-hidden="true">↗</span></b></a>
       <a href="https://github.com/santhoshprakashb-hub" target="_blank" rel="noopener"><span class="mono">GitHub</span><b>santhoshprakashb-hub <span aria-hidden="true">↗</span></b></a>
@@ -680,7 +669,6 @@
       <a href="#top">Back to top ↑</a>
     </footer>
   </div>
-  <span class="giant" aria-hidden="true">sb</span>
 </section>
 
 </main>

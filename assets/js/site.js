@@ -33,7 +33,7 @@
   $$("[data-copy]").forEach(function (b) { b.addEventListener("click", function () { copy(b.getAttribute("data-copy"), b); }); });
 
   /* ------------------------------------------------ header state + scroll progress + scroll spy */
-  var hdr = $("#hdr"), prog = $("#progress");
+  var hdr = $("#hdr");
   var navLinks = $$(".nav a");
   var sections = navLinks.map(function (a) { return $(a.getAttribute("href")); }).filter(Boolean);
   var darkZones = $$(".night, .contact");
@@ -42,9 +42,8 @@
     if (ticking) return; ticking = true;
     requestAnimationFrame(function () {
       ticking = false;
-      var y = window.scrollY, h = root.scrollHeight - innerHeight;
+      var y = window.scrollY;
       hdr.classList.toggle("solid", y > 24);
-      if (prog) prog.style.transform = "scaleX(" + (h > 0 ? y / h : 0) + ")";
       var over = darkZones.some(function (z) { var r = z.getBoundingClientRect(); return r.top <= 32 && r.bottom >= 32; });
       hdr.classList.toggle("over-night", over);
       var cur = null;
@@ -54,7 +53,7 @@
         a.classList.toggle("active", !!on);
         if (on) a.setAttribute("aria-current", "true"); else a.removeAttribute("aria-current");
       });
-      timeline();
+      story();
     });
   }
   addEventListener("scroll", onScroll, { passive: true });
@@ -85,71 +84,30 @@
     else if (!e.shiftKey && doc.activeElement === last) { e.preventDefault(); first.focus(); }
   }
 
-  /* ------------------------------------------------ reveals + counters + diagram draw
-     A sweep, not just an observer: anything whose top has passed the fold is shown,
-     so a fast scroll or a jump link can never leave content invisible. */
-  var pending = $$(".rv, .dgm, [data-count], .portrait");
-  function sweep() {
-    if (!pending.length) return;
-    var fold = innerHeight * 0.92;
-    pending = pending.filter(function (el) {
-      if (el.getBoundingClientRect().top < fold) { show(el); return false; }
-      return true;
+  /* ------------------------------------------------ hero story: the pinned section's scroll picks the step */
+  var hero = $("[data-hero]"), stepNow = -1;
+  var STOPS = [0, 0.22, 0.5, 0.78];           /* where each step starts, as a share of the pinned scroll */
+  function pinned() { return hero && getComputedStyle($(".hero-pin", hero)).position === "sticky"; }
+  function story() {
+    if (!hero || !pinned()) return;
+    var r = hero.getBoundingClientRect(), span = Math.max(1, r.height - innerHeight);
+    var p = Math.max(0, Math.min(1, -r.top / span)), st = 0;
+    for (var i = 1; i < STOPS.length; i++) if (p >= STOPS[i]) st = i;
+    if (st === stepNow) return;
+    stepNow = st;
+    hero.setAttribute("data-step", String(st));
+    $$(".story-nav button", hero).forEach(function (b) {
+      if (Number(b.getAttribute("data-go")) === st) b.setAttribute("aria-current", "step"); else b.removeAttribute("aria-current");
     });
+    try { hero.dispatchEvent(new CustomEvent("sb:step", { detail: st })); } catch (e) {}
   }
-  function show(el) {
-    if (el.classList.contains("dgm")) el.classList.add("drawn");
-    if (el.hasAttribute("data-count")) count(el);
-    el.classList.add("in");
-  }
-  if (reduce) { pending.forEach(show); pending = []; }
-  else {
-    addEventListener("scroll", sweep, { passive: true });
-    addEventListener("resize", sweep);
-    addEventListener("hashchange", function () { setTimeout(sweep, 60); });
-    sweep();
-    setTimeout(sweep, 400);
-  }
-
-  function count(el) {
-    if (reduce || el.dataset.done) return;
-    el.dataset.done = "1";
-    var to = parseFloat(el.getAttribute("data-count")), pre = el.getAttribute("data-prefix") || "", suf = el.getAttribute("data-suffix") || "";
-    var final = el.textContent, t0 = null, dur = 1400;
-    var fmt = function (n) { return pre + Math.round(n).toLocaleString("en-US") + suf; };
-    el.textContent = fmt(0);
-    function step(t) {
-      if (!t0) t0 = t;
-      var p = Math.min(1, (t - t0) / dur), e = 1 - Math.pow(1 - p, 4);
-      el.textContent = fmt(to * e);
-      if (p < 1) requestAnimationFrame(step); else el.textContent = final;
-    }
-    requestAnimationFrame(step);
-  }
-
-  /* ------------------------------------------------ experience line fills as you read */
-  var tl = $("[data-tl]"), tlFill = tl && $(".tl-fill", tl);
-  function timeline() {
-    if (!tlFill) return;
-    var r = tl.getBoundingClientRect();
-    var p = Math.max(0, Math.min(1, (innerHeight * 0.6 - r.top) / r.height));
-    tlFill.style.height = (p * 100).toFixed(2) + "%";
-  }
-
-  /* ------------------------------------------------ product shot follows the cursor */
-  if (!reduce && matchMedia("(pointer: fine)").matches) {
-    $$("[data-tilt]").forEach(function (a) {
-      var inner = $(".shot-in", a);
-      a.addEventListener("pointermove", function (e) {
-        var r = a.getBoundingClientRect(), x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height;
-        inner.style.setProperty("--ry", ((x - 0.5) * 10).toFixed(2) + "deg");
-        inner.style.setProperty("--rx", ((0.5 - y) * 8).toFixed(2) + "deg");
-        inner.style.setProperty("--gx", (x * 100).toFixed(1) + "%");
-        inner.style.setProperty("--gy", (y * 100).toFixed(1) + "%");
-      });
-      a.addEventListener("pointerleave", function () { inner.style.removeProperty("--ry"); inner.style.removeProperty("--rx"); });
+  if (hero) $$(".story-nav button", hero).forEach(function (b) {
+    b.addEventListener("click", function () {
+      var st = Number(b.getAttribute("data-go")), top = hero.getBoundingClientRect().top + scrollY;
+      var span = hero.offsetHeight - innerHeight, mid = (STOPS[st] + (STOPS[st + 1] || 1)) / 2;
+      scrollTo({ top: top + span * mid, behavior: reduce ? "auto" : "smooth" });
     });
-  }
+  });
 
   /* ------------------------------------------------ decision records: tabs with arrow keys */
   $$("[data-adr]").forEach(function (box) {

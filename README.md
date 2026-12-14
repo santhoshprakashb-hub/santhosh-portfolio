@@ -18,8 +18,12 @@ The hero is a working 3D **architect's model of the netKampuss platform**:
 - A wireframe octahedron above the plane is the AI assistant, tethered to the API. It can only
   reach the data through the API, which matches ADR 03.
 - Orange request packets rise from a tenant, cross the API and drop through the core.
-- Scrolling pulls the model into an **exploded axonometric** view, and drafting-style
-  leader-line labels track the parts. Mouse users can drag to turn it.
+- On load, one grey block (the decade-old PHP/.NET suite) splits into the 100 tenant columns.
+- The hero is pinned while you scroll through three steps (tenancy, the API, the AI layer).
+  The camera moves to each layer, only that layer's labels show, and in the AI step a drafted
+  change turns orange, then green once a person approves it. Mouse users can drag to turn it.
+  `STOPS` in `site.js` sets where each step starts; `STOPS` and `EMPH` in `hero3d.js` set what
+  the camera and the highlighting do.
 
 ## Files
 
@@ -28,7 +32,7 @@ index.html                    the whole page, content in plain readable HTML
 404.html                      GitHub Pages "not found" page
 robots.txt, sitemap.xml       search engines
 assets/css/site.css           all styling; design tokens in :root at the top
-assets/js/site.js             nav, reveals, counters, tabs, toolbox, Ctrl K menu, copy email
+assets/js/site.js             nav, the hero's scroll steps, tabs, toolbox, Ctrl K menu, copy email
 assets/js/hero3d.bundle.js    what the page loads: the 3D model and Three.js in one classic script
 assets/js/hero3d.js           source of the model (edit this, then rebuild the bundle)
 assets/js/vendor/three.module.min.js   Three.js r170 source for the rebuild, MIT licence
@@ -41,10 +45,11 @@ assets/Santhosh_B_Technical_Lead_Resume.pdf
 
 ## Editing content
 
-- **Hero numbers**: the `.tblock` strip. `data-count` is the number to count up to, and the
-  text inside is what shows with JS off, so keep the two in step.
-- **Case studies**: each `<article class="case">` has a brief (problem / what I did), a `.nums`
-  outcome grid, a diagram, a `<details>` full case study and a chip row.
+- **Hero**: the copy, the three steps (`.beat`) and the project index (`.index`) are plain HTML.
+- **Case studies**: each `<article class="case">` opens with one large figure (`.case-fig`), then
+  a brief (problem / what I did), a `.nums` outcome grid, a diagram, a `<details>` full case
+  study and a "Built with" line. Keep each figure on the page once.
+- **Experience** is a revision table (`.revs`), one row per role.
 - **Decisions**: one tab button and one `role="tabpanel"` per ADR, with matching ids.
 - **Toolbox**: every chip has `data-p` listing the projects it shipped in
   (`saarc alpha cloud optimal esko qehnelo atbooks lab`). The readout builds itself from that.
@@ -53,11 +58,12 @@ assets/Santhosh_B_Technical_Lead_Resume.pdf
 
 ## Behaviour and fallbacks
 
-- **No JavaScript**: every section is readable, all four decisions are shown and nothing is hidden.
+- **No JavaScript**: same as reduced motion, with the poster in place of the model; all four
+  decisions are shown and nothing is hidden.
 - **No WebGL** (old devices, some locked-down browsers): the poster image stays, and the
   3D module is never downloaded.
-- **Reduced motion**: reveals, counters and diagram animation are skipped, and the model
-  renders as one still frame that still responds to scroll.
+- **Reduced motion**: the hero is not pinned; the three steps show as a list under one still
+  frame of the model, and diagram animation is off.
 - **Performance**: the model pauses when it's off screen or the tab is hidden, caps pixel
   ratio at 1.5 on touch devices, and drops to lower resolution and harder shadows if the first
   two seconds run slow. The portrait and project images lazy-load.
