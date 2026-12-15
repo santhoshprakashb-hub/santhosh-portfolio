@@ -1,96 +1,126 @@
-# santhoshb.com — Santhosh B, Technical Lead
+# santhoshb.com: Santhosh B, Technical Lead
 
-A static, single-page portfolio. No build step and no package install: plain HTML, CSS and
-JavaScript, with Three.js and the fonts hosted in the repo. Served by GitHub Pages at
-https://santhoshb.com (custom domain set by `CNAME`).
+A static portfolio: a home page and one page per case study. Visitors need no build step and
+nothing to install: plain HTML, CSS and JavaScript, with Three.js and the fonts in the repo.
+Served by GitHub Pages at https://santhoshb.com (custom domain set by `CNAME`).
 
-## Design: "Drafting table"
+## Design: "Blueprint and marigold"
 
-The page is styled as an architectural drawing sheet. Warm paper, ink-black type and one
-signal orange (`#FF4A1C` for fills, `#B5310D` for text on paper). Headlines are set in
-Instrument Serif, reading text in Inter Tight, and annotations in JetBrains Mono.
+Two surfaces alternate as you scroll: **night**, a dark blueprint grid (`#0A1A33`) for the
+immersive parts (hero, work, architecture), and **paper** (`#EEF0EB`) for the parts you read
+(about, decisions, expertise, lab). One accent, marigold (`#F5A524`; `#8A4F00` for text on
+paper). Headlines are set in **Anybody**, a variable font whose width moves (letters widen near
+the cursor and stretch with scroll speed), reading text in **IBM Plex Sans**, and the Tamil
+name in **Catamaran**. All tokens are in `:root` at the top of `site.css`.
 
-The hero is a working 3D **architect's model of the netKampuss platform**:
+### The hero: the netKampuss platform drawn in particles
 
-- 100 white columns, one for each institution on the platform, standing on four PostgreSQL
-  shards. Column heights are decorative and carry no data.
-- A glass plane above them is the tenant-aware API, with the tenant-context core in the middle.
-- A wireframe octahedron above the plane is the AI assistant, tethered to the API. It can only
-  reach the data through the API, which matches ADR 03.
-- Orange request packets rise from a tenant, cross the API and drop through the core.
-- On load, one grey block (the decade-old PHP/.NET suite) splits into the 100 tenant columns.
-- The hero is pinned while you scroll through three steps (tenancy, the API, the AI layer).
-  The camera moves to each layer, only that layer's labels show, and in the AI step a drafted
-  change turns orange, then green once a person approves it. Mouse users can drag to turn it.
-  `STOPS` in `site.js` sets where each step starts; `STOPS` and `EMPH` in `hero3d.js` set what
-  the camera and the highlighting do.
+About 31,000 points of light (fewer on phones) gather out of a noise cloud into a blueprint of
+the netKampuss platform:
+
+- 100 columns, one for each institution, standing on four sharded PostgreSQL slabs. Column
+  heights are decorative and carry no data.
+- A plane above them is the tenant-aware API, with the core where every request resolves its
+  tenant. An octahedron above that is the AI assistant, which reaches data only through the API.
+- Orange packets carry requests from a tenant through the API.
+- The cursor (or a finger) stirs the particles into a small vortex; they settle back.
+- The hero is pinned while you scroll through three steps (tenancy, the API, the AI layer). The
+  camera moves to each layer, only that layer's labels show, and in the AI step a drafted change
+  turns orange, then green once a person approves it.
+  `STOPS` in `site.js` sets where each step starts; `STOPS` and `EMPH` in `hero.js` set what the
+  camera and the highlighting do.
+
+### Signature interactions
+
+- **First visit**: the Tamil name scrambles into "Santhosh B" (once per browser session).
+- **Work reel**: on desktop the three projects slide sideways while the section is pinned; each
+  project image ripples under a moving cursor (an SVG displacement filter).
+- **Case-study pages**: the cover image is a WebGL water surface that ripples from the pointer.
+  Moving between the home page and a case study uses View Transitions in browsers that support
+  them, so the title and image carry across.
+- **Cursor**: a liquid blob (desktop only) that labels what you are pointing at; buttons lean
+  toward it; the Lab cards tilt.
+- **Expertise**: a constellation linking every tool to the projects that used it.
+- **Navigation**: a station rail on the right shows where you are; the full-screen menu, and
+  `Ctrl K` (`⌘K`) or `/` for a command menu that jumps anywhere.
 
 ## Files
 
 ```
-index.html                    the whole page, content in plain readable HTML
-404.html                      GitHub Pages "not found" page
-robots.txt, sitemap.xml       search engines
-assets/css/site.css           all styling; design tokens in :root at the top
-assets/js/site.js             nav, the hero's scroll steps, tabs, toolbox, Ctrl K menu, copy email
-assets/js/hero3d.bundle.js    what the page loads: the 3D model and Three.js in one classic script
-assets/js/hero3d.js           source of the model (edit this, then rebuild the bundle)
-assets/js/vendor/three.module.min.js   Three.js r170 source for the rebuild, MIT licence
-assets/fonts/                 self-hosted woff2 (Instrument Serif, Inter Tight, JetBrains Mono; SIL OFL)
-assets/img/hero-poster.webp   still of the model, shown before WebGL starts or where it's unavailable
-assets/img/og-card.png        1200×630 link preview for LinkedIn, WhatsApp, Slack
-assets/img/santhosh-*.webp|jpg  portrait, 600 and 1000 wide
+index.html                     home page
+work/netkampuss/index.html     case studies, one folder each so the address reads /work/netkampuss/
+work/alphanow/index.html
+work/cloudmatiq/index.html
+404.html                       GitHub Pages "not found" page
+robots.txt, sitemap.xml        search engines
+assets/css/site.css            all styling, home and case studies
+assets/js/site.js              everything that isn't WebGL: opening, scroll steps, reel, cursor,
+                               menus, tabs, constellation, copy email
+assets/js/hero.bundle.js       what the home page loads: the particle hero and Three.js, one classic script
+assets/js/hero.js              source of the hero (edit this, then rebuild the bundle)
+assets/js/cover.bundle.js      what case studies load: the ripple cover and Three.js
+assets/js/cover.js             source of the ripple cover
+assets/js/vendor/three.module.min.js   Three.js r170 source for rebuilds, MIT licence
+assets/fonts/                  self-hosted woff2 (Anybody, IBM Plex Sans and Mono, Catamaran; SIL OFL)
+assets/img/hero-poster.webp    still of the hero, shown before WebGL starts or where it's unavailable
+assets/img/*-arch.webp|jpg     architecture images for the Alphanow and Cloudmatiq covers
+assets/img/netkampuss-site.*   screenshot of the live netKampuss site
+assets/img/og-card.png         1200×630 link preview for LinkedIn, WhatsApp, Slack
+assets/img/santhosh-*.webp|jpg portrait, 600 and 1000 wide
 assets/Santhosh_B_Technical_Lead_Resume.pdf
 ```
 
 ## Editing content
 
-- **Hero**: the copy, the three steps (`.beat`) and the project index (`.index`) are plain HTML.
-- **Case studies**: each `<article class="case">` opens with one large figure (`.case-fig`), then
-  a brief (problem / what I did), a `.nums` outcome grid, a diagram, a `<details>` full case
-  study and a "Built with" line. Keep each figure on the page once.
+All text is plain HTML in the four pages. The parts most likely to change:
+
+- **Hero**: the headline (`[data-kinetic]`), the three steps (`.beat`) and the labels on the model
+  (`.anno`, each with `data-anchor` naming the point it follows).
+- **Case studies**: each page has a cover, overview, problem, my contribution, an architecture
+  diagram (inline SVG), implementation, challenges, results and "Built with". Keep the header,
+  menu and contact blocks the same on every page.
 - **Experience** is a revision table (`.revs`), one row per role.
-- **Decisions**: one tab button and one `role="tabpanel"` per ADR, with matching ids.
-- **Toolbox**: every chip has `data-p` listing the projects it shipped in
-  (`saarc alpha cloud optimal esko qehnelo atbooks lab`). The readout builds itself from that.
-  The project names and links are in `PROJ` in `site.js`.
+- **Decisions**: one tab button and one `role="tabpanel"` per decision, with matching ids.
+- **Expertise**: every chip has `data-p` listing the projects it shipped in
+  (`saarc alpha cloud optimal esko qehnelo atbooks lab`). The constellation and readout build
+  themselves from that. Project names and links are in `PROJ` in `site.js`.
 - **Command menu** entries are the `ITEMS` list in `site.js`.
+- **Cache**: CSS and JS links end in `?v=4`. When you change one of those files, raise the number
+  on every page so returning visitors get the new file.
 
 ## Behaviour and fallbacks
 
-- **No JavaScript**: same as reduced motion, with the poster in place of the model; all four
-  decisions are shown and nothing is hidden.
-- **No WebGL** (old devices, some locked-down browsers): the poster image stays, and the
-  3D module is never downloaded.
-- **Reduced motion**: the hero is not pinned; the three steps show as a list under one still
-  frame of the model, and diagram animation is off.
-- **Performance**: the model pauses when it's off screen or the tab is hidden, caps pixel
-  ratio at 1.5 on touch devices, and drops to lower resolution and harder shadows if the first
-  two seconds run slow. The portrait and project images lazy-load.
-- **Accessibility**: skip link, one `h1` and one `h2` per section, keyboard tabs with arrow
-  keys, a focus-trapped mobile menu and command menu, visible focus rings, and text contrast
-  at WCAG AA throughout. The model has a text description on its container.
+- **No JavaScript**: nothing is pinned or hidden; the steps and all four decisions show in full,
+  and the poster stands in for the model.
+- **No WebGL**: the poster and cover images stay, and the 3D bundles are never downloaded.
+- **Reduced motion**: no opening, no pinning, no cursor effects; the steps show as a list under
+  one still frame of the model.
+- **Performance**: WebGL bundles load only after the page is usable and only where WebGL works.
+  Both scenes stop drawing when off screen or when the tab is hidden, release their GPU memory
+  when you leave the page, and cap pixel ratio on phones. If the first two seconds run slow, the
+  hero drops to a lower resolution. Images below the fold lazy-load.
+- **Accessibility**: skip link, one `h1` per page, keyboard tabs with arrow keys, focus-trapped
+  menu and command menu, visible focus rings, text contrast at WCAG AA, and a text description
+  of the model on its container.
 
-## Editing the 3D model
+## Rebuilding the WebGL bundles
 
-`hero3d.bundle.js` is a classic script rather than an ES module, so the model also runs when
-`index.html` is opened straight from the folder. After changing `hero3d.js`, rebuild it with:
+The bundles are classic scripts rather than ES modules, so they also run when a page is opened
+straight from the folder. After changing `hero.js` or `cover.js`:
 
 ```
-npx esbuild assets/js/hero3d.js --bundle --format=iife --minify --target=es2019 --outfile=assets/js/hero3d.bundle.js
+npx esbuild assets/js/hero.js --bundle --format=iife --minify --target=es2019 --legal-comments=none --outfile=assets/js/hero.bundle.js
+npx esbuild assets/js/cover.js --bundle --format=iife --minify --target=es2019 --legal-comments=none --outfile=assets/js/cover.bundle.js
 ```
+
+Then put the Three.js licence line back at the top of each bundle:
+`/*! Three.js r170 (c) 2010-2024 three.js authors, MIT licence. Bundled from assets/js/hero.js (or cover.js) with esbuild. */`
 
 ## Previewing locally
 
-Opening `index.html` from the folder works, but browsers block local font files on `file://`,
-so the page falls back to system fonts there. To see it exactly as it will look live, serve the
-folder, for example with `npx serve .` or VS Code's Live Server, and open the address it prints.
-
-## Cache versions
-
-GitHub Pages lets browsers keep files for 10 minutes. `index.html` loads `site.css`, `site.js`
-and `hero3d.bundle.js` with `?v=3`: raise that number whenever you change any of them, so a
-returning visitor never gets the new page with an old stylesheet.
+Serve the folder, for example with `npx serve .` or VS Code's Live Server, and open the address
+it prints. Opening `index.html` straight from the folder works, but browsers block local fonts
+and the case-study links on `file://`.
 
 ## Publishing
 
