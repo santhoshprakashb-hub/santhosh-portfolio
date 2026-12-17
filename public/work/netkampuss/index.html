@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en-IN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>netKampuss: One platform for 100 institutions — Santhosh B</title>
+<meta name="description" content="A decade-old PHP and .NET suite rebuilt as one multi-tenant platform, migrated college by college overnight, with an AI layer that drafts and waits for approval.">
+<meta name="author" content="Santhosh B">
+<meta name="theme-color" content="#FF1F1F">
+<link rel="canonical" href="https://santhoshb.com/work/netkampuss/">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Santhosh B">
+<meta property="og:locale" content="en_IN">
+<meta property="og:url" content="https://santhoshb.com/work/netkampuss/">
+<meta property="og:title" content="One platform for 100 institutions — netKampuss, by Santhosh B">
+<meta property="og:description" content="A decade-old PHP and .NET suite rebuilt as one multi-tenant platform, migrated college by college overnight, with an AI layer that drafts and waits for approval.">
+<meta property="og:image" content="https://santhoshb.com/assets/img/og-card.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Santhosh B, Technical Lead in Coimbatore. Portfolio case study.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="One platform for 100 institutions — netKampuss, by Santhosh B">
+<meta name="twitter:description" content="A decade-old PHP and .NET suite rebuilt as one multi-tenant platform, migrated college by college overnight, with an AI layer that drafts and waits for approval.">
+<meta name="twitter:image" content="https://santhoshb.com/assets/img/og-card.png">
+<link rel="icon" type="image/svg+xml" href="../../favicon.svg">
+<link rel="stylesheet" href="../../case/case.css">
+</head>
+<body>
+<header class="cs-hdr">
+  <a class="logo" href="../../" aria-label="Santhosh B, home">SANTHOSH B<sup>®</sup></a>
+  <nav><a href="../../#work">All work</a><a class="pill-red" href="../../Santhosh_B_Technical_Lead_Resume.pdf" target="_blank" rel="noopener">CV ↗</a></nav>
+</header>
+<main id="main" class="cs">
+<section class="cs-cover night grid-bg" id="top" aria-labelledby="cs-title">
+  <div class="wrap cs-cover-in">
+    <p class="crumbs"><a href="../../#work">All work</a><span aria-hidden="true">/</span>netKampuss</p>
+    <h1 class="display" id="cs-title">One platform for 100 institutions</h1>
+    <p class="cs-meta">netKampuss, legacy migration and AI layer. Architecture owner at SAARC Masts Tech, leading a team of 12. Aug 2025 to now.</p>
+    <div class="cs-fig"><span class="n">139,485</span><span class="l">students across the platform: 64,061 in school and 75,424 in college</span></div>
+    <div class="cs-acts"><a class="btn" href="https://www.netkampuss.com/" target="_blank" rel="noopener"><span>netkampuss.com ↗</span></a><a class="btn" href="#cs-build"><span>How it works</span></a></div>
+  </div>
+  <div class="cs-media">
+    <picture><img src="../../assets/img/netkampuss-site.webp" alt="The netkampuss.com home page, headed 'Run the whole campus on one intelligent platform', with a dashboard preview" width="1280" height="800" fetchpriority="high" decoding="async"></picture>
+    
+  </div>
+</section>
+
+<section class="sec paper cs-body">
+  <div class="wrap cs-grid">
+    <div class="cs-side"><h2 class="cs-h">Overview</h2></div>
+    <div><p class="cs-lead">netKampuss is the School and College ERP at SAARC Masts Tech, with the Controller of Examination product built on the same foundation. I own its architecture: the tenancy model, the legacy data migration, the AI layer and releases.</p></div>
+    <div class="cs-side"><h2 class="cs-h">The problem</h2></div>
+    <div><p class="cs-lead">A decade-old PHP and .NET product suite with no tenancy model, serving schools and colleges that couldn't stop working while it was replaced.</p></div>
+    <div class="cs-side"><h2 class="cs-h">My contribution</h2></div>
+    <div><ul class="cs-list"><li>Architecture owner for a team of 12: service boundaries, data models and integration contracts, written up as HLD and LLD documents.</li><li>Led the V1-to-V2 migration of 30+ colleges, and the delivery of netKampuss, the Controller of Examination, Outcome-Based Education and the Setup Center.</li><li>Architected the AI layer on pgvector, and lead R&amp;D on a small self-hosted model fine-tuned on the product's own data.</li></ul></div>
+  </div>
+</section>
+
+<section class="sec night grid-bg cs-arch" id="cs-build" aria-labelledby="arch-h">
+  <div class="wrap">
+    <h2 class="display cs-h2" id="arch-h">Architecture</h2>
+    <figure class="dgm">
+      <div class="dgm-pan"><svg class="fx-dgm" focusable="false" viewBox="0 0 884 420" role="img" aria-label="Institutions use an Angular 20 web app and a Flutter mobile app that call a TypeScript API on Hapi and Bun. The API resolves the tenant, caches reads in Redis, and runs tenant-scoped queries against a sharded PostgreSQL database that also holds pgvector embeddings. The AI assistant retrieves from pgvector and can only change data through the API after the user approves the proposed change." xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="saarc-st" x1="0" y1="0" x2="1" y2="1"><stop offset="0" style="stop-color:var(--accent);stop-opacity:.55"/><stop offset="1" style="stop-color:var(--accent-2);stop-opacity:.15"/></linearGradient><pattern id="saarc-dots" width="22" height="22" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r="1" class="dotp"/></pattern><radialGradient id="saarc-glow" cx=".55" cy=".45" r=".6"><stop offset="0" style="stop-color:var(--accent);stop-opacity:.10"/><stop offset="1" style="stop-color:var(--accent);stop-opacity:0"/></radialGradient></defs><rect width="884" height="420" fill="url(#saarc-dots)" class="bgdots"/><rect width="884" height="420" fill="url(#saarc-glow)"/><g class="edge"><path class="flow" style="--i:0" pathLength="1" d="M178 220 C199 220 199 220 220 220"/><path class="dash" d="M178 220 C199 220 199 220 220 220"/><circle r="2.6" class="pkt"><animateMotion dur="2.6s" begin="0.00s" repeatCount="indefinite" path="M178 220 C199 220 199 220 220 220" keyPoints="0;1" keyTimes="0;1" calcMode="linear"/></circle></g><g class="edge"><path class="flow" style="--i:1" pathLength="1" d="M416 220 C447 220 447 220 478 220"/><path class="dash" d="M416 220 C447 220 447 220 478 220"/><circle r="2.6" class="pkt"><animateMotion dur="2.6s" begin="0.37s" repeatCount="indefinite" path="M416 220 C447 220 447 220 478 220" keyPoints="0;1" keyTimes="0;1" calcMode="linear"/></circle><g class="pill"><rect x="425" y="210" width="43" height="20" rx="10"/><text x="447" y="224">REST</text></g></g><g class="edge"><path class="flow" style="--i:2" pathLength="1" d="M650 220 C673 220 673 233 696 233"/><path class="dash" d="M650 220 C673 220 673 233 696 233"/><circle r="2.6" class="pkt"><animateMotion dur="2.6s" begin="0.74s" repeatCount="indefinite" path="M650 220 C673 220 673 233 696 233" keyPoints="0;1" keyTimes="0;1" calcMode="linear"/></circle><g class="pill"><rect x="648" y="216" width="50" height="20" rx="10"/><text x="673" y="230">query</text></g></g><g class="edge"><path class="flow" style="--i:3" pathLength="1" d="M318 188 C318 127 478 127 478 66"/><path class="dash" d="M318 188 C318 127 478 127 478 66"/><circle r="2.6" class="pkt"><animateMotion dur="2.6s" begin="1.11s" repeatCount="indefinite" path="M318 188 C318 127 478 127 478 66" keyPoints="0;1" keyTimes="0;1" calcMode="linear"/></circle><g class="pill"><rect x="380" y="117" width="37" height="20" rx="10"/><text x="398" y="130">ask</text></g></g><g class="edge hl"><path class="flow" style="--i:4" pathLength="1" d="M650 66 C673 66 673 207 696 207"/><path class="dash" d="M650 66 C673 66 673 207 696 207"/><circle r="3.2" class="pkt"><animateMotion dur="2.6s" begin="1.48s" repeatCount="indefinite" path="M650 66 C673 66 673 207 696 207" keyPoints="0;1" keyTimes="0;1" calcMode="linear"/></circle><g class="pill hl"><rect x="639" y="127" width="68" height="20" rx="10"/><text x="673" y="140">retrieve</text></g></g><g class="edge hl"><path class="flow" style="--i:5" pathLength="1" d="M564 98 C564 143 564 143 564 188"/><path class="dash" d="M564 98 C564 143 564 143 564 188"/><circle r="3.2" class="pkt"><animateMotion dur="2.6s" begin="1.85s" repeatCount="indefinite" path="M564 98 C564 143 564 143 564 188" keyPoints="0;1" keyTimes="0;1" calcMode="linear"/></circle><g class="pill hl"><rect x="514" y="133" width="100" height="20" rx="10"/><text x="564" y="146">user approves</text></g></g><g class="edge"><path class="flow" style="--i:6" pathLength="1" d="M564 252 C564 294 564 294 564 336"/><path class="dash" d="M564 252 C564 294 564 294 564 336"/><circle r="2.6" class="pkt"><animateMotion dur="2.6s" begin="0.22s" repeatCount="indefinite" path="M564 252 C564 294 564 294 564 336" keyPoints="0;1" keyTimes="0;1" calcMode="linear"/></circle><g class="pill"><rect x="539" y="284" width="50" height="20" rx="10"/><text x="564" y="298">cache</text></g></g><g class="node nd" style="--i:0"><rect x="14" y="188" width="164" height="64" rx="14" class="card" style="stroke:url(#saarc-st)"/><circle cx="42" cy="220.0" r="17" class="badge"/><circle cx="42" cy="220.0" r="17" class="badge-ring"/><g transform="translate(33 211.0) scale(.75)"><path d="M3 21h18M5 21V10l7-5 7 5v11M9 21v-6h6v6" class="ico"/></g><text x="68" y="217.0" class="t2">Institutions</text><text x="68" y="234.0" class="st2">100 tenants</text></g><g class="node nd" style="--i:1"><rect x="220" y="188" width="196" height="64" rx="14" class="card" style="stroke:url(#saarc-st)"/><circle cx="248" cy="220.0" r="17" class="badge"/><circle cx="248" cy="220.0" r="17" class="badge-ring"/><g transform="translate(239 211.0) scale(.75)"><path d="M2 5h14v10H2zM6 19h6M9 15v4M17 9h5v11h-5z" class="ico"/></g><text x="274" y="217.0" class="t2">Angular 20 · Flutter</text><text x="274" y="234.0" class="st2">web + mobile</text></g><g class="node nd" style="--i:2"><rect x="478" y="188" width="172" height="64" rx="14" class="card" style="stroke:url(#saarc-st)"/><circle cx="506" cy="220.0" r="17" class="badge"/><circle cx="506" cy="220.0" r="17" class="badge-ring"/><g transform="translate(497 211.0) scale(.75)"><path d="M4 4h16v6H4zM4 14h16v6H4zM8 7h.01M8 17h.01M12 7h5M12 17h5" class="ico"/></g><text x="532" y="217.0" class="t2">Hapi API · Bun</text><text x="532" y="234.0" class="st2">tenant context</text></g><g class="node nd" style="--i:3"><rect x="696" y="188" width="180" height="64" rx="14" class="card" style="stroke:url(#saarc-st)"/><circle cx="724" cy="220.0" r="17" class="badge"/><circle cx="724" cy="220.0" r="17" class="badge-ring"/><g transform="translate(715 211.0) scale(.75)"><path d="M4 6c0-1.7 3.6-3 8-3s8 1.3 8 3-3.6 3-8 3-8-1.3-8-3zM4 6v12c0 1.7 3.6 3 8 3s8-1.3 8-3V6M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3" class="ico"/></g><text x="750" y="217.0" class="t2">PostgreSQL</text><text x="750" y="234.0" class="st2">sharded · pgvector</text></g><g class="node nd hl" style="--i:4"><rect x="474" y="30" width="180" height="72" rx="18" class="halo"/><rect x="478" y="34" width="172" height="64" rx="14" class="card" style="stroke:url(#saarc-st)"/><circle cx="506" cy="66.0" r="17" class="badge"/><circle cx="506" cy="66.0" r="17" class="badge-ring"/><g transform="translate(497 57.0) scale(.75)"><path d="M12 3l1.8 4.7 4.7 1.8-4.7 1.8L12 16l-1.8-4.7L5.5 9.5l4.7-1.8zM18.5 14.5l.8 2 2 .8-2 .8-.8 2-.8-2-2-.8 2-.8z" class="ico"/></g><text x="532" y="63.0" class="t2">AI assistant</text><text x="532" y="80.0" class="st2">RAG · reports</text></g><g class="node nd" style="--i:5"><rect x="478" y="336" width="172" height="64" rx="14" class="card" style="stroke:url(#saarc-st)"/><circle cx="506" cy="368.0" r="17" class="badge"/><circle cx="506" cy="368.0" r="17" class="badge-ring"/><g transform="translate(497 359.0) scale(.75)"><path d="M13 2L4 14h7l-1 8 9-12h-7z" class="ico"/></g><text x="532" y="365.0" class="t2">Redis</text><text x="532" y="382.0" class="st2">hot read cache</text></g></svg></div>
+      <span class="dgm-hint" aria-hidden="true">Swipe to see the whole diagram</span>
+      <figcaption>One tenant-aware API in front of one sharded database. The assistant reads through retrieval, but it can only change data through the API, and only after a person approves the change.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="sec paper">
+  <div class="wrap">
+    <h2 class="display cs-h2">Technical implementation</h2>
+    <div class="cs-items"><div class="cs-item"><h3>Tenancy and data</h3><p>A centralised sharded PostgreSQL database with per-tenant isolation, replacing single-tenant legacy deployments.</p></div><div class="cs-item"><h3>Faster read paths</h3><p>Hot reads cached in Redis on the server and shared across components with RxJS <code>shareReplay</code> in Angular, so a screen no longer repeats the round trips the old pages made.</p></div><div class="cs-item"><h3>Quality as infrastructure</h3><p>Pre-commit and pre-push gates (secrets scan, typecheck, convention rules, unit tests), plus Biome, Sentry, SonarQube, Snyk and GitHub Actions, for people and agents alike.</p></div><div class="cs-item"><h3>Product modules</h3><p>The Controller of Examination; one Outcome-Based Education engine that runs three colleges' accreditation methods as parameters, with a four-stage approval chain; a Setup Center of 45 items across 13 modules; admissions with OTP and fee payment; messaging limited to approved SMS (DLT) and WhatsApp templates.</p></div><div class="cs-item"><h3>AI layer</h3><p>An in-product assistant on pgvector that explains a screen, takes users where they need to go, and builds reports and dashboards. It reads Word, Excel, PDF and images, streams answers and exports to PDF, Word or Excel. Institutions compose their own dashboards and reports.</p></div></div>
+    <h2 class="display cs-h2" style="margin-top: clamp(72px, 9vw, 120px)">Challenges, and how they were solved</h2>
+    <div class="cs-chs"><div class="cs-ch"><p class="q">Institutions couldn't pause while the old suite was replaced.</p><p class="a">Migration in planned overnight waves, rehearsed as full drills on a production-sized database and run from a written runbook. One night moved 13 colleges in three waves between 18:00 and 07:00.</p></div><div class="cs-ch"><p class="q">A migration has to be provably complete.</p><p class="a">Every source row is loaded, rejected with a recorded reason, or archived. Reconciliation must show zero unaccounted rows, and a re-run must write nothing. Files move copy, then verify, then delete.</p></div><div class="cs-ch"><p class="q">Many institutions now share one database.</p><p class="a">The tenant is resolved once, in the API, and applied below it. A tenant-isolation and access-control review of the whole API closed every finding: requests stay inside their institution, and people lose access the day they leave one.</p></div><div class="cs-ch"><p class="q">An assistant that can change records is a liability.</p><p class="a">It drafts the change and waits. Nothing is written until the user approves it, and the write goes through the same API as any other change.</p></div><div class="cs-ch"><p class="q">Old screens were slow.</p><p class="a">Per-route p50/p95/p99 in Prometheus and Sentry tracing, side effects moved off the request path, and Redis calls pipelined in the auth hook.</p></div></div>
+    <h2 class="display cs-h2" style="margin-top: clamp(72px, 9vw, 120px)">Results</h2>
+    <div class="cs-nums"><div><span class="n">100</span><span class="l">active institutions on one platform</span></div><div><span class="n">30+</span><span class="l">colleges in the migration, about 15 live so far</span></div><div><span class="n">~22,000</span><span class="l">students moved in one overnight run of 13 colleges</span></div><div><span class="n">0</span><span class="l">unaccounted rows. Fee ledgers matched to the rupee</span></div></div>
+    <p class="cs-tech"><b>Built with</b> TypeScript, Hapi, Bun, Drizzle ORM, Zod, BullMQ, Socket.IO, Angular 20, NgRx Signals, PrimeNG, Tailwind CSS, Flutter, Riverpod, PostgreSQL, Redis, pgvector, RAG, Logto (OIDC), AWS S3, Prometheus, Sentry, GitHub Actions, Biome</p>
+  </div>
+</section>
+
+<a class="cs-next night grid-bg" href="../alphanow/" data-cursor="Next case study">
+  <span class="wrap"><span class="k">Next case study</span><span class="display t">Banking answers on a phone call</span><span class="s">Alphanow, conversational banking assistant</span></span>
+</a>
+</main>
+<section class="cs-contact" id="contact" aria-label="Contact">
+  <div class="wrap">
+    <p class="mono">Contact</p>
+    <h2 class="display">Have a system<br>that needs an owner?</h2>
+    <p class="cs-open">Open to Technical Lead, Architect and Forward Deployed Engineer roles in Coimbatore or Bangalore.</p>
+    <div class="cs-contact-row">
+      <a class="mail" href="mailto:hello@santhoshb.com">hello<br><span>@santhoshb.com</span></a>
+      <div class="links">
+        <a href="tel:+917373348597">+91 73733 48597<i>↗</i></a>
+        <a href="https://www.linkedin.com/in/santhosh-b-3b7562365" target="_blank" rel="noopener">LinkedIn<i>↗</i></a>
+        <a href="https://github.com/santhoshprakashb-hub" target="_blank" rel="noopener">GitHub<i>↗</i></a>
+        <a href="../../Santhosh_B_Technical_Lead_Resume.pdf" target="_blank" rel="noopener">CV · PDF<i>↗</i></a>
+      </div>
+    </div>
+    <footer class="foot mono"><span>© 2026 Santhosh B · Coimbatore</span><a href="../../">Back to home ↑</a></footer>
+  </div>
+</section>
+<script src="../../case/case.js" defer></script>
+</body>
+</html>
