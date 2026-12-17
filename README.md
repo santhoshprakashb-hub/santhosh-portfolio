@@ -27,7 +27,7 @@ profile, leadership, decisions, contact) lives in `src/data.ts`, taken from the 
 
 Hero · About (intro clip, played once) · Work (3 case studies) · Experience (journey: a large
 outlined year behind the chapter image, rolling to each milestone with a blade wipe) · Toolkit (orbit) · Stack (all seven
-résumé skill groups + how I lead) · Decisions (numbers + ring) · Contact.
+résumé skill groups + how I lead) · Decisions (numbers + ring) · Contact. 
 
 ## Media
 
