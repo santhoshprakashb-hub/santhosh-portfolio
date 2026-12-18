@@ -80,6 +80,7 @@ export default function Hero() {
             <span className="mask"><span className="rv">Hi, I’m <b>{profile.full}</b> —</span></span>
           </p>
           <h1 className="hero-title">
+            <span className="sr-only">{profile.full}, </span>
             <span className="mask"><span className="rv">{profile.role[0]}</span></span>
             <span className="mask"><span className="rv red">{profile.role[1]}</span></span>
           </h1>

@@ -60,7 +60,7 @@ export default function Contact() {
     <section id="contact" className="scene" style={{ height: '240vh' }}>
       <div className="sticky contact">
         <div className="contact-top" ref={top}>
-          <div className="label mono">Contact</div>
+          <h2 className="label mono">Contact</h2>
           <p>Have a system that needs an owner? {profile.open}</p>
         </div>
         <div className="contact-cards" ref={cards}>

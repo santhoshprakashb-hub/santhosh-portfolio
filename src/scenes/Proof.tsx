@@ -35,7 +35,7 @@ export default function Proof() {
       <div className="sticky">
         <div className="awards-col">
           <div ref={head}>
-            <div className="label mono">Decisions &amp; proof</div>
+            <h2 className="label mono">Decisions &amp; proof</h2>
             <div className="flips">
               {proof.map((a, i) => (
                 <div className="flip" key={a.label} ref={(e) => { if (e) flips.current[i] = e }}>

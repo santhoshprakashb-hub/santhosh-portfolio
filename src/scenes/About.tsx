@@ -105,7 +105,7 @@ export default function About() {
       <div className="sticky">
         <div className="about-col">
           <div ref={head}>
-            <div className="label mono">About</div>
+            <h2 className="label mono">About</h2>
             <p className="manifesto">
               {list.map((w, i) => (
                 <span
