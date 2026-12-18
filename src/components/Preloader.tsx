@@ -103,7 +103,7 @@ export default function Preloader({ progress, onIntro }: Props) {
 
     const setPct = (v: number) => {
       const n = Math.floor(v * 100 + 1e-6)
-      if (pct.current) pct.current.textContent = String(n).padStart(3, '0')
+      if (pct.current) pct.current.textContent = String(n)
       if (bar.current) bar.current.style.transform = `scaleX(${v})`
       el.setAttribute('aria-valuenow', String(n))
       if (status.current)
@@ -341,7 +341,7 @@ export default function Preloader({ progress, onIntro }: Props) {
       <div className="pl-top mono"><span>{profile.full} — Portfolio</span><span>Technical Lead · Coimbatore</span></div>
       <div className="pl-bottom">
         <span className="pl-status mono" ref={status}>Loading type</span>
-        <span className="pl-pct"><span ref={pct}>000</span><i>%</i></span>
+        <span className="pl-pct"><span ref={pct}>0</span><i>%</i></span>
       </div>
       <div className="pl-bar"><div ref={bar} /></div>
     </div>

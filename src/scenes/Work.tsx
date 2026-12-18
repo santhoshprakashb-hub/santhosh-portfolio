@@ -75,20 +75,25 @@ export default function Work() {
     const q = Math.min(N - 1, base + eInOut(raw - base))
     cards.current.forEach((c, i) => {
       const d = q - i
-      let z, y, rx, op, sc
+      let z, y, rx, op, sc, cv
       if (d <= 0) {
         z = d * 300
         y = d * 3.2
         rx = d * -4
         sc = 1
         op = Math.max(0, 1 + d * 0.38)
+        // a card waiting behind shows only its edge: its text comes in as it reaches the front
+        cv = Math.max(0, Math.min(1, 1 + d * 1.6))
       } else {
         z = d * 900
         y = -d * 12
         rx = d * 28
         sc = 1
-        op = Math.max(0, 1 - d * 1.8)
+        // the card leaving clears out before the next one's text is readable
+        op = Math.max(0, 1 - d * 2.6)
+        cv = Math.max(0, 1 - d * 3.2)
       }
+      c.style.setProperty('--cv', cv.toFixed(3))
       const intro = eOut(range(enter, 0.4, 1))
       const ex = exit
       c.style.transform = `translate3d(${-ex * 40}vw,${y + (1 - intro) * 60}vh,${z}px) rotateX(${rx}deg) rotateY(${(1 - intro) * -25 + ex * -20}deg) scale(${sc})`

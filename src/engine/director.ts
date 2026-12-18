@@ -164,7 +164,8 @@ function tick() {
     if (t < 1) a = idx - 1
   }
   const pick = (i: number) => (mobile ? 0.5 : SCENES[i].x)
-  const kk = (i: number) => (SCENES[i].hide ? 0 : SCENES[i].k * (mobile ? 0.82 : 1))
+  // on a phone the hero portrait stands smaller, below the text, so the copy never covers the face
+  const kk = (i: number) => (SCENES[i].hide ? 0 : SCENES[i].k * (mobile ? (i === 0 ? 0.5 : 0.82) : 1))
   stage.frameA = a === b ? sceneFrame(b, pCur) : sceneFrame(a, 1)
   stage.frameB = sceneFrame(b, pCur)
   stage.t = a === b ? 0 : easeIO(t)
@@ -213,7 +214,32 @@ export function scrollToId(id: string) {
   if (i < 0 || !lenis) return
   // land a little into the scene so the pose has settled
   const target = metrics[i].top + (id === 'hero' ? 0 : window.innerHeight * 0.05)
-  lenis.scrollTo(target, { duration: 2.2, easing: (t) => 1 - Math.pow(1 - t, 4) })
+  const from = lenis.animatedScroll
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches
+  // a near scene glides there; a far one fades out, jumps and fades back in,
+  // so the pinned scenes in between never flash past half drawn
+  if (Math.abs(target - from) < window.innerHeight * 2.2 && !reduce) {
+    lenis.scrollTo(target, { duration: 1.2, easing: (t) => 1 - Math.pow(1 - t, 4) })
+    return
+  }
+  const veil = jumpVeil()
+  veil.classList.add('on')
+  window.setTimeout(() => {
+    lenis!.scrollTo(target, { immediate: true, force: true })
+    // two frames so every scene has drawn its new state before the veil lifts
+    requestAnimationFrame(() => requestAnimationFrame(() => veil.classList.remove('on')))
+  }, reduce ? 0 : 280)
+}
+
+function jumpVeil() {
+  let v = document.querySelector<HTMLDivElement>('.jump-veil')
+  if (!v) {
+    v = document.createElement('div')
+    v.className = 'jump-veil'
+    v.setAttribute('aria-hidden', 'true')
+    document.body.appendChild(v)
+  }
+  return v
 }
 
 export { clamp, easeIO }

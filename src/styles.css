@@ -690,3 +690,83 @@ html.pl-active .c-dot, html.pl-active .c-ring { opacity: 0; }
 }
 @media (min-width: 821px) and (max-height: 760px) { .hero-open { display: none; } }
 @media (max-width: 820px) { .contact-top { display: none; } }
+
+/* ───────── round 4: fixes from the site review ───────── */
+
+/* the header waits for the intro screen to finish */
+html.pl-active:not(.pl-handoff) .hud { opacity: 0; }
+html.pl-active.pl-handoff .hud { opacity: 1; transition: opacity 0.9s ease 0.2s; }
+
+/* far nav jumps fade through white instead of flashing past half-drawn scenes */
+.jump-veil { position: fixed; inset: 0; z-index: 45; background: #fff; opacity: 0; pointer-events: none; transition: opacity 0.26s ease; }
+.jump-veil.on { opacity: 1; }
+
+/* phone menu (hidden on desktop) */
+.menu-btn { display: none; }
+.m-menu { display: none; }
+@media (max-width: 820px) {
+  .menu-btn {
+    display: grid; place-content: center; gap: 6px; width: 46px; height: 46px; border-radius: 50%;
+    background: rgba(255, 255, 255, 0.82); border: 1px solid var(--line); backdrop-filter: blur(12px); position: relative; z-index: 2;
+  }
+  .menu-btn i { display: block; width: 18px; height: 2px; background: currentColor; transition: transform 0.4s var(--ease); }
+  .menu-btn.open i:first-child { transform: translateY(4px) rotate(45deg); }
+  .menu-btn.open i:last-child { transform: translateY(-4px) rotate(-45deg); }
+  .hud.on-red .menu-btn { background: rgba(255, 255, 255, 0.14); border-color: rgba(255, 255, 255, 0.3); }
+  .m-menu {
+    display: flex; flex-direction: column; justify-content: center; gap: 2px; position: absolute; inset: 0; z-index: 1;
+    padding: calc(var(--hud-h) + 2vh) 6vw 6vh; background: #fff; color: var(--ink);
+    opacity: 0; visibility: hidden; pointer-events: none; transition: opacity 0.35s ease, visibility 0s linear 0.35s;
+  }
+  .m-menu.open { opacity: 1; visibility: visible; pointer-events: auto; transition: opacity 0.35s ease; }
+  .m-menu button {
+    display: flex; align-items: baseline; gap: 14px; padding: 10px 0; text-align: left; border-bottom: 1px solid var(--line);
+    font-family: var(--display); text-transform: uppercase; font-size: clamp(34px, 10vw, 56px); line-height: 1;
+    opacity: 0; transform: translateY(14px); transition: opacity 0.4s, transform 0.5s var(--ease), color 0.3s;
+  }
+  .m-menu.open button { opacity: 1; transform: none; }
+  .m-menu button .mono { color: var(--mute); font-size: 11px; font-family: var(--mono); }
+  .m-menu button.on { color: var(--red); }
+  .hud-top { z-index: 2; }
+  html.menu-open .hud { color: var(--ink); }
+  html.menu-open .hud-top::before { opacity: 0; }
+  html.menu-open .menu-btn { background: #fff; border-color: var(--line); }
+  html.menu-open, html.menu-open body { overflow: hidden; }
+
+  /* a solid band behind the header so section labels don't run under the name */
+  .hud-top::before { height: calc(var(--hud-h) + 8px); background: linear-gradient(#fff 72%, rgba(255, 255, 255, 0)); }
+  .hud-top { padding-top: 14px; padding-bottom: 14px; }
+  .logo { font-size: 24px; }
+
+  /* hero: copy sits above a smaller portrait; the "open to" line is back */
+  .hero-open { display: flex; margin: -0.6vh 0 2vh; font-size: 10.5px; }
+  .hero-cta { gap: 10px; }
+}
+
+/* about: all three numbers share one baseline */
+.stat-num { line-height: 1.1; align-items: flex-end; }
+.stat-num > span { line-height: 1.1em; height: 1.1em; }
+
+/* work: card text follows --cv, so cards passing each other don't mix their words */
+.card > * { opacity: var(--cv, 1); }
+.card:nth-child(2) .vis { background: var(--ink); }
+.card:nth-child(2) .g-row.hot, .card:nth-child(2) .chat { color: var(--ink); }
+.card:nth-child(3) .vis { background: #b30b0b; }
+@media (min-width: 1101px) { .deck { width: auto; right: 5vw; } }
+
+/* decisions: the stat row spans the same width as the header grid */
+@media (min-width: 821px) { .flips { max-width: none; } }
+
+/* experience: chapter names on the right rail fit inside the screen */
+@media (min-width: 821px) {
+  .xp-rail { right: 3vw; width: 10vw; }
+  .xp-rail button b { max-width: calc(10vw - 26px); }
+  .xp-panels { right: 15vw; }
+}
+
+/* contact: room between LET'S and TALK, and above the footer */
+.contact-words { line-height: 0.94; }
+@media (min-width: 821px) {
+  .contact-cards { bottom: 12vh; }
+  .c-v { font-size: clamp(13px, 0.95vw, 17px); overflow-wrap: anywhere; }
+}

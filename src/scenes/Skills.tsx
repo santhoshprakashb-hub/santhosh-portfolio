@@ -60,8 +60,11 @@ function Orbit({ layer }: { layer: 'front' | 'back' }) {
         const front = z2 > 0
         if ((layer === 'front') !== front) { el.style.opacity = '0'; return }
         const persp = 1 / (1.9 - z2 * 0.55)
-        const sc = persp * 1.6 * (0.6 + grow * 0.4)
-        el.style.opacity = String(layer === 'front' ? 0.55 + z2 * 0.45 : 0.25 + (1 + z2) * 0.5)
+        const sc = persp * (mobile ? 1.35 : 1.45) * (0.6 + grow * 0.4)
+        // front tags fade as they pass over the core, so its label stays readable
+        const near = Math.hypot(x1, y2)
+        const clear = layer === 'front' ? Math.min(1, Math.max(0, (near - 0.2) / 0.2)) : 1
+        el.style.opacity = String((layer === 'front' ? 0.55 + z2 * 0.45 : 0.25 + (1 + z2) * 0.5) * clear)
         el.style.transform = `translate3d(${x1 * R * grow}px,${y2 * R * grow}px,0) translate(-50%,-50%) scale(${sc})`
       })
     }

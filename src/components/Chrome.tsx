@@ -82,6 +82,7 @@ export function Hud() {
   const bar = useRef<HTMLDivElement>(null)
   const root = useRef<HTMLDivElement>(null)
   const [active, setActive] = useState(0)
+  const [menu, setMenu] = useState(false)
 
   useEffect(() => {
     let lastScene = -1
@@ -96,20 +97,57 @@ export function Hud() {
     return () => { off() }
   }, [])
 
+  // phone menu: Esc closes it, and the page doesn't scroll behind it
+  useEffect(() => {
+    document.documentElement.classList.toggle('menu-open', menu)
+    if (!menu) return
+    const onKey = (e: KeyboardEvent) => { if (e.key === 'Escape') setMenu(false) }
+    addEventListener('keydown', onKey)
+    return () => removeEventListener('keydown', onKey)
+  }, [menu])
+
+  const go = (id: string) => {
+    setMenu(false)
+    scrollToId(id)
+  }
+
   return (
     <div className="hud" ref={root}>
       <header className="hud-top">
-        <button className="logo" onClick={() => scrollToId('hero')} data-cursor="Top" aria-label="Santhosh B, back to top">
-          {profile.full}<sup>®</sup>
+        <button className="logo" onClick={() => go('hero')} data-cursor="Top" aria-label="Santhosh B, back to top">
+          {profile.full}
         </button>
         <nav className="hud-nav">
           {SCENES.slice(1).map((s, i) => (
-            <button key={s.id} className={active === i + 1 ? 'on' : ''} onClick={() => scrollToId(s.id)}>
+            <button key={s.id} className={active === i + 1 ? 'on' : ''} onClick={() => go(s.id)}>
               <Roll>{s.label}</Roll>
             </button>
           ))}
         </nav>
+        <button
+          className={'menu-btn' + (menu ? ' open' : '')}
+          onClick={() => setMenu((m) => !m)}
+          aria-expanded={menu}
+          aria-controls="m-menu"
+          aria-label={menu ? 'Close menu' : 'Open menu'}
+        >
+          <i /><i />
+        </button>
       </header>
+      <nav id="m-menu" className={'m-menu' + (menu ? ' open' : '')} aria-label="Sections" aria-hidden={!menu}>
+        {SCENES.slice(1).map((s, i) => (
+          <button
+            key={s.id}
+            className={active === i + 1 ? 'on' : ''}
+            onClick={() => go(s.id)}
+            tabIndex={menu ? 0 : -1}
+            style={{ transitionDelay: menu ? `${0.06 + i * 0.04}s` : '0s' }}
+          >
+            <span className="mono">{String(i + 1).padStart(2, '0')}</span>
+            {s.label}
+          </button>
+        ))}
+      </nav>
       <div className="hud-br mono" aria-hidden="true">
         <div className="hud-rail"><div ref={bar} /></div>
       </div>

@@ -31,8 +31,8 @@ export default function Experience() {
     yr.current.active = i
     gsap.to(yr.current, {
       v: chapters[i].from,
-      duration: 0.9,
-      ease: 'power3.inOut',
+      duration: 0.5,
+      ease: 'power2.out',
       overwrite: true,
       onUpdate: () => odo.current?.set(yr.current.v),
       onComplete: () => odo.current?.set(chapters[i].from),
@@ -56,7 +56,8 @@ export default function Experience() {
     const i = Math.min(N - 1, Math.floor(seg))
     const local = seg - i
     const t = i < N - 1 ? eOut(range(local, 0.66, 1)) : 0
-    const active = t > 0.5 ? i + 1 : i
+    // the year turns as the new picture starts to wipe in, not after it
+    const active = t > 0.2 ? i + 1 : i
     rollTo(active)
 
     imgs.current.forEach((el, k) => {
