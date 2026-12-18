@@ -656,7 +656,7 @@ html.pl-active .c-dot, html.pl-active .c-ring { opacity: 0; }
 
 /* contact: red closing statement with white cards */
 .contact-top { max-width: 300px; }
-.contact-cards { position: absolute; left: 5vw; right: 5vw; bottom: 10vh; display: grid; grid-template-columns: 2fr repeat(4, 1fr); gap: 14px; }
+.contact-cards { position: absolute; left: 5vw; right: 5vw; bottom: 10vh; display: grid; grid-template-columns: 2fr repeat(3, 1fr); gap: 14px; }
 .c-card { position: relative; display: flex; flex-direction: column; justify-content: space-between; min-height: 150px; padding: 20px 20px 18px; border-radius: 22px;
   background: #fff; color: var(--ink); text-decoration: none; box-shadow: 0 30px 60px -30px rgba(60, 0, 0, 0.55);
   transition: transform 0.5s var(--ease), box-shadow 0.5s var(--ease), background 0.4s; pointer-events: auto; will-change: transform; }
@@ -770,3 +770,5 @@ html.pl-active.pl-handoff .hud { opacity: 1; transition: opacity 0.9s ease 0.2s;
   .contact-cards { bottom: 12vh; }
   .c-v { font-size: clamp(13px, 0.95vw, 17px); overflow-wrap: anywhere; }
 }
+
+@media (max-width: 820px) { .contact-cards > :last-child { grid-column: span 2; } }

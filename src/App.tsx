@@ -9,7 +9,6 @@ import About, { AboutBack } from './scenes/About'
 import Work, { WorkBack } from './scenes/Work'
 import Experience from './scenes/Experience'
 import Stack from './scenes/Stack'
-import Skills, { SkillsBack, SkillsFront } from './scenes/Skills'
 import Proof from './scenes/Proof'
 import Contact, { ContactBack } from './scenes/Contact'
 
@@ -51,17 +50,11 @@ export default function App() {
         <AboutBack />
         <WorkBack />
         <ContactBack />
-        <SkillsBack />
         <HeroBack />
       </div>
 
       {/* z1 — the person, scroll-scrubbed */}
       <Stage />
-
-      {/* z2 — things that float IN FRONT of the person */}
-      <div className="layer-front" aria-hidden>
-        <SkillsFront />
-      </div>
 
       {/* z3 — content */}
       <main>
@@ -69,7 +62,6 @@ export default function App() {
         <About />
         <Work />
         <Experience />
-        <Skills />
         <Stack />
         <Proof />
         <Contact />

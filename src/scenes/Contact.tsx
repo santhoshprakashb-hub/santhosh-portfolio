@@ -52,7 +52,6 @@ export default function Contact() {
   })
   const items = [
     { k: 'Email', v: profile.email, href: `mailto:${profile.email}`, cls: 'c-mail', ext: false, cur: 'Write' },
-    { k: 'Phone', v: profile.phone, href: profile.phoneHref, cls: '', ext: false, cur: 'Call' },
     { k: 'LinkedIn', v: 'santhosh-b', href: profile.linkedin, cls: '', ext: true, cur: 'Open' },
     { k: 'GitHub', v: 'santhoshprakashb-hub', href: profile.github, cls: '', ext: true, cur: 'Open' },
     { k: 'CV', v: 'Download PDF', href: profile.resume, cls: '', ext: true, cur: 'PDF' },

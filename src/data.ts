@@ -10,8 +10,6 @@ export const profile = {
   tagline:
     'I own architecture and system design for multi-tenant SaaS and AI-integrated platforms, and lead a 12-member engineering team. Nearly eight years of building, from intern to technical lead.',
   email: 'hello@santhoshb.com',
-  phone: '+91 73733 48597',
-  phoneHref: 'tel:+917373348597',
   github: 'https://github.com/santhoshprakashb-hub',
   linkedin: 'https://www.linkedin.com/in/santhosh-b-3b7562365',
   resume: 'Santhosh_B_Technical_Lead_Resume.pdf',

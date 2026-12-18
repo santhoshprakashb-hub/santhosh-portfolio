@@ -27,8 +27,7 @@ export const SCENES: SceneConf[] = [
   { id: 'about', from: 60, to: 118, x: 0.27, k: 1.0, label: 'About', hide: true },
   { id: 'work', from: 119, to: 178, x: 0.77, k: 0.86, label: 'Work', hide: true },
   { id: 'experience', from: 179, to: 214, x: 0.26, k: 1.0, label: 'Experience', hide: true },
-  { id: 'skills', from: 214, to: 230, x: 0.5, k: 0.98, label: 'Toolkit', hide: true },
-  { id: 'stack', from: 230, to: 230, x: 0.5, k: 1.0, label: 'Stack', hide: true },
+  { id: 'stack', from: 214, to: 230, x: 0.5, k: 1.0, label: 'Stack', hide: true },
   { id: 'proof', from: 230, to: 239, x: 0.75, k: 1.0, label: 'Decisions', hide: true },
   { id: 'contact', from: 59, to: 0, x: 0.5, k: 0.9, label: 'Contact', hide: true },
 ]
@@ -52,7 +51,7 @@ export function applyShots(shots: { from: number; to: number }[]) {
   set('about', s2.from, s2.to)
   set('work', s3.from, s3.to)
   set('experience', s4.from, a)
-  set('skills', a, b)
+  set('stack', a, b)
   set('proof', b, s4.to)
   set('contact', s1.to, s1.from)
 }
