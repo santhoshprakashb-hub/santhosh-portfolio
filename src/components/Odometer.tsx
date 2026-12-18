@@ -11,20 +11,17 @@ const Odometer = forwardRef<OdoHandle, { digits: number; decimals?: number; clas
     const cols = useRef<(HTMLSpanElement | null)[]>([])
     const wraps = useRef<(HTMLSpanElement | null)[]>([])
     const total = digits + decimals
-    const ss = (a: number, b: number, x: number) => {
-      const t = Math.min(1, Math.max(0, (x - a) / (b - a)))
-      return t * t * (3 - 2 * t)
-    }
     useImperativeHandle(ref, () => ({
       set(v: number) {
-        const scaled = v * Math.pow(10, decimals)
+        const scaled = Math.round(v * Math.pow(10, decimals))
         for (let j = 0; j < total; j++) {
           const place = total - 1 - j // 0 = lowest
           const p = Math.pow(10, place)
           const base = scaled / p
           const d = Math.floor(base) % 10
-          const t = (scaled % p) / p
-          const off = place === 0 ? d + ss(0.55, 1, base - Math.floor(base)) : d + ss(0.92, 1, t)
+          // whole digits only: a short CSS roll moves between them, so a fast
+          // scroll never stops on an in-between reading like 5, 8 or 0K
+          const off = d
           const el = cols.current[j]
           if (el) el.style.transform = `translate3d(0,${(-off * 100) / 11}%,0)`
           // hide leading zeros

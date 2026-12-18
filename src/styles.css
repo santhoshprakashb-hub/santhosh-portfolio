@@ -214,7 +214,7 @@ a:hover .roll-in, button:hover .roll-in { transform: translateY(-50%); }
 /* odometer */
 .odo { display: inline-flex; height: 1.1em; line-height: 1.1em; overflow: hidden; }
 .odo-w { display: inline-block; height: 1.1em; overflow: hidden; transition: width 0.3s, opacity 0.3s; }
-.odo-col { display: flex; flex-direction: column; will-change: transform; }
+.odo-col { display: flex; flex-direction: column; will-change: transform; transition: transform 0.35s cubic-bezier(0.2, 0.7, 0.2, 1); }
 .odo-col span { display: block; height: 1.1em; width: 0.56em; text-align: center; }
 .odo-dot { display: inline-block; }
 
