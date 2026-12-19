@@ -9,6 +9,7 @@ import About, { AboutBack } from './scenes/About'
 import Work, { WorkBack } from './scenes/Work'
 import Experience from './scenes/Experience'
 import Stack from './scenes/Stack'
+import HeroCore from './scenes/HeroCore'
 import Proof from './scenes/Proof'
 import Contact, { ContactBack } from './scenes/Contact'
 
@@ -47,6 +48,7 @@ export default function App() {
     <>
       {/* z0 — paper + things that live BEHIND the person */}
       <div className="layer-back" aria-hidden>
+        <HeroCore />
         <AboutBack />
         <WorkBack />
         <ContactBack />
